@@ -1,0 +1,41 @@
+# Cognify AI server model configuration example
+# Copy this file to `cognify-ai.yml` and set the referenced environment variables in `.env.local`.
+# Secrets belong in `.env.local` and are referenced via `${VAR}` placeholders.
+
+providers:
+  openai:
+    preset: openai
+    apiKey: ${OPENAI_API_KEY}
+
+  # Optional additional providers (uncomment only after setting their env vars in .env.local):
+  # anthropic:
+  #   preset: anthropic
+  #   apiKey: ${ANTHROPIC_API_KEY}
+  # google:
+  #   preset: google
+  #   apiKey: ${GOOGLE_API_KEY}
+  # deepseek:
+  #   preset: deepseek
+  #   apiKey: ${DEEPSEEK_API_KEY}
+  # tavily:
+  #   preset: tavily
+  #   apiKey: ${TAVILY_API_KEY}
+
+slots:
+  # Default chat / reasoning model used across classroom generation, discussion, and tutors.
+  llm: openai:gpt-5.4-mini
+
+  # Optional per-stage and modality overrides (set to null to disable a capability explicitly):
+  # course.outline: anthropic:claude-sonnet-4-6
+  # course.content: openai:gpt-5.4-mini
+  # classroom: openai:gpt-5.4-mini
+  # tts: openai-tts
+  # asr: openai-whisper
+  # image: openai-image
+  # webSearch: tavily
+  # video: null
+
+# Optional deployment governance:
+# lock:
+#   - llm
+# allowUserKeys: true

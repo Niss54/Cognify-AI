@@ -1,0 +1,10 @@
+name: cognify-ai-dev-db
+services:
+  postgres:
+    extends:
+      file: docker-compose.yml
+      service: postgres
+    ports:
+      - "127.0.0.1:${COGNIFY_AI_DB_PORT:-5432}:5432"
+volumes:
+  cognify-ai-postgres:

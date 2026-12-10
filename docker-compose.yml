@@ -1,0 +1,39 @@
+name: cognify-ai
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=cognify_ai
+      - POSTGRES_DB=cognify_ai
+      - POSTGRES_PASSWORD=${PERSISTENCE_POSTGRES_PASSWORD:-cognify-ai-dev}
+    volumes:
+      - cognify-ai-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cognify_ai -d cognify_ai"]
+      interval: 3s
+      timeout: 5s
+      retries: 25
+  cognify-ai:
+    build:
+      context: .
+      args: []
+    stop_grace_period: 35s
+    env_file:
+      - docker-compose.defaults.env
+      - .env.local
+    environment:
+      - COGNIFY_AI_PUBLISH_ADDRESS=${COGNIFY_AI_PUBLISH_ADDRESS:-127.0.0.1}
+      - COGNIFY_AI_CONFIG=/app/cognify-ai.example.yml
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ACCESS_CODE=${ACCESS_CODE:-}
+      - COGNIFY_AI_SECRET_KEY=${COGNIFY_AI_SECRET_KEY:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${COGNIFY_AI_PUBLISH_ADDRESS:-127.0.0.1}:${COGNIFY_AI_PORT:-3000}:3000"
+    volumes:
+      - cognify-ai-data:/app/data
+volumes:
+  cognify-ai-postgres:
+  cognify-ai-data:
