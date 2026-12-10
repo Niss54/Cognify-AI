@@ -1,0 +1,12 @@
+packages:
+  - "packages/*"
+  - "packages/@cognify-ai/*"
+  - "!packages/docs" # standalone docs sub-app: own lockfile, build, deploy
+allowBuilds:
+  '@biomejs/biome': false
+  '@napi-rs/canvas': true
+  canvas: false
+  es5-ext: false
+  esbuild: true
+  msw: false
+  sharp: true
