@@ -1,0 +1,24 @@
+# Dedicated BuildKit ignore file for render-service/Dockerfile when built from repo root
+*
+!render-service/
+!render-service/package.json
+!render-service/package-lock.json
+!render-service/tsconfig.json
+!render-service/docker-entrypoint.sh
+!render-service/src/
+!render-service/src/**
+!render-service/vendor/
+!render-service/vendor/**
+!packages/
+!packages/@cognify-ai/
+!packages/@cognify-ai/generation/
+!packages/@cognify-ai/generation/package.json
+!packages/@cognify-ai/generation/src/
+!packages/@cognify-ai/generation/src/**
+!scripts/
+!scripts/sync-interactive-assets.mjs
+
+**/node_modules
+**/.env*
+**/*.dpapi
+**/.private
