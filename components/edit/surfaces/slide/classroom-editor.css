@@ -1,0 +1,56 @@
+.classroom-slide-editor {
+  --cognify-ai-editor-selection-color: var(--primary);
+  --cognify-ai-editor-frame-style: dashed;
+  --cognify-ai-editor-marquee-width: 2px;
+  --cognify-ai-editor-marquee-fill: transparent;
+}
+.classroom-slide-editor [data-hit-kind='line-highlight'] {
+  stroke: var(--primary);
+}
+.classroom-slide-editor .cognify-ai-editing-text-frame {
+  --cognify-ai-editor-frame-style: solid;
+}
+.classroom-slide-editor[data-editable-slide-canvas]
+  :is([data-rotate-handle], [data-resize-handle], [data-line-handle], [data-shape-keypoint]) {
+  border-radius: 1px;
+}
+.classroom-slide-editor[data-editable-slide-canvas] [data-resize-handle] {
+  transform: translate(-50%, -50%) rotate(var(--cognify-ai-handle-angle));
+}
+/* Legacy rotate handles start 25px above the frame, placing their center 20px above it. */
+.classroom-slide-editor[data-editable-slide-canvas] [data-rotate-handle] {
+  transform: translate(-50%, -50%) rotate(var(--cognify-ai-handle-angle)) translateY(5px);
+}
+.classroom-slide-editor [data-rotate-handle]:active {
+  cursor: grabbing !important;
+}
+/* Element bars are portaled to the body. Their anchor ID identifies the classroom canvas. */
+[data-toolbar-anchor^='editable-element-'] {
+  --cognify-ai-editing-ui-bg: var(--popover);
+  --cognify-ai-editing-ui-fg: var(--popover-foreground);
+  --cognify-ai-editing-ui-border: var(--border);
+  --cognify-ai-editing-ui-radius: var(--radius-md);
+  --cognify-ai-editing-ui-shadow: var(--shadow-md);
+}
+[data-toolbar-anchor^='editable-element-'].cognify-ai-editing-ui-element-toolbar {
+  /* The replacement image picker opens outside the toolbar. */
+  overflow: visible;
+}
+[data-toolbar-anchor^='editable-element-'].cognify-ai-editing-ui-latex-toolbar,
+[data-toolbar-anchor^='editable-element-']
+  :is(.cognify-ai-editing-ui-video-toolbar, .cognify-ai-editing-ui-audio-toolbar) {
+  gap: 4px;
+  background: var(--popover);
+  border-color: var(--border);
+  box-shadow: var(--shadow-md);
+}
+[data-toolbar-anchor^='editable-element-'] .cognify-ai-editing-ui-icon-button {
+  color: var(--color-zinc-500);
+}
+.dark [data-toolbar-anchor^='editable-element-'] .cognify-ai-editing-ui-icon-button {
+  color: var(--color-zinc-400);
+}
+.dark [data-toolbar-anchor^='editable-element-'] .cognify-ai-editing-ui-icon-button:hover {
+  background: var(--color-zinc-800);
+  color: var(--color-zinc-100);
+}
