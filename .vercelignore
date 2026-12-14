@@ -15,8 +15,10 @@
 **/.git/**
 /devpost/
 /android/
+/apple/
 /assets/
 /render-service/
 /test-results/
 /coverage/
 /playwright-report/
+/middleware.ts
