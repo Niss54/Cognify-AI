@@ -8,6 +8,8 @@
 **/.next/
 **/dist/
 **/data/
+!android/app/src/main/kotlin/com/niss/cognifyai/data/
+!android/app/src/main/kotlin/com/niss/cognifyai/data/**
 *.log
 *.tsbuildinfo
 *.key
