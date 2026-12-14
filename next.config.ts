@@ -4,7 +4,10 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   // Keep Next dev from creating or rewriting repository agent instructions.
   agentRules: false,
-  output: 'standalone',
+  // Keep standalone for Docker/Railway and local builds; Vercel's Next.js 16.3
+  // build adapter crashes with ENOENT on .next/next-server.js.nft.json when
+  // standalone output is enabled on Vercel.
+  output: process.env.VERCEL ? undefined : 'standalone',
   // The browser's OAuth callback carries a single-use code and state in its query.
   logging: { incomingRequests: { ignore: [/^\/auth\/callback(?:[/?]|$)/] } },
   env: {
