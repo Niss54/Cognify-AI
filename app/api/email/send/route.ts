@@ -119,7 +119,13 @@ export async function POST(request: NextRequest) {
 
   if (!result.ok) {
     const status =
-      result.reason === 'not-configured' ? 503 : result.reason === 'invalid-input' ? 400 : 502;
+      result.reason === 'not-configured'
+        ? 503
+        : result.reason === 'invalid-input'
+          ? 400
+          : result.reason === 'suppressed'
+            ? 422
+            : 502;
     return NextResponse.json({ ok: false, error: result.message }, { status, headers });
   }
 

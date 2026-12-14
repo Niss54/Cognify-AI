@@ -65,12 +65,13 @@ export async function middleware(request: NextRequest) {
   if (!accessCode) {
     return forward();
   }
-  // Whitelist: access-code endpoints, health check, auth flows, email status
+  // Whitelist: access-code endpoints, health check, auth flows, email status, signed webhooks
   if (
     pathname.startsWith('/api/access-code/') ||
     pathname === '/api/health' ||
     pathname.startsWith('/api/auth/') ||
-    pathname === '/api/email/status'
+    pathname === '/api/email/status' ||
+    pathname === '/api/webhooks/resend'
   ) {
     return forward();
   }

@@ -68,6 +68,7 @@ Built-in email engine (`lib/server/email/`) uses native `fetch` against `https:/
 - `GET /api/email/status` — reports `{ configured, templates }`
 - `GET /api/email/preview?template=welcome` — renders a safe CSP-locked HTML preview (`&format=text` for plain text)
 - `POST /api/email/send` — sends notifications to the signed-in user's verified session email (rate-limited: 5/min/owner)
+- `POST /api/webhooks/resend` — Svix-signed webhook handler (`RESEND_WEBHOOK_SECRET=whsec_...`) that logs delivery events (with masked recipients) and suppresses hard bounces / spam complaints in-process (add a PostgreSQL table before multi-replica scaling)
 
 To send to all users (not just your Resend account email):
 

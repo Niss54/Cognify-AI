@@ -1,5 +1,6 @@
 import 'server-only';
 import { resolveResendConfig } from './config';
+import { isEmailSuppressed } from './webhook';
 import {
   renderEmailTemplate,
   type EmailTemplateName,
@@ -20,7 +21,11 @@ export interface SendEmailInput {
 
 export type SendEmailResult =
   | { readonly ok: true; readonly id: string }
-  | { readonly ok: false; readonly reason: 'not-configured' | 'invalid-input' | 'provider-error'; readonly message: string };
+  | {
+      readonly ok: false;
+      readonly reason: 'not-configured' | 'invalid-input' | 'suppressed' | 'provider-error';
+      readonly message: string;
+    };
 
 export function isValidEmailAddress(email: string): boolean {
   const trimmed = email.trim();
@@ -52,6 +57,13 @@ export async function sendEmail(
   }
   if (replyTo && !isValidEmailAddress(replyTo)) {
     return { ok: false, reason: 'invalid-input', message: 'Invalid reply-to email address.' };
+  }
+  if (isEmailSuppressed(to)) {
+    return {
+      ok: false,
+      reason: 'suppressed',
+      message: 'Recipient email is suppressed after a previous bounce or spam complaint.',
+    };
   }
 
   const fetchImpl = options.fetchImpl ?? fetch;
