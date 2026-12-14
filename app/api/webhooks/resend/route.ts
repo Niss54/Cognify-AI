@@ -13,7 +13,7 @@ export const runtime = 'nodejs';
 const MAX_WEBHOOK_BYTES = 256 * 1024;
 
 const resendEventSchema = z.object({
-  type: z.enum(RESEND_WEBHOOK_EVENTS),
+  type: z.string().min(1).max(120),
   created_at: z.string().optional(),
   data: z
     .object({
@@ -27,8 +27,11 @@ const resendEventSchema = z.object({
         .passthrough()
         .optional(),
     })
-    .passthrough(),
+    .passthrough()
+    .optional(),
 });
+
+const SUPPORTED_EVENT_SET = new Set<string>(RESEND_WEBHOOK_EVENTS);
 
 function extractRecipients(to: string[] | string | undefined): string[] {
   if (!to) return [];
@@ -75,17 +78,32 @@ export async function POST(request: NextRequest) {
   }
 
   const event = parsed.data;
-  const recipients = extractRecipients(event.data.to);
+  if (!SUPPORTED_EVENT_SET.has(event.type)) {
+    console.info(
+      JSON.stringify({
+        scope: 'resend-webhook',
+        event: event.type,
+        ignored: true,
+      }),
+    );
+    return NextResponse.json(
+      { ok: true, received: event.type, ignored: true, suppressedCount: 0 },
+      { status: 200, headers },
+    );
+  }
+
+  const data = event.data ?? {};
+  const recipients = extractRecipients(data.to);
   let suppressedCount = 0;
 
   if (event.type === 'email.complained') {
     for (const recipient of recipients) {
-      suppressEmailRecipient(recipient, 'complained', event.data.email_id);
+      suppressEmailRecipient(recipient, 'complained', data.email_id);
       suppressedCount += 1;
     }
-  } else if (event.type === 'email.bounced' && !isTransientBounce(event.data.bounce?.type)) {
+  } else if (event.type === 'email.bounced' && !isTransientBounce(data.bounce?.type)) {
     for (const recipient of recipients) {
-      suppressEmailRecipient(recipient, 'bounced', event.data.email_id);
+      suppressEmailRecipient(recipient, 'bounced', data.email_id);
       suppressedCount += 1;
     }
   }
@@ -94,7 +112,7 @@ export async function POST(request: NextRequest) {
     JSON.stringify({
       scope: 'resend-webhook',
       event: event.type,
-      emailId: event.data.email_id ?? null,
+      emailId: data.email_id ?? null,
       recipients: recipients.map(maskEmailForLog),
       suppressedCount,
     }),

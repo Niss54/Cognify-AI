@@ -222,7 +222,7 @@ describe('POST /api/webhooks/resend', () => {
     expect(isEmailSuppressed('happy@example.com')).toBe(false);
   });
 
-  it('returns 400 on malformed JSON or unsupported event types', async () => {
+  it('returns 400 on malformed JSON or missing event type, and 200 ignored for non-email Resend events', async () => {
     const nowTs = String(Math.floor(Date.now() / 1000));
     const badJson = '{broken';
     const r1 = await postResendWebhook(
@@ -234,14 +234,30 @@ describe('POST /api/webhooks/resend', () => {
     );
     expect(r1.status).toBe(400);
 
-    const badEvent = JSON.stringify({ type: 'unknown.event', data: {} });
+    const missingType = JSON.stringify({ data: {} });
     const r2 = await postResendWebhook(
-      makeWebhookRequest(badEvent, {
+      makeWebhookRequest(missingType, {
         'svix-id': 'msg_e1',
         'svix-timestamp': nowTs,
-        'svix-signature': sign(badEvent, 'msg_e1', nowTs),
+        'svix-signature': sign(missingType, 'msg_e1', nowTs),
       }),
     );
     expect(r2.status).toBe(400);
+
+    const contactEvent = JSON.stringify({ type: 'contact.created', data: { id: 'cnt_1' } });
+    const r3 = await postResendWebhook(
+      makeWebhookRequest(contactEvent, {
+        'svix-id': 'msg_e2',
+        'svix-timestamp': nowTs,
+        'svix-signature': sign(contactEvent, 'msg_e2', nowTs),
+      }),
+    );
+    expect(r3.status).toBe(200);
+    expect(await r3.json()).toEqual({
+      ok: true,
+      received: 'contact.created',
+      ignored: true,
+      suppressedCount: 0,
+    });
   });
 });
