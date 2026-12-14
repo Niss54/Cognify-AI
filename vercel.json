@@ -1,9 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "nextjs",
-  "installCommand": "pnpm install --frozen-lockfile",
-  "buildCommand": "pnpm run build:packages && pnpm run build",
-  "regions": [
-    "sin1"
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "deploy/vercel",
+  "rewrites": [
+    {
+      "source": "/:path*",
+      "destination": "https://cognify-ai-production.up.railway.app/:path*"
+    }
   ]
 }
