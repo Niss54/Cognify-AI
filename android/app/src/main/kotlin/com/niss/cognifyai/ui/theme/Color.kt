@@ -1,0 +1,51 @@
+package com.niss.cognifyai.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Cognify AI brand palette (aligned with app/globals.css)
+val CognifyPurpleLight = Color(0xFF722ED1)
+val CognifyPurpleDark = Color(0xFF8B47EA)
+val CognifyPurpleDeep = Color(0xFF4C1D95)
+val CognifyTealAccent = Color(0xFF68EACD)
+
+val primaryLight = CognifyPurpleLight
+val onPrimaryLight = Color(0xFFFFFFFF)
+val primaryContainerLight = Color(0xFFF3E8FF)
+val onPrimaryContainerLight = Color(0xFF3B0764)
+val secondaryLight = Color(0xFF0F766E)
+val onSecondaryLight = Color(0xFFFFFFFF)
+val secondaryContainerLight = Color(0xFFCCFBF1)
+val onSecondaryContainerLight = Color(0xFF134E4A)
+val tertiaryLight = Color(0xFFC74115)
+val backgroundLight = Color(0xFFF8F9FC)
+val onBackgroundLight = Color(0xFF141625)
+val surfaceLight = Color(0xFFFFFFFF)
+val onSurfaceLight = Color(0xFF141625)
+val surfaceVariantLight = Color(0xFFEEF0F7)
+val onSurfaceVariantLight = Color(0xFF525870)
+val outlineLight = Color(0xFFD6DAE6)
+val outlineVariantLight = Color(0xFFE7EAF3)
+val errorLight = Color(0xFFDC2626)
+
+val primaryDark = CognifyPurpleDark
+val onPrimaryDark = Color(0xFFFFFFFF)
+val primaryContainerDark = Color(0xFF2E1065)
+val onPrimaryContainerDark = Color(0xFFE9D5FF)
+val secondaryDark = Color(0xFF5EEAD4)
+val onSecondaryDark = Color(0xFF042F2E)
+val secondaryContainerDark = Color(0xFF134E4A)
+val onSecondaryContainerDark = Color(0xFFCCFBF1)
+val tertiaryDark = Color(0xFFFB923C)
+val backgroundDark = Color(0xFF0B0D14)
+val onBackgroundDark = Color(0xFFF3F4F8)
+val surfaceDark = Color(0xFF141724)
+val onSurfaceDark = Color(0xFFF3F4F8)
+val surfaceVariantDark = Color(0xFF1E2235)
+val onSurfaceVariantDark = Color(0xFFA0A7C0)
+val outlineDark = Color(0xFF2D334C)
+val outlineVariantDark = Color(0xFF22273B)
+val errorDark = Color(0xFFF87171)
+
+val StatusOnline = Color(0xFF10B981)
+val StatusOffline = Color(0xFFEF4444)
+val StatusChecking = Color(0xFFF59E0B)

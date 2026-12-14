@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rover race | Cognify AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101c35;color:#f7fbff;font:2.05vw system-ui}canvas{width:100%;display:block}header,footer{position:absolute;left:4%;width:92%;display:flex;align-items:center;gap:1.6vw}header{top:6%}footer{bottom:5%}b{font-size:2.55vw}small{letter-spacing:.13em;color:#8cefd4;font-size:1.3vw}span{margin-left:auto;color:#8cefd4}button{font:inherit;border:0;border-radius:1vw;padding:1vw 1.7vw;background:#324565;color:white;cursor:pointer}#run{background:#81efd6;color:#09162c;min-width:11vw;font-weight:bold}input{flex:1;min-width:5vw;accent-color:#81efd6}output{font-variant-numeric:tabular-nums}</style>
+<canvas width="1400" height="780" aria-label="Two rovers viewed from above on a marked track"></canvas>
+<header><div><small>PHYSICS &nbsp; / &nbsp; CHANGE THE HEAD START</small><br><b>Who is gaining ground?</b></div><span id="a"></span><div id="b" style="color:#ffb471"></div></header>
+<footer><button id="run">Play</button><button id="swap">Swap lead</button><input aria-label="Time" type="range" id="t" min="0" max="18" step=".05" value="0"><output id="clock"></output><button id="reset">Reset</button></footer>
+<script>
+const $=x=>document.getElementById(x),g=document.querySelector('canvas').getContext('2d');
+let flip=false,live=false,last=0;
+function P(x,y,z){const f=1400/(69+z);return [700+(x-24)*f,248+f*(13-z*.6-y)]}
+function face(pts,c){g.fillStyle=c;g.beginPath();pts.forEach(q=>g.lineTo(...P(...q)));g.closePath();g.fill()}
+function block(x,y,z,w,h,d,c,u,s){const X=x+w,Y=y+h,Z=z+d;
+face([[x,y,z],[X,y,z],[X,Y,z],[x,Y,z]],c);
+face([[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z]],u);
+const k=x<24?X:x;face([[k,y,z],[k,Y,z],[k,Y,Z],[k,y,Z]],s)}
+function car(x,z,c){for(let dx of [-1.5,1.5])for(let dz of [-1.6,1])block(x+dx-.55,0,z+dz,1.1,1.15,.72,'#0b1221','#516382','#101b2d');
+block(x-2.1,.68,z-1.22,4.2,1.05,2.4,c,'white',c);block(x-1.15,1.75,z-.92,2.25,1.08,1.8,'#263857',c,'#546889');block(x-.72,2.8,z-.1,.12,1.05,.16,c,c,c);block(x-.96,3.75,z-.3,.6,.4,.6,c,c,c)}
+function paint(){
+const t=+$('t').value,A=2*t+(flip?12:0),B=t+(flip?0:12);
+g.fillStyle='#101c35';g.fillRect(0,0,1400,780);
+block(-3,-.7,-6,54,.7,21,'#223455','#263b5c','#172644');
+for(let k of [-5,4,13])block(-3,0,k,54,.02,.1,'#627196','#647ca2','#34476a');
+for(let x=0;x<=48;x+=3){
+block(x,0,-6,.07,.01,21,'#516488','#415676','#405477');
+if(x%6===0){g.font='23px system-ui';g.fillStyle='#c8d9f8';g.textAlign='center';g.fillText(x+' m',...P(x,0,-8))}}
+car(A,9,'#68eacd');car(B,0,'#ff9d56');
+g.font='bold 24px system-ui';g.fillStyle='#8cefd4';g.fillText('Atlas',...P(A,5,9));g.fillStyle='#ffb471';g.fillText('Pip',...P(B,5,0));
+$('a').textContent='Atlas  '+A.toFixed(1)+' m';$('b').textContent='Pip  '+B.toFixed(1)+' m';$('clock').textContent=t.toFixed(1)+' s';
+$('run').textContent=live?'Pause':'Play'}
+let instant=0;
+function tick(now){if(live){instant=Math.min(18,instant+(now-last)/1000);$('t').value=instant;if(instant>=18)live=false;paint()}last=now;requestAnimationFrame(tick)}
+$('run').onclick=()=>{if(+$('t').value===18)$('t').value=0;instant=+$('t').value;live=!live;paint()};
+$('t').oninput=()=>{live=false;paint()};$('swap').onclick=()=>{flip=!flip;paint()};$('reset').onclick=()=>{live=false;$('t').value=0;paint()};paint();requestAnimationFrame(tick)
+</script></html>
