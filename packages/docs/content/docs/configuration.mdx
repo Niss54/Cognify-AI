@@ -1,0 +1,25 @@
+# Cognify AI classroom configuration
+
+Fraction Lab runs on its own. Open `submission/site/index.html` locally or serve that folder as a static site. It sends no answers to this backend.
+
+For a separate classroom instance, set `DATABASE_URL` to a PostgreSQL connection string. Supply `OPENAI_API_KEY` through the server environment. Save this provider mapping beside the root package.json or set `COGNIFY_AI_CONFIG` to its path.
+
+```yaml title="cognify-ai.yml"
+providers:
+  openai:
+    preset: openai
+    apiKey: ${OPENAI_API_KEY}
+slots:
+  llm: openai:gpt-5.4-mini
+allowUserKeys: false
+```
+
+The full application requires the model to be enabled on the provider account. Visit the home screen and open Fraction Lab. After a lesson, expand the classroom prompt on the report. Only a predefined follow-up goal goes back to the composer. Review the prompt before generating.
+
+## Migrating from the legacy configuration
+
+Map a provider to the `llm` slot. Putting the key in the environment alone does not create a slot. Keep credentials in server-side variables. Keep the private `cognify-ai.yml` file out of Git.
+
+## Turning a provider off
+
+Remove unused providers and slots. Use the per-provider switches listed in `.env.example` for deployment-wide restrictions. Keep the media worker and external tools disabled for the lab.

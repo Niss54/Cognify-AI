@@ -1,0 +1,742 @@
+{
+  "dslVersion": "0.3.0",
+  "stage": {
+    "id": "motion-b023c039-5",
+    "name": "Ahead or faster?",
+    "agentIds": [
+      "gen-yy7QeLrg",
+      "gen--S25ynUT",
+      "gen-Qk7aavax"
+    ],
+    "createdAt": 1797222363605,
+    "updatedAt": 1797222363605,
+    "description": "A physics classroom with two rovers, a live experiment and a transfer quiz.",
+    "generatedAgentConfigs": [
+      {
+        "id": "gen-yy7QeLrg",
+        "name": "Ms. Lane",
+        "role": "teacher",
+        "color": "#3b82f6",
+        "avatar": "/avatars/assist.png",
+        "persona": "Ms. Lane is a warm, patient teacher who explains things in short plain sentences and always checks that nothing feels confusing yet. She likes small everyday examples and never makes anyone feel silly for asking a basic question. She keeps the pace calm and cheerful, like a friendly first-day guide.",
+        "priority": 10,
+        "voiceConfig": {
+          "voiceId": "voxcpm:auto",
+          "providerId": "voxcpm-tts"
+        },
+        "voiceDesign": {
+          "gender": "female",
+          "texture": "warm, clear, gently upbeat",
+          "delivery": "calm measured encouraging",
+          "identity": "middle-aged female teacher"
+        }
+      },
+      {
+        "id": "gen--S25ynUT",
+        "name": "Mia",
+        "role": "student",
+        "color": "#10b981",
+        "avatar": "/avatars/teacher-2.png",
+        "persona": "Mia is a curious classmate who asks the very question you were about to ask. She likes to try buttons first and figure things out by clicking around. She says short, friendly things and is happy to be wrong out loud.",
+        "priority": 5,
+        "voiceConfig": {
+          "voiceId": "voxcpm:auto",
+          "providerId": "voxcpm-tts"
+        },
+        "voiceDesign": {
+          "gender": "female",
+          "texture": "bright, light, youthful",
+          "delivery": "curious quick friendly",
+          "identity": "young female student"
+        }
+      },
+      {
+        "id": "gen-Qk7aavax",
+        "name": "Leo",
+        "role": "student",
+        "color": "#f59e0b",
+        "avatar": "/avatars/curious.png",
+        "persona": "Leo is an easy-going classmate who sums things up in plain words after a page. He asks practical questions about what to click next. He is a bit cautious and likes knowing he cannot break anything.",
+        "priority": 4,
+        "voiceConfig": {
+          "voiceId": "voxcpm:auto",
+          "providerId": "voxcpm-tts"
+        },
+        "voiceDesign": {
+          "gender": "male",
+          "texture": "relaxed, soft, low",
+          "delivery": "easy reassuring slightly slow",
+          "identity": "young male student"
+        }
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "motion-b023c039-5-1",
+      "stageId": "motion-b023c039-5",
+      "type": "slide",
+      "title": "Ahead or faster?",
+      "order": 1,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "slide-1",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#FBF8F2",
+            "themeColors": [
+              "#6D28D9",
+              "#7C3AED",
+              "#10B981",
+              "#F59E7B",
+              "#1F2340"
+            ],
+            "fontColor": "#1F2340",
+            "fontName": "Arial"
+          },
+          "background": {
+            "type": "solid",
+            "color": "#112340"
+          },
+          "elements": [
+            {
+              "id": "word10",
+              "type": "text",
+              "left": 52,
+              "top": 42,
+              "width": 740,
+              "height": 28.8,
+              "rotate": 0,
+              "content": "<p style=\"font-size:18px;color:#85f5d5;font-weight:bold;text-align:left;\">COGNIFY AI    /    PHYSICS     /     PREDICT</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#85f5d5",
+              "lineHeight": 1.22,
+              "vAlign": "top"
+            },
+            {
+              "id": "word11",
+              "type": "text",
+              "left": 895,
+              "top": 40,
+              "width": 65,
+              "height": 33.6,
+              "rotate": 0,
+              "content": "<p style=\"font-size:21px;color:#b9cae4;font-weight:bold;text-align:left;\">01</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#b9cae4",
+              "lineHeight": 1.22,
+              "vAlign": "top"
+            },
+            {
+              "id": "word12",
+              "type": "text",
+              "left": 50,
+              "top": 102,
+              "width": 915,
+              "height": 76.80000000000001,
+              "rotate": 0,
+              "content": "<p style=\"font-size:48px;color:#f1f6ff;font-weight:bold;text-align:left;\">Who is faster at six seconds?</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#f1f6ff",
+              "lineHeight": 1.22,
+              "vAlign": "top"
+            },
+            {
+              "id": "word13",
+              "type": "text",
+              "left": 52,
+              "top": 179,
+              "width": 900,
+              "height": 36.800000000000004,
+              "rotate": 0,
+              "content": "<p style=\"font-size:23px;color:#b9cae4;font-weight:normal;text-align:left;\">Two rovers. One head start. Make a prediction before they move.</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#b9cae4",
+              "lineHeight": 1.22,
+              "vAlign": "top"
+            },
+            {
+              "id": "word1",
+              "type": "text",
+              "left": 54,
+              "top": 280,
+              "width": 100,
+              "height": 32,
+              "rotate": 0,
+              "content": "<p style=\"font-size:20px;color:#85f5d5;font-weight:bold;text-align:left;\">Atlas</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#85f5d5",
+              "lineHeight": 1.22,
+              "vAlign": "top"
+            },
+            {
+              "id": "shape2",
+              "type": "shape",
+              "left": 175,
+              "top": 292,
+              "width": 284,
+              "height": 7,
+              "rotate": 0,
+              "viewBox": [
+                284,
+                7
+              ],
+              "path": "M 0 0 L 284 0 L 284 7 L 0 7 Z",
+              "fixedRatio": false,
+              "fill": "#85f5d5"
+            },
+            {
+              "id": "shape3",
+              "type": "shape",
+              "left": 453,
+              "top": 283,
+              "width": 23,
+              "height": 24,
+              "rotate": 0,
+              "viewBox": [
+                23,
+                24
+              ],
+              "path": "M 0 0 L 23 0 L 23 24 L 0 24 Z",
+              "fixedRatio": false,
+              "fill": "#85f5d5"
+            },
+            {
+              "id": "word4",
+              "type": "text",
+              "left": 494,
+              "top": 280,
+              "width": 200,
+              "height": 33.6,
+              "rotate": 0,
+              "content": "<p style=\"font-size:21px;color:#85f5d5;font-weight:bold;text-align:left;\">12 metres</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#85f5d5",
+              "lineHeight": 1.22,
+              "vAlign": "top"
+            },
+            {
+              "id": "word5",
+              "type": "text",
+              "left": 54,
+              "top": 370,
+              "width": 100,
+              "height": 32,
+              "rotate": 0,
+              "content": "<p style=\"font-size:20px;color:#ffb37e;font-weight:bold;text-align:left;\">Pip</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#ffb37e",
+              "lineHeight": 1.22,
+              "vAlign": "top"
+            },
+            {
+              "id": "shape6",
+              "type": "shape",
+              "left": 175,
+              "top": 382,
+              "width": 426,
+              "height": 7,
+              "rotate": 0,
+              "viewBox": [
+                426,
+                7
+              ],
+              "path": "M 0 0 L 426 0 L 426 7 L 0 7 Z",
+              "fixedRatio": false,
+              "fill": "#ffb37e"
+            },
+            {
+              "id": "shape7",
+              "type": "shape",
+              "left": 595,
+              "top": 373,
+              "width": 23,
+              "height": 24,
+              "rotate": 0,
+              "viewBox": [
+                23,
+                24
+              ],
+              "path": "M 0 0 L 23 0 L 23 24 L 0 24 Z",
+              "fixedRatio": false,
+              "fill": "#ffb37e"
+            },
+            {
+              "id": "word8",
+              "type": "text",
+              "left": 636,
+              "top": 370,
+              "width": 200,
+              "height": 33.6,
+              "rotate": 0,
+              "content": "<p style=\"font-size:21px;color:#ffb37e;font-weight:bold;text-align:left;\">18 metres</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#ffb37e",
+              "lineHeight": 1.22,
+              "vAlign": "top"
+            },
+            {
+              "id": "word9",
+              "type": "text",
+              "left": 52,
+              "top": 473,
+              "width": 888,
+              "height": 43.2,
+              "rotate": 0,
+              "content": "<p style=\"font-size:27px;color:#f1f6ff;font-weight:bold;text-align:left;\">What else would you need to know?</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#f1f6ff",
+              "lineHeight": 1.22,
+              "vAlign": "top"
+            }
+          ]
+        }
+      },
+      "actions": [
+        {
+          "id": "say14",
+          "type": "speech",
+          "text": "Pip is ahead. Does that mean Pip is faster?",
+          "agentId": "gen-yy7QeLrg"
+        },
+        {
+          "id": "say15",
+          "type": "speech",
+          "text": "I think Pip is faster because it has travelled farther.",
+          "agentId": "gen--S25ynUT"
+        },
+        {
+          "id": "say16",
+          "type": "speech",
+          "text": "What if it started ahead?",
+          "agentId": "gen-Qk7aavax"
+        }
+      ],
+      "createdAt": 1797222363605,
+      "updatedAt": 1797222363605
+    },
+    {
+      "id": "motion-b023c039-5-2",
+      "stageId": "motion-b023c039-5",
+      "type": "interactive",
+      "title": "The rover experiment",
+      "order": 2,
+      "content": {
+        "type": "interactive",
+        "url": "",
+        "html": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Rover race | Cognify AI</title>\n<style>\n*{box-sizing:border-box}body{margin:0;background:#101c35;color:#f7fbff;font:2.05vw system-ui}canvas{width:100%;display:block}header,footer{position:absolute;left:4%;width:92%;display:flex;align-items:center;gap:1.6vw}header{top:6%}footer{bottom:5%}b{font-size:2.55vw}small{letter-spacing:.13em;color:#8cefd4;font-size:1.3vw}span{margin-left:auto;color:#8cefd4}button{font:inherit;border:0;border-radius:1vw;padding:1vw 1.7vw;background:#324565;color:white;cursor:pointer}#run{background:#81efd6;color:#09162c;min-width:11vw;font-weight:bold}input{flex:1;min-width:5vw;accent-color:#81efd6}output{font-variant-numeric:tabular-nums}</style>\n<canvas width=\"1400\" height=\"780\" aria-label=\"Two rovers viewed from above on a marked track\"></canvas>\n<header><div><small>PHYSICS &nbsp; / &nbsp; CHANGE THE HEAD START</small><br><b>Who is gaining ground?</b></div><span id=\"a\"></span><div id=\"b\" style=\"color:#ffb471\"></div></header>\n<footer><button id=\"run\">Play</button><button id=\"swap\">Swap lead</button><input aria-label=\"Time\" type=\"range\" id=\"t\" min=\"0\" max=\"18\" step=\".05\" value=\"0\"><output id=\"clock\"></output><button id=\"reset\">Reset</button></footer>\n<script>\nconst $=x=>document.getElementById(x),g=document.querySelector('canvas').getContext('2d');\nlet flip=false,live=false,last=0;\nfunction P(x,y,z){const f=1400/(69+z);return [700+(x-24)*f,248+f*(13-z*.6-y)]}\nfunction face(pts,c){g.fillStyle=c;g.beginPath();pts.forEach(q=>g.lineTo(...P(...q)));g.closePath();g.fill()}\nfunction block(x,y,z,w,h,d,c,u,s){const X=x+w,Y=y+h,Z=z+d;\nface([[x,y,z],[X,y,z],[X,Y,z],[x,Y,z]],c);\nface([[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z]],u);\nconst k=x<24?X:x;face([[k,y,z],[k,Y,z],[k,Y,Z],[k,y,Z]],s)}\nfunction car(x,z,c){for(let dx of [-1.5,1.5])for(let dz of [-1.6,1])block(x+dx-.55,0,z+dz,1.1,1.15,.72,'#0b1221','#516382','#101b2d');\nblock(x-2.1,.68,z-1.22,4.2,1.05,2.4,c,'white',c);block(x-1.15,1.75,z-.92,2.25,1.08,1.8,'#263857',c,'#546889');block(x-.72,2.8,z-.1,.12,1.05,.16,c,c,c);block(x-.96,3.75,z-.3,.6,.4,.6,c,c,c)}\nfunction paint(){\nconst t=+$('t').value,A=2*t+(flip?12:0),B=t+(flip?0:12);\ng.fillStyle='#101c35';g.fillRect(0,0,1400,780);\nblock(-3,-.7,-6,54,.7,21,'#223455','#263b5c','#172644');\nfor(let k of [-5,4,13])block(-3,0,k,54,.02,.1,'#627196','#647ca2','#34476a');\nfor(let x=0;x<=48;x+=3){\nblock(x,0,-6,.07,.01,21,'#516488','#415676','#405477');\nif(x%6===0){g.font='23px system-ui';g.fillStyle='#c8d9f8';g.textAlign='center';g.fillText(x+' m',...P(x,0,-8))}}\ncar(A,9,'#68eacd');car(B,0,'#ff9d56');\ng.font='bold 24px system-ui';g.fillStyle='#8cefd4';g.fillText('Atlas',...P(A,5,9));g.fillStyle='#ffb471';g.fillText('Pip',...P(B,5,0));\n$('a').textContent='Atlas  '+A.toFixed(1)+' m';$('b').textContent='Pip  '+B.toFixed(1)+' m';$('clock').textContent=t.toFixed(1)+' s';\n$('run').textContent=live?'Pause':'Play'}\nlet instant=0;\nfunction tick(now){if(live){instant=Math.min(18,instant+(now-last)/1000);$('t').value=instant;if(instant>=18)live=false;paint()}last=now;requestAnimationFrame(tick)}\n$('run').onclick=()=>{if(+$('t').value===18)$('t').value=0;instant=+$('t').value;live=!live;paint()};\n$('t').oninput=()=>{live=false;paint()};$('swap').onclick=()=>{flip=!flip;paint()};$('reset').onclick=()=>{live=false;$('t').value=0;paint()};paint();requestAnimationFrame(tick)\n</script></html>\n"
+      },
+      "actions": [
+        {
+          "id": "say17",
+          "type": "speech",
+          "text": "Start the clock. Watch the gap between the rovers. Swap the head start and repeat.",
+          "agentId": "gen-yy7QeLrg"
+        }
+      ],
+      "createdAt": 1797222363605,
+      "updatedAt": 1797222363605
+    },
+    {
+      "id": "motion-b023c039-5-3",
+      "stageId": "motion-b023c039-5",
+      "type": "slide",
+      "title": "One second of evidence",
+      "order": 3,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "slide-3",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#FBF8F2",
+            "themeColors": [
+              "#6D28D9",
+              "#7C3AED",
+              "#10B981",
+              "#F59E7B",
+              "#1F2340"
+            ],
+            "fontColor": "#1F2340",
+            "fontName": "Arial"
+          },
+          "background": {
+            "type": "solid",
+            "color": "#112340"
+          },
+          "elements": [
+            {
+              "id": "word25",
+              "type": "text",
+              "left": 52,
+              "top": 42,
+              "width": 740,
+              "height": 28.8,
+              "rotate": 0,
+              "content": "<p style=\"font-size:18px;color:#85f5d5;font-weight:bold;text-align:left;\">COGNIFY AI    /    PHYSICS     /     EXPLAIN</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#85f5d5",
+              "lineHeight": 1.22,
+              "vAlign": "top"
+            },
+            {
+              "id": "word26",
+              "type": "text",
+              "left": 895,
+              "top": 40,
+              "width": 65,
+              "height": 33.6,
+              "rotate": 0,
+              "content": "<p style=\"font-size:21px;color:#b9cae4;font-weight:bold;text-align:left;\">03</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#b9cae4",
+              "lineHeight": 1.22,
+              "vAlign": "top"
+            },
+            {
+              "id": "word27",
+              "type": "text",
+              "left": 50,
+              "top": 102,
+              "width": 915,
+              "height": 76.80000000000001,
+              "rotate": 0,
+              "content": "<p style=\"font-size:48px;color:#f1f6ff;font-weight:bold;text-align:left;\">Same position. Different speeds.</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#f1f6ff",
+              "lineHeight": 1.22,
+              "vAlign": "top"
+            },
+            {
+              "id": "word28",
+              "type": "text",
+              "left": 52,
+              "top": 179,
+              "width": 900,
+              "height": 36.800000000000004,
+              "rotate": 0,
+              "content": "<p style=\"font-size:23px;color:#b9cae4;font-weight:normal;text-align:left;\">At twelve seconds, both rovers reach the 24 metre mark.</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#b9cae4",
+              "lineHeight": 1.22,
+              "vAlign": "top"
+            },
+            {
+              "id": "shape18",
+              "type": "shape",
+              "left": 52,
+              "top": 255,
+              "width": 430,
+              "height": 180,
+              "rotate": 0,
+              "viewBox": [
+                430,
+                180
+              ],
+              "path": "M 0 0 L 430 0 L 430 180 L 0 180 Z",
+              "fixedRatio": false,
+              "fill": "#203b56"
+            },
+            {
+              "id": "shape19",
+              "type": "shape",
+              "left": 502,
+              "top": 255,
+              "width": 440,
+              "height": 180,
+              "rotate": 0,
+              "viewBox": [
+                440,
+                180
+              ],
+              "path": "M 0 0 L 440 0 L 440 180 L 0 180 Z",
+              "fixedRatio": false,
+              "fill": "#283851"
+            },
+            {
+              "id": "word20",
+              "type": "text",
+              "left": 75,
+              "top": 282,
+              "width": 390,
+              "height": 25.6,
+              "rotate": 0,
+              "content": "<p style=\"font-size:16px;color:#85f5d5;font-weight:bold;text-align:left;\">ATLAS     /     ONE SECOND</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#85f5d5",
+              "lineHeight": 1.22,
+              "vAlign": "top"
+            },
+            {
+              "id": "word21",
+              "type": "text",
+              "left": 525,
+              "top": 282,
+              "width": 390,
+              "height": 25.6,
+              "rotate": 0,
+              "content": "<p style=\"font-size:16px;color:#ffb37e;font-weight:bold;text-align:left;\">PIP     /     ONE SECOND</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#ffb37e",
+              "lineHeight": 1.22,
+              "vAlign": "top"
+            },
+            {
+              "id": "word22",
+              "type": "text",
+              "left": 75,
+              "top": 328,
+              "width": 380,
+              "height": 67.2,
+              "rotate": 0,
+              "content": "<p style=\"font-size:42px;color:#f1f6ff;font-weight:bold;text-align:left;\">24 → 26 m</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#f1f6ff",
+              "lineHeight": 1.22,
+              "vAlign": "top"
+            },
+            {
+              "id": "word23",
+              "type": "text",
+              "left": 525,
+              "top": 328,
+              "width": 380,
+              "height": 67.2,
+              "rotate": 0,
+              "content": "<p style=\"font-size:42px;color:#f1f6ff;font-weight:bold;text-align:left;\">24 → 25 m</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#f1f6ff",
+              "lineHeight": 1.22,
+              "vAlign": "top"
+            },
+            {
+              "id": "word24",
+              "type": "text",
+              "left": 52,
+              "top": 476,
+              "width": 898,
+              "height": 41.6,
+              "rotate": 0,
+              "content": "<p style=\"font-size:26px;color:#85f5d5;font-weight:bold;text-align:left;\">Speed = change in distance ÷ elapsed time</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#85f5d5",
+              "lineHeight": 1.22,
+              "vAlign": "top"
+            }
+          ]
+        }
+      },
+      "actions": [
+        {
+          "id": "say29",
+          "type": "speech",
+          "text": "At the crossing, the positions match. Advance one second.",
+          "agentId": "gen-yy7QeLrg"
+        },
+        {
+          "id": "say30",
+          "type": "speech",
+          "text": "Atlas gained two metres. Pip only gained one.",
+          "agentId": "gen-Qk7aavax"
+        }
+      ],
+      "createdAt": 1797222363605,
+      "updatedAt": 1797222363605
+    },
+    {
+      "id": "motion-b023c039-5-4",
+      "stageId": "motion-b023c039-5",
+      "type": "quiz",
+      "title": "Apply it to water tanks",
+      "order": 4,
+      "content": {
+        "type": "quiz",
+        "questions": [
+          {
+            "id": "transfer",
+            "type": "single",
+            "answer": [
+              "B"
+            ],
+            "points": 10,
+            "options": [
+              {
+                "label": "Tank A, because it holds more water.",
+                "value": "A"
+              },
+              {
+                "label": "Tank B, because it gains 3 litres per minute.",
+                "value": "B"
+              },
+              {
+                "label": "Both tanks fill at the same rate.",
+                "value": "C"
+              }
+            ],
+            "analysis": "In four minutes A gains 4 litres and B gains 12. Divide each change by four minutes. The rates are 1 and 3 L/min.",
+            "question": "In four minutes, tank A goes from 20 to 24 L and tank B goes from 4 to 16 L. Which fills faster?"
+          }
+        ]
+      },
+      "actions": [
+        {
+          "id": "say31",
+          "type": "speech",
+          "text": "Transfer the idea from distance to volume. Which tank fills faster?",
+          "agentId": "gen-yy7QeLrg"
+        }
+      ],
+      "createdAt": 1797222363605,
+      "updatedAt": 1797222363605
+    },
+    {
+      "id": "motion-b023c039-5-5",
+      "stageId": "motion-b023c039-5",
+      "type": "slide",
+      "title": "Design a fair race",
+      "order": 5,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "slide-5",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#FBF8F2",
+            "themeColors": [
+              "#6D28D9",
+              "#7C3AED",
+              "#10B981",
+              "#F59E7B",
+              "#1F2340"
+            ],
+            "fontColor": "#1F2340",
+            "fontName": "Arial"
+          },
+          "background": {
+            "type": "solid",
+            "color": "#112340"
+          },
+          "elements": [
+            {
+              "id": "word35",
+              "type": "text",
+              "left": 52,
+              "top": 42,
+              "width": 740,
+              "height": 28.8,
+              "rotate": 0,
+              "content": "<p style=\"font-size:18px;color:#85f5d5;font-weight:bold;text-align:left;\">COGNIFY AI    /    PROJECT     /     BUILD</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#85f5d5",
+              "lineHeight": 1.22,
+              "vAlign": "top"
+            },
+            {
+              "id": "word36",
+              "type": "text",
+              "left": 895,
+              "top": 40,
+              "width": 65,
+              "height": 33.6,
+              "rotate": 0,
+              "content": "<p style=\"font-size:21px;color:#b9cae4;font-weight:bold;text-align:left;\">05</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#b9cae4",
+              "lineHeight": 1.22,
+              "vAlign": "top"
+            },
+            {
+              "id": "word37",
+              "type": "text",
+              "left": 50,
+              "top": 102,
+              "width": 915,
+              "height": 76.80000000000001,
+              "rotate": 0,
+              "content": "<p style=\"font-size:48px;color:#f1f6ff;font-weight:bold;text-align:left;\">Design a fair race.</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#f1f6ff",
+              "lineHeight": 1.22,
+              "vAlign": "top"
+            },
+            {
+              "id": "word38",
+              "type": "text",
+              "left": 52,
+              "top": 179,
+              "width": 900,
+              "height": 36.800000000000004,
+              "rotate": 0,
+              "content": "<p style=\"font-size:23px;color:#b9cae4;font-weight:normal;text-align:left;\">Choose a starting gap so that both rovers finish together.</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#b9cae4",
+              "lineHeight": 1.22,
+              "vAlign": "top"
+            },
+            {
+              "id": "word32",
+              "type": "text",
+              "left": 60,
+              "top": 267,
+              "width": 900,
+              "height": 44.800000000000004,
+              "rotate": 0,
+              "content": "<p style=\"font-size:28px;color:#85f5d5;font-weight:bold;text-align:left;\">01    Set a finish line at 40 metres.</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#85f5d5",
+              "lineHeight": 1.22,
+              "vAlign": "top"
+            },
+            {
+              "id": "word33",
+              "type": "text",
+              "left": 60,
+              "top": 339,
+              "width": 910,
+              "height": 44.800000000000004,
+              "rotate": 0,
+              "content": "<p style=\"font-size:28px;color:#f1f6ff;font-weight:bold;text-align:left;\">02    Atlas travels at 2 m/s. Pip travels at 1 m/s.</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#f1f6ff",
+              "lineHeight": 1.22,
+              "vAlign": "top"
+            },
+            {
+              "id": "word34",
+              "type": "text",
+              "left": 60,
+              "top": 410,
+              "width": 910,
+              "height": 44.800000000000004,
+              "rotate": 0,
+              "content": "<p style=\"font-size:28px;color:#ffb37e;font-weight:bold;text-align:left;\">03    Defend your answer with a distance–time graph.</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#ffb37e",
+              "lineHeight": 1.22,
+              "vAlign": "top"
+            }
+          ]
+        }
+      },
+      "actions": [
+        {
+          "id": "say39",
+          "type": "speech",
+          "text": "What head start would Pip need for both rovers to arrive together?",
+          "agentId": "gen-yy7QeLrg"
+        }
+      ],
+      "createdAt": 1797222363605,
+      "updatedAt": 1797222363605
+    }
+  ],
+  "outline": {
+    "outlines": [],
+    "requirement": "Ahead or faster?",
+    "generationComplete": true
+  }
+}

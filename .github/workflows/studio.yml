@@ -1,0 +1,40 @@
+name: Studio verification
+on: [push, pull_request]
+permissions:
+  contents: read
+concurrency:
+  group: studio-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [production, suite-1, suite-2, suite-3, suite-4]
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.28.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.24.0'
+          cache: pnpm
+      - run: node scripts/release-audit.cjs
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build:packages
+      - run: pnpm run test:motion
+      - if: matrix.task == 'production'
+        run: pnpm run build
+        env:
+          NODE_OPTIONS: --max-old-space-size=4608
+          RAYON_NUM_THREADS: '2'
+      - if: matrix.task != 'production'
+        env:
+          TASK: ${{ matrix.task }}
+        run: pnpm exec vitest run --pool=forks --maxWorkers=2 --shard="${TASK#suite-}/4"
