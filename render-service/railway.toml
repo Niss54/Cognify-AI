@@ -1,13 +1,12 @@
-# Railway deployment configuration for optional Cognify AI MP4 Video Render Worker
-# BuildKit automatically uses render-service/Dockerfile.dockerignore when Root Directory = "/".
-# On Railway managed containers, set RENDER_EGRESS_LOCKDOWN=false.
+# Railway deployment configuration for Cognify AI Render Service
+# Set Root Directory to `render-service` in Railway when deploying this service.
 
 [build]
 builder = "DOCKERFILE"
-dockerfilePath = "render-service/Dockerfile"
+dockerfilePath = "Dockerfile"
 
 [deploy]
-healthcheckPath = "/health"
+healthcheckPath = "/healthz"
 healthcheckTimeout = 120
 restartPolicyType = "ON_FAILURE"
 restartPolicyMaxRetries = 5
