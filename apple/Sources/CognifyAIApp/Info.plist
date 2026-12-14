@@ -30,7 +30,17 @@
 				<string>cognify-ai</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.niss.cognifyai.google</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.156684708616-3uniee5ak8dctikqrelsdq2vffk9rusr</string>
+			</array>
+		</dict>
 	</array>
+	<key>GIDClientID</key>
+	<string>156684708616-3uniee5ak8dctikqrelsdq2vffk9rusr.apps.googleusercontent.com</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>

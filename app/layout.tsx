@@ -71,6 +71,9 @@ export const metadata: Metadata = {
   formatDetection: {
     telephone: false,
   },
+  verification: {
+    google: 'WgcaKxzeG9Kqbk2KKlaoWkoTkwtstqCsGEIcz8T8LhQ',
+  },
 };
 export default async function RootLayout({
   children,

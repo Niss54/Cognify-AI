@@ -52,6 +52,11 @@ The supplied YAML requires **all three** referenced provider keys. Remove a prov
 5. Test two accounts in separate browser profiles. Create a private classroom as A, then verify that B cannot open its private URL. Verify sign-out and cancellation. Complete the required Google audience publishing and branding steps before giving judges access.
 6. Native app sign-in opens the system browser under [Google's OAuth policy](https://developers.google.com/identity/protocols/oauth2/policies). The session stays in that browser. The embedded app has no native account handoff yet.
 
+Public OAuth Client IDs (non-secret; keep Client Secret only in Railway Variables):
+- **Web:** `156684708616-f52q3552j5lhfgaj49fthrqmi8rkulta.apps.googleusercontent.com`
+- **Android (`com.niss.cognifyai`):** `156684708616-uqcok57aup1vm9uk8v7jgs1mdfs3mshh.apps.googleusercontent.com` (stored in `android/app/src/main/res/values/strings.xml`)
+- **iOS (`com.niss.cognifyai`):** `156684708616-3uniee5ak8dctikqrelsdq2vffk9rusr.apps.googleusercontent.com` (stored in `apple/Sources/CognifyAIApp/Info.plist`)
+
 ## Email/password authentication (Neon Auth)
 
 Full email/password UI and API routes are built in:
