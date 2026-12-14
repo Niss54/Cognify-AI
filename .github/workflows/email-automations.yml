@@ -1,0 +1,26 @@
+name: Scheduled email automations
+
+on:
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run-automations:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cognify AI email automations
+        env:
+          AUTOMATION_URL: ${{ secrets.EMAIL_AUTOMATION_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$AUTOMATION_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "EMAIL_AUTOMATION_URL or CRON_SECRET secret not configured yet — skipping."
+            exit 0
+          fi
+          curl --fail-with-body --silent --show-error -X POST \
+            -H "x-cognify-cron-secret: $CRON_SECRET" \
+            "$AUTOMATION_URL"

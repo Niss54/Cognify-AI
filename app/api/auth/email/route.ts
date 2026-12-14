@@ -7,6 +7,7 @@ import {
   readUpstreamNeonCookie,
 } from '@/lib/server/identity/host/neon-auth-client';
 import { sendTemplateEmail } from '@/lib/server/email/client';
+import { enrollUserForEmailAutomations } from '@/lib/server/email/automations';
 import { isResendConfigured } from '@/lib/server/email/config';
 
 export const runtime = 'nodejs';
@@ -162,6 +163,11 @@ export async function POST(request: NextRequest) {
     if (!result.ok) {
       return NextResponse.json({ ok: false, error: result.error }, { status: result.status, headers });
     }
+    enrollUserForEmailAutomations({
+      email: payload.email,
+      name: payload.name,
+      appUrl: origin,
+    });
     if (isResendConfigured()) {
       void sendTemplateEmail('welcome', payload.email, {
         name: payload.name,

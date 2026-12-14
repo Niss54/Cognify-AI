@@ -1,8 +1,14 @@
 import 'server-only';
 import { resolveResendConfig } from './config';
+import {
+  buildUnsubscribeUrl,
+  isEmailUnsubscribed,
+  type EmailCategory,
+} from './preferences';
 import { isEmailSuppressed } from './webhook';
 import {
   renderEmailTemplate,
+  safeEmailUrl,
   type EmailTemplateName,
   type EmailTemplatePropsMap,
 } from './templates';
@@ -17,15 +23,32 @@ export interface SendEmailInput {
   readonly text: string;
   readonly replyTo?: string;
   readonly tags?: ReadonlyArray<{ readonly name: string; readonly value: string }>;
+  readonly category?: EmailCategory;
+  readonly unsubscribeUrl?: string;
 }
 
 export type SendEmailResult =
   | { readonly ok: true; readonly id: string }
   | {
       readonly ok: false;
-      readonly reason: 'not-configured' | 'invalid-input' | 'suppressed' | 'provider-error';
+      readonly reason:
+        | 'not-configured'
+        | 'invalid-input'
+        | 'suppressed'
+        | 'unsubscribed'
+        | 'provider-error';
       readonly message: string;
     };
+
+function categoryForTemplate(template: EmailTemplateName): EmailCategory {
+  if (template === 'verifyEmail' || template === 'passwordReset' || template === 'signInAlert') {
+    return 'security';
+  }
+  if (template === 'day3FollowUp' || template === 'learningUpdate') {
+    return 'digest';
+  }
+  return 'transactional';
+}
 
 export function isValidEmailAddress(email: string): boolean {
   const trimmed = email.trim();
@@ -65,6 +88,25 @@ export async function sendEmail(
       message: 'Recipient email is suppressed after a previous bounce or spam complaint.',
     };
   }
+  const category = input.category ?? 'transactional';
+  if (category !== 'security' && isEmailUnsubscribed(to)) {
+    return {
+      ok: false,
+      reason: 'unsubscribed',
+      message: 'Recipient has unsubscribed from non-security Cognify AI emails.',
+    };
+  }
+
+  const unsubUrl = input.unsubscribeUrl
+    ? safeEmailUrl(input.unsubscribeUrl, '')
+    : buildUnsubscribeUrl(to, config.publicUrl, options.env ?? process.env);
+  const customHeaders =
+    unsubUrl && !CRLF_RE.test(unsubUrl)
+      ? {
+          'List-Unsubscribe': `<${unsubUrl}>`,
+          'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+        }
+      : undefined;
 
   const fetchImpl = options.fetchImpl ?? fetch;
   try {
@@ -82,6 +124,7 @@ export async function sendEmail(
         text: input.text,
         ...(replyTo ? { reply_to: replyTo } : {}),
         ...(input.tags && input.tags.length > 0 ? { tags: input.tags } : {}),
+        ...(customHeaders ? { headers: customHeaders } : {}),
       }),
       cache: 'no-store',
       signal: AbortSignal.timeout(10_000),
@@ -123,10 +166,20 @@ export async function sendTemplateEmail<K extends EmailTemplateName>(
       message: 'Set RESEND_API_KEY and RESEND_FROM_EMAIL to enable email delivery.',
     };
   }
-  const rendered = renderEmailTemplate(template, {
-    ...props,
-    appUrl: props.appUrl ?? config.publicUrl,
-  } as EmailTemplatePropsMap[K]);
+  const appUrl = props.appUrl ?? config.publicUrl;
+  const category = categoryForTemplate(template);
+  const unsubscribeUrl = buildUnsubscribeUrl(to, appUrl, options.env ?? process.env);
+  const rendered = renderEmailTemplate(
+    template,
+    {
+      ...props,
+      appUrl,
+    } as EmailTemplatePropsMap[K],
+    {
+      unsubscribeUrl,
+      isSecurityEmail: category === 'security',
+    },
+  );
 
   return sendEmail(
     {
@@ -134,6 +187,8 @@ export async function sendTemplateEmail<K extends EmailTemplateName>(
       subject: rendered.subject,
       html: rendered.html,
       text: rendered.text,
+      category,
+      unsubscribeUrl,
       tags: [{ name: 'template', value: template }],
     },
     options,

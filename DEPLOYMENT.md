@@ -63,11 +63,13 @@ Set `NEON_AUTH_BASE_URL` (and optionally `NEON_AUTH_JWKS_URL`) on Railway. In th
 
 ## Transactional email (Resend)
 
-Built-in email engine (`lib/server/email/`) uses native `fetch` against `https://api.resend.com/emails` with 6 classic branded HTML + plain-text templates: `welcome`, `verifyEmail`, `passwordReset`, `signInAlert`, `courseReady`, and `learningUpdate`.
+Built-in email engine (`lib/server/email/`) uses native `fetch` against `https://api.resend.com/emails` with 7 classic branded HTML + plain-text templates: `welcome`, `verifyEmail`, `passwordReset`, `signInAlert`, `courseReady`, `learningUpdate`, and `day3FollowUp`. Every template includes a visible **Unsubscribe** link (and outgoing emails carry RFC 8058 `List-Unsubscribe` + `List-Unsubscribe-Post` headers).
 
 - `GET /api/email/status` — reports `{ configured, templates }`
 - `GET /api/email/preview?template=welcome` — renders a safe CSP-locked HTML preview (`&format=text` for plain text)
 - `POST /api/email/send` — sends notifications to the signed-in user's verified session email (rate-limited: 5/min/owner)
+- `GET` / `POST /api/email/unsubscribe` + `/unsubscribe` — HMAC-signed one-click unsubscribe / resubscribe for non-security emails (`EMAIL_UNSUBSCRIBE_SECRET`, or falls back to `GOOGLE_SESSION_SECRET` / `COGNIFY_AI_SECRET_KEY`; security emails stay active).
+- `POST` / `GET /api/email/automations/run` — runs due Day-3 follow-ups and weekly learning digests enrolled on `/signup`. Protected by `x-cognify-cron-secret: <CRON_SECRET>`. Paired with `.github/workflows/email-automations.yml` (set `EMAIL_AUTOMATION_URL` and `CRON_SECRET` GitHub repository secrets + `CRON_SECRET` on Railway to activate daily 09:00 UTC runs).
 - `POST /api/webhooks/resend` — Svix-signed webhook handler (`RESEND_WEBHOOK_SECRET=whsec_...`) that logs delivery events (with masked recipients) and suppresses hard bounces / spam complaints in-process (add a PostgreSQL table before multi-replica scaling)
 
 To send to all users (not just your Resend account email):

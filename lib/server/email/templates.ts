@@ -4,7 +4,8 @@ export type EmailTemplateName =
   | 'passwordReset'
   | 'signInAlert'
   | 'courseReady'
-  | 'learningUpdate';
+  | 'learningUpdate'
+  | 'day3FollowUp';
 
 export const EMAIL_TEMPLATE_NAMES: readonly EmailTemplateName[] = [
   'welcome',
@@ -13,6 +14,7 @@ export const EMAIL_TEMPLATE_NAMES: readonly EmailTemplateName[] = [
   'signInAlert',
   'courseReady',
   'learningUpdate',
+  'day3FollowUp',
 ] as const;
 
 export interface RenderedEmail {
@@ -63,6 +65,15 @@ export interface EmailTemplatePropsMap {
     ctaLabel?: string;
     ctaUrl?: string;
   };
+  day3FollowUp: {
+    name?: string;
+    appUrl: string;
+  };
+}
+
+export interface EmailRenderOptions {
+  readonly unsubscribeUrl?: string;
+  readonly isSecurityEmail?: boolean;
 }
 
 export function escapeHtml(value: string): string {
@@ -108,11 +119,21 @@ interface BaseLayoutInput {
   readonly ctaLabel?: string;
   readonly ctaUrl?: string;
   readonly footnote?: string;
+  readonly unsubscribeUrl?: string;
+  readonly isSecurityEmail?: boolean;
+}
+
+function resolveFooterUnsubscribeUrl(origin: string, raw?: string): string {
+  return raw ? safeEmailUrl(raw, `${origin}/unsubscribe`) : `${origin}/unsubscribe`;
 }
 
 function renderBaseLayout(input: BaseLayoutInput): string {
-  const base = safeEmailUrl(input.appUrl, 'https://cognify-ai-production.up.railway.app');
+  const base = safeEmailUrl(input.appUrl, 'https://cognifier.in');
   const origin = new URL(base).origin;
+  const unsubUrl = resolveFooterUnsubscribeUrl(origin, input.unsubscribeUrl);
+  const unsubNote = input.isSecurityEmail
+    ? 'Manage email preferences or unsubscribe from learning emails:'
+    : 'Prefer fewer emails? You can unsubscribe anytime:';
   const ctaHtml =
     input.ctaLabel && input.ctaUrl
       ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 12px 0;">
@@ -179,12 +200,16 @@ function renderBaseLayout(input: BaseLayoutInput): string {
               <p style="margin:0 0 8px 0;">
                 <strong>Cognify AI</strong> &middot; Interactive multi-agent classrooms, built by NISS.
               </p>
-              <p style="margin:0;">
+              <p style="margin:0 0 8px 0;">
                 <a href="${escapeHtml(origin)}/privacy" style="color:#722ed1;text-decoration:none;">Privacy Policy</a>
                 &nbsp;&middot;&nbsp;
                 <a href="${escapeHtml(origin)}/terms" style="color:#722ed1;text-decoration:none;">Terms of Service</a>
                 &nbsp;&middot;&nbsp;
                 <a href="${escapeHtml(origin)}" style="color:#722ed1;text-decoration:none;">Open Studio</a>
+              </p>
+              <p style="margin:0;color:#64708a;">
+                ${escapeHtml(unsubNote)}
+                <a href="${escapeHtml(unsubUrl)}" style="color:#722ed1;text-decoration:underline;">Unsubscribe</a>
               </p>
             </td>
           </tr>
@@ -199,11 +224,18 @@ function renderBaseLayout(input: BaseLayoutInput): string {
 export function renderEmailTemplate<K extends EmailTemplateName>(
   template: K,
   props: EmailTemplatePropsMap[K],
+  options: EmailRenderOptions = {},
 ): RenderedEmail {
-  const origin = new URL(
-    safeEmailUrl(props.appUrl, 'https://cognify-ai-production.up.railway.app'),
-  ).origin;
+  const origin = new URL(safeEmailUrl(props.appUrl, 'https://cognifier.in')).origin;
+  const unsubUrl = resolveFooterUnsubscribeUrl(origin, options.unsubscribeUrl);
+  const isSecurityEmail =
+    options.isSecurityEmail ??
+    (template === 'verifyEmail' || template === 'passwordReset' || template === 'signInAlert');
+  const footerText = isSecurityEmail
+    ? `Manage email preferences / Unsubscribe from learning emails: ${unsubUrl}`
+    : `Unsubscribe: ${unsubUrl}`;
 
+  const render = (): RenderedEmail => {
   switch (template) {
     case 'welcome': {
       const p = props as EmailTemplatePropsMap['welcome'];
@@ -216,6 +248,8 @@ export function renderEmailTemplate<K extends EmailTemplateName>(
           preheader: 'Turn any topic, question, or PDF into an interactive classroom.',
           eyebrow: 'Welcome',
           title: 'Welcome to Cognify AI',
+          unsubscribeUrl: unsubUrl,
+          isSecurityEmail,
           bodyHtml: `
             <p style="margin:0 0 14px 0;">${escapeHtml(greet)}</p>
             <p style="margin:0 0 14px 0;">Your personal Cognify AI workspace has been created${escapeHtml(via)}. Upload a PDF handout, enter any topic, or open an interactive lab to start building multi-agent classrooms.</p>
@@ -264,6 +298,8 @@ export function renderEmailTemplate<K extends EmailTemplateName>(
           preheader: `Confirm your email address. Expires in ${mins} minutes.`,
           eyebrow: 'Verification',
           title: 'Confirm your email address',
+          unsubscribeUrl: unsubUrl,
+          isSecurityEmail,
           bodyHtml: `
             <p style="margin:0 0 14px 0;">${escapeHtml(greet)}</p>
             <p style="margin:0 0 10px 0;">Please verify your email address to finish securing your Cognify AI account. This verification expires in <strong>${escapeHtml(String(mins))} minutes</strong>.</p>
@@ -297,6 +333,8 @@ export function renderEmailTemplate<K extends EmailTemplateName>(
           preheader: `Reset link expires in ${mins} minutes.`,
           eyebrow: 'Security',
           title: 'Reset your password',
+          unsubscribeUrl: unsubUrl,
+          isSecurityEmail,
           bodyHtml: `
             <p style="margin:0 0 14px 0;">${escapeHtml(greet)}</p>
             <p style="margin:0 0 14px 0;">We received a request to reset the password for your Cognify AI account. Click the button below to choose a new password. This link expires in <strong>${escapeHtml(String(mins))} minutes</strong>.</p>`,
@@ -328,6 +366,8 @@ export function renderEmailTemplate<K extends EmailTemplateName>(
           preheader: `New sign-in via ${cleanSingleLine(p.method)}.`,
           eyebrow: 'Account Alert',
           title: 'New sign-in detected',
+          unsubscribeUrl: unsubUrl,
+          isSecurityEmail,
           bodyHtml: `
             <p style="margin:0 0 14px 0;">${escapeHtml(greet)}</p>
             <p style="margin:0 0 14px 0;">Your Cognify AI account was just signed in:</p>
@@ -379,6 +419,8 @@ export function renderEmailTemplate<K extends EmailTemplateName>(
           preheader: `${title} is ready to explore in Cognify AI.`,
           eyebrow: 'Classroom Ready',
           title: 'Your interactive classroom is ready',
+          unsubscribeUrl: unsubUrl,
+          isSecurityEmail,
           bodyHtml: `
             <p style="margin:0 0 14px 0;">${escapeHtml(greet)}</p>
             <p style="margin:0 0 10px 0;">Your new Cognify AI classroom <strong>${escapeHtml(title)}</strong> has finished generating and is ready to open.</p>
@@ -416,6 +458,8 @@ export function renderEmailTemplate<K extends EmailTemplateName>(
           preheader: cleanSingleLine(p.summary).slice(0, 140),
           eyebrow: 'Learning Update',
           title: headline,
+          unsubscribeUrl: unsubUrl,
+          isSecurityEmail,
           bodyHtml: `
             <p style="margin:0 0 14px 0;">${escapeHtml(greet)}</p>
             <p style="margin:0 0 10px 0;">${escapeHtml(p.summary)}</p>
@@ -434,7 +478,51 @@ export function renderEmailTemplate<K extends EmailTemplateName>(
         ].join('\n'),
       };
     }
+
+    case 'day3FollowUp': {
+      const p = props as EmailTemplatePropsMap['day3FollowUp'];
+      const greet = greeting(p.name);
+      return {
+        subject: 'Ready to build your next interactive classroom?',
+        html: renderBaseLayout({
+          appUrl: origin,
+          preheader: 'Three quick ideas to get more from Cognify AI this week.',
+          eyebrow: 'Day 3 Check-In',
+          title: 'Make your next study session interactive',
+          unsubscribeUrl: unsubUrl,
+          isSecurityEmail,
+          bodyHtml: `
+            <p style="margin:0 0 14px 0;">${escapeHtml(greet)}</p>
+            <p style="margin:0 0 14px 0;">You joined Cognify AI three days ago. If you haven&rsquo;t tried turning your own notes or a tricky topic into a guided classroom yet, here are three fast ways to start:</p>
+            <ul style="margin:14px 0;padding-left:20px;font-size:14px;line-height:1.7;color:#272b3f;">
+              <li style="margin-bottom:6px;"><strong>Drop in a PDF handout:</strong> generate slides, narration, and mastery quizzes automatically.</li>
+              <li style="margin-bottom:6px;"><strong>Ask a visual &ldquo;why&rdquo;:</strong> compare distance-time graphs inside Motion Lab or Rover Race.</li>
+              <li style="margin-bottom:6px;"><strong>Install the app:</strong> add Cognify AI to your home screen as a PWA for quick access.</li>
+            </ul>`,
+          ctaLabel: 'Create a Classroom',
+          ctaUrl: `${origin}/workspace`,
+          footnote: 'This is a one-time Day-3 check-in after signing up.',
+        }),
+        text: [
+          greet,
+          '',
+          'You joined Cognify AI three days ago. Here are three quick ways to get more out of your studio:',
+          '- Drop in a PDF handout to generate slides, narration, and quizzes',
+          '- Explore Motion Lab and Rover Race interactive simulations',
+          '- Install Cognify AI as a PWA on your phone or laptop',
+          '',
+          `Create a Classroom: ${origin}/workspace`,
+        ].join('\n'),
+      };
+    }
   }
+  };
+
+  const result = render();
+  return {
+    ...result,
+    text: `${result.text}\n\n---\n${footerText}`,
+  };
 }
 
 export function sampleEmailProps<K extends EmailTemplateName>(
@@ -486,6 +574,10 @@ export function sampleEmailProps<K extends EmailTemplateName>(
       ],
       ctaLabel: 'Resume Workspace',
       ctaUrl: `${appUrl}/workspace`,
+    },
+    day3FollowUp: {
+      name: 'Aarav',
+      appUrl,
     },
   };
   return samples[template];

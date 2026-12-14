@@ -64,7 +64,7 @@ describe('Resend email configuration', () => {
 });
 
 describe('email templates and sanitization', () => {
-  it('renders all 6 classic templates with HTML, plain text, and policy links', () => {
+  it('renders all 7 classic templates with HTML, plain text, policy links, and Unsubscribe link', () => {
     expect(EMAIL_TEMPLATE_NAMES).toEqual([
       'welcome',
       'verifyEmail',
@@ -72,6 +72,7 @@ describe('email templates and sanitization', () => {
       'signInAlert',
       'courseReady',
       'learningUpdate',
+      'day3FollowUp',
     ]);
     for (const template of EMAIL_TEMPLATE_NAMES) {
       const rendered = renderEmailTemplate(template, sampleEmailProps(template, BASE_URL));
@@ -79,6 +80,8 @@ describe('email templates and sanitization', () => {
       expect(rendered.html).toContain('Cognify AI');
       expect(rendered.html).toContain(`${BASE_URL}/privacy`);
       expect(rendered.html).toContain(`${BASE_URL}/terms`);
+      expect(rendered.html).toContain('Unsubscribe');
+      expect(rendered.text).toContain('Unsubscribe');
       expect(rendered.text.length).toBeGreaterThan(20);
     }
   });
