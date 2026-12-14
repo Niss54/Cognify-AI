@@ -6,6 +6,10 @@
   "outputDirectory": "deploy/vercel",
   "rewrites": [
     {
+      "source": "/",
+      "destination": "https://cognify-ai-production.up.railway.app/"
+    },
+    {
       "source": "/:path*",
       "destination": "https://cognify-ai-production.up.railway.app/:path*"
     }
