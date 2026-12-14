@@ -119,7 +119,7 @@ function ClassroomSurfaceContent({
           applyGeneratedAgents: defaultClassroomLoadDeps.applyGeneratedAgents,
           getSettings:  () => useSettingsStore.getState(),
           getAgent: (id) => useAgentRegistry.getState().getAgent(id),
-          agentsReady: defaultClassroomLoadDeps.agentsReady(),
+          agentsReady: defaultClassroomLoadDeps.agentsReady,
           restoreAgentSelection: defaultClassroomLoadDeps.restoreAgentSelection,
           setError,
           setLoading,
