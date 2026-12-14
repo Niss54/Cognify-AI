@@ -46,6 +46,7 @@ render-service
 .private
 .local-build
 devpost
+android
 debug.log
 **/*.dpapi
 

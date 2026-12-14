@@ -15,9 +15,8 @@ ENV NEXT_TELEMETRY_DISABLED="1"
 COPY . .
 
 # Install dependencies and build workspace + Next.js standalone server
-RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
-    pnpm config set store-dir /pnpm/store && \
-    pnpm install && \
+# Avoid BuildKit --mount=type=cache without a service-scoped id (rejected by Railway validation).
+RUN pnpm install --frozen-lockfile && \
     pnpm run build
 
 FROM node:22.22.2-bookworm-slim AS runner
