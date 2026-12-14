@@ -5,10 +5,5 @@
   "buildCommand": "pnpm run build:packages && pnpm run build",
   "regions": [
     "sin1"
-  ],
-  "functions": {
-    "app/api/**/route.ts": {
-      "maxDuration": 300
-    }
-  }
+  ]
 }
