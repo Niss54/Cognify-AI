@@ -13,10 +13,10 @@
 **/*.log
 **/*.tsbuildinfo
 **/.git/**
-devpost/
-android/
-assets/
-render-service/
-test-results/
-coverage/
-playwright-report/
+/devpost/
+/android/
+/assets/
+/render-service/
+/test-results/
+/coverage/
+/playwright-report/
