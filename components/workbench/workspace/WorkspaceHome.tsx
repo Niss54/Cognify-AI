@@ -1,4 +1,5 @@
 'use client';
+import { GoogleAccount } from '@/components/GoogleAccount';
 /**
  * The workspace's resting surface: the product lockup, the composer, and the
  * featured feed under it.
@@ -170,6 +171,7 @@ export function WorkspaceHome({
           data-testid="pro-workspace-featured"
           className="ws-featured flex w-full flex-col items-center [&>div]:mt-0"
         >
+          <GoogleAccount />
           {homeSection ? (
             <div className="w-full" data-testid="pro-workspace-host-section">
               {homeSection}

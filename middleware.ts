@@ -65,8 +65,13 @@ export async function middleware(request: NextRequest) {
   if (!accessCode) {
     return forward();
   }
-  // Whitelist: access-code endpoints, health check
-  if (pathname.startsWith('/api/access-code/') || pathname === '/api/health') {
+  // Whitelist: access-code endpoints, health check, auth flows, email status
+  if (
+    pathname.startsWith('/api/access-code/') ||
+    pathname === '/api/health' ||
+    pathname.startsWith('/api/auth/') ||
+    pathname === '/api/email/status'
+  ) {
     return forward();
   }
   // Check cookie — validate HMAC signature, not just existence
@@ -87,5 +92,7 @@ export async function middleware(request: NextRequest) {
 export const config = {
   // The duplex machine route authenticates its signed descriptor itself. Middleware
   // forwarding buffers POST bodies and would deadlock a bidirectional stream.
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|logos/|api/sandbox/preview/tunnel$).*)'],
+  matcher: [
+    '/((?!_next/static|_next/image|favicon.ico|sw\\.js$|manifest\\.webmanifest$|icons/|offline$|offline\\.html$|privacy$|terms$|logos/|api/sandbox/preview/tunnel$).*)',
+  ],
 };

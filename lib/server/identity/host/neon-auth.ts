@@ -134,7 +134,7 @@ function extractToken(req: OwnerAuthRequest): { token?: string; invalidReason?: 
 }
 
 function toStorableOwnerId(subjectId: string): string {
-  if (isStorableOwnerId(subjectId) && !subjectId.startsWith('anon:') && !subjectId.startsWith('neon_')) {
+  if (isStorableOwnerId(subjectId) && !/^(anon:|neon_|google_)/.test(subjectId)) {
     return subjectId;
   }
   const digest = createHash('sha256').update(subjectId).digest('base64url');

@@ -403,7 +403,9 @@ async function validateBootConfiguration(): Promise<void> {
   // failure with its stack (it is host code, not a setting).
   const { isNeonAuthConfigured, neonAuthMethod, resolveNeonAuthSettings } =
     await import('@/lib/server/identity/host/neon-auth');
-  if (isNeonAuthConfigured()) {
+  const { googleConfig, googleAuthMethod } = await import('@/lib/server/identity/host/google');
+  const google = googleConfig();
+  if (google || isNeonAuthConfigured()) {
     const {
       configureOwnerAuthentication,
       hasHostOwnerAuthentication,
@@ -423,7 +425,8 @@ async function validateBootConfiguration(): Promise<void> {
         singleRaw !== 'false' &&
         singleRaw !== '0';
       if (!(sharedSet && singleSet) && !singleInvalid) {
-        const methods = [neonAuthMethod()];
+        const methods = google ? [googleAuthMethod(google)] : [];
+        if (isNeonAuthConfigured()) methods.push(neonAuthMethod());
         if (sharedSet) methods.push(sharedTeamAuthMethod());
         else if (singleSet) methods.push(singleUserAuthMethod());
         configureOwnerAuthentication({ methods });

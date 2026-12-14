@@ -4,12 +4,11 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   // Keep Next dev from creating or rewriting repository agent instructions.
   agentRules: false,
-  // Keep standalone for Docker/Railway and local builds; Vercel's Next.js 16.3
-  // build adapter crashes with ENOENT on .next/next-server.js.nft.json when
-  // standalone output is enabled on Vercel.
-  output: process.env.VERCEL ? undefined : 'standalone',
+  // Linux Docker runs server.js. Windows runs next start directly because
+  // symlink tracing under OneDrive can leave an incomplete standalone tree.
+  output: process.env.VERCEL || process.platform === 'win32' ? undefined : 'standalone',
   // The browser's OAuth callback carries a single-use code and state in its query.
-  logging: { incomingRequests: { ignore: [/^\/auth\/callback(?:[/?]|$)/] } },
+  logging: { incomingRequests: { ignore: [/^\/(?:api\/auth\/google|auth)\/callback(?:[/?]|$)/] } },
   env: {
     INTERACTIVE_ASSET_BASE_URL:
       process.env.INTERACTIVE_ASSET_BASE_URL?.trim() || '/vendor/interactive',
@@ -116,6 +115,18 @@ const nextConfig: NextConfig = {
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' },
         ],
+      },
+      {
+        source: '/sw.js',
+        headers: [
+          { key: 'Content-Type', value: 'application/javascript; charset=utf-8' },
+          { key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' },
+          { key: 'Service-Worker-Allowed', value: '/' },
+        ],
+      },
+      {
+        source: '/manifest.webmanifest',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=3600' }],
       },
     ];
   },

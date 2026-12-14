@@ -14,6 +14,7 @@ import { Toaster } from '@/components/ui/sonner';
 import { AgentRegistryInit } from '@/components/agent-registry-init';
 import { ModelSettingsInit } from '@/components/model-settings-init';
 import { StorageHealthNotice } from '@/components/storage-health-notice';
+import { PwaRegister } from '@/components/pwa-register';
 import { AccessCodeGuard } from '@/components/access-code-guard';
 import { WorkbenchShellExtensionsProvider } from '@/lib/workbench/shell-extensions';
 import { loadLocaleResource } from '@/lib/i18n/load-resource';
@@ -50,13 +51,26 @@ const THEME_INIT_SCRIPT = `try{var t=localStorage.getItem('theme');if(t==='dark'
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f8f9fc' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b0d14' },
+  ],
 };
 export const metadata: Metadata = {
   title: 'Cognify AI',
+  applicationName: 'Cognify AI',
   description:
     'Interactive multi-agent AI classroom platform built by NISS. Upload a PDF or enter any topic to generate an immersive learning experience.',
   authors: [{ name: 'NISS' }],
   creator: 'NISS',
+  appleWebApp: {
+    capable: true,
+    title: 'Cognify AI',
+    statusBarStyle: 'default',
+  },
+  formatDetection: {
+    telephone: false,
+  },
 };
 export default async function RootLayout({
   children,
@@ -96,6 +110,7 @@ export default async function RootLayout({
                 </ExporterSdkProvider>
               </WorkbenchShellExtensionsProvider>
               <Toaster position="top-center" />
+              <PwaRegister />
               {/* After the Toaster: this one raises a toast on mount when
                 persistence is already broken, and a toast raised before its
                 host exists has nowhere to go. */}

@@ -1,0 +1,45 @@
+name: Apple SwiftUI build
+
+on:
+  push:
+    paths:
+      - 'apple/**'
+      - '.github/workflows/apple.yml'
+  pull_request:
+    paths:
+      - 'apple/**'
+      - '.github/workflows/apple.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  swift-core-tests:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run CognifyCore Swift tests
+        working-directory: apple
+        run: swift test
+
+  xcode-build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        working-directory: apple
+        run: xcodegen generate
+      - name: Build macOS app (unsigned)
+        working-directory: apple
+        run: >-
+          xcodebuild -project CognifyAI.xcodeproj -scheme CognifyAI-macOS
+          -configuration Debug CODE_SIGNING_ALLOWED=NO build
+      - name: Build iOS Simulator app (unsigned)
+        working-directory: apple
+        run: >-
+          xcodebuild -project CognifyAI.xcodeproj -scheme CognifyAI-iOS
+          -destination 'generic/platform=iOS Simulator'
+          -configuration Debug CODE_SIGNING_ALLOWED=NO build

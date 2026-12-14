@@ -47,6 +47,7 @@ render-service
 .local-build
 devpost
 android
+apple
 debug.log
 **/*.dpapi
 

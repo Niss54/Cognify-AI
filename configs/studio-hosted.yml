@@ -1,0 +1,16 @@
+# Reference this file with COGNIFY_AI_CONFIG=configs/studio-hosted.yml.
+# Only server-side environment references belong here.
+providers:
+  google:
+    preset: google
+    apiKey: ${STUDIO_GOOGLE}
+  tavily:
+    preset: tavily
+    apiKey: ${STUDIO_SEARCH}
+  elevenlabs-tts:
+    preset: elevenlabs-tts
+    apiKey: ${STUDIO_VOICE}
+slots:
+  llm: google:gemini-3.1-flash-lite
+  webSearch: tavily
+  tts: elevenlabs-tts

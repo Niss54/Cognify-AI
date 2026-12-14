@@ -10,6 +10,8 @@ RUN corepack enable && corepack prepare pnpm@10.28.0 --activate
 FROM base AS builder
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED="1"
+ARG NEXT_PUBLIC_COGNIFY_AI_EDITOR_ENABLED=true
+ENV NEXT_PUBLIC_COGNIFY_AI_EDITOR_ENABLED=$NEXT_PUBLIC_COGNIFY_AI_EDITOR_ENABLED
 
 # Copy workspace manifests and source (filtered by .dockerignore)
 COPY . .
@@ -37,6 +39,7 @@ COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/lib/prompts ./lib/prompts
 COPY --from=builder --chown=nextjs:nodejs /app/skills ./skills
 COPY --from=builder --chown=nextjs:nodejs /app/cognify-ai.example.yml ./cognify-ai.example.yml
+COPY --from=builder --chown=nextjs:nodejs /app/configs/studio-hosted.yml ./configs/studio-hosted.yml
 
 USER nextjs
 EXPOSE 3000

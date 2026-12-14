@@ -53,6 +53,7 @@ import { InputGroup, InputGroupInput, InputGroupButton } from '@/components/ui/i
 import { Textarea as UITextarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { SettingsDialog } from '@/components/settings';
+import { GoogleAccount } from '@/components/GoogleAccount';
 import { GenerationToolbar } from '@/components/generation/generation-toolbar';
 import { AgentBar } from '@/components/agent/agent-bar';
 import { useTheme } from '@/lib/hooks/use-theme';
@@ -193,9 +194,14 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
     `animate-in fill-mode-both ease-out motion-reduce:animate-none ${classes}`;
   const showVocationalTestUi = shouldShowVocationalTestUi();
   const [form, setForm] = useState<FormState>(initialFormState);
-  // Pass only a lesson goal from the lab. No learner responses or free text in the URL.
+  // Native quick topics prefill the editor. Never submit anything from a link.
   useEffect( () => {
     const params = new URLSearchParams(window.location.search);
+    const prompt = params.get('prompt')?.trim().slice(0, 500);
+    if (prompt) {
+      setForm(previous => previous.requirement ? previous : { ...previous, requirement: prompt });
+      return;
+    }
     const followUp = params.get('motion');
     const motion = new Map([
       ['compare','Draw two distance graphs with equal slopes and different starting distances. Ask who is ahead and who is faster.'],
@@ -733,6 +739,7 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
         ref={toolbarRef}
         className="home-top-tools fixed top-4 right-4 z-50 flex items-center gap-1 bg-white/60 dark:bg-gray-800/60 backdrop-blur-md px-2 py-1.5 rounded-full border border-gray-100/50 dark:border-gray-700/50 shadow-sm"
       >
+        <GoogleAccount />
         {/* Language Selector */}
         <LanguageSwitcher onOpen={ () => setThemeOpen(false)} />
 
