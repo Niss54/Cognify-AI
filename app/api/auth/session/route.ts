@@ -6,6 +6,7 @@ import {
 } from '@/lib/server/identity/host/neon-auth-client';
 import { isResendConfigured } from '@/lib/server/email/config';
 import { resolveRequestOwner } from '@/lib/server/identity/resolve';
+import { attachOwnerCookies } from '@/lib/server/identity/with-owner';
 
 export const runtime = 'nodejs';
 
@@ -38,13 +39,17 @@ export async function GET(request: NextRequest) {
     }
   }
 
+  let setCookies: readonly string[] = [];
   if (!authenticated && emailAuthEnabled) {
     const owner = await resolveRequestOwner(request);
-    if (owner.ok && owner.principal.kind === 'user' && owner.principal.channel === 'neon-auth') {
-      authenticated = true;
-      provider = 'email';
-      ownerId = owner.principal.ownerId;
-      email = await readAccountEmailCookie(request.headers.get('cookie'));
+    if (owner.ok) {
+      setCookies = owner.setCookies ?? [];
+      if (owner.principal.kind === 'user' && owner.principal.channel === 'neon-auth') {
+        authenticated = true;
+        provider = 'email';
+        ownerId = owner.principal.ownerId;
+        email = await readAccountEmailCookie(request.headers.get('cookie'));
+      }
     }
   }
 
@@ -64,7 +69,7 @@ export async function GET(request: NextRequest) {
     ? await readJudgeSession(judge, request.cookies.get(judge.cookie)?.value)
     : null;
 
-  return NextResponse.json(
+  const response = NextResponse.json(
     {
       googleEnabled: Boolean(google),
       googleLoginUrl: google ? `${google.origin}/api/auth/google` : null,
@@ -82,4 +87,5 @@ export async function GET(request: NextRequest) {
     },
     { headers },
   );
+  return attachOwnerCookies(response, setCookies);
 }

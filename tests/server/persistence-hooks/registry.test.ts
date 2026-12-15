@@ -164,10 +164,10 @@ describe('configurePersistenceHooks',  () => {
 });
 describe('configureAssetByteStore',  () => {
   it('is the built-in choice by default and registers once',  () => {
-    expect(getAssetByteStoreRegistration).toBeUndefined();
+    expect(getAssetByteStoreRegistration()).toBeUndefined();
     resetPersistenceHooksForTests();
     configureAssetByteStore(store);
-    expect(getAssetByteStoreRegistration?.name).toBe('object-store');
+    expect(getAssetByteStoreRegistration()?.name).toBe('object-store');
     expect( () => configureAssetByteStore(store)).toThrow(/already configured/);
   });
   it('keeps a byte store factory defined on a class prototype, bound to its instance', async  () => {

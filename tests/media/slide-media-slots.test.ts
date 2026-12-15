@@ -26,7 +26,7 @@ describe('slide media slot parity',  () => {
     const app = [...slideMediaReferenceSlots(slide)].map(({ kind, elementIndex, read }) => ({
       kind,
       elementIndex,
-      ref: read,
+      ref: read(),
     }));
     expect(app).toEqual(canonical);
     expect(canonical).toEqual([

@@ -24,7 +24,7 @@ describe('asset quota configuration',  () => {
   // and silently got a 10 GiB ceiling would find out from a refused upload.
   it.each(['0', ' 0 ', '00', '0.0', '+0', '0e0'])('lets a deployment opt out with %s', (raw) => {
     vi.stubEnv('ASSET_QUOTA_BYTES', raw);
-    expect(resolveAssetQuotaBytes).toBeUndefined();
+    expect(resolveAssetQuotaBytes()).toBeUndefined();
   });
   // Falling back to a default here is the worst outcome available: the
   // operator gets neither the ceiling they wrote nor a failure they notice.

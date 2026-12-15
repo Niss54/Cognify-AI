@@ -1110,7 +1110,7 @@ async function slideCoverFromDocument(
     }
   }
   const backgroundSlot = mediaSlots.find((slot) => slot.kind === 'background-image');
-  const backgroundRef = backgroundSlot?.read;
+  const backgroundRef = backgroundSlot?.read();
   if (mediaElements.size > 0 || (backgroundRef && isResolvableThumbnailMediaRef(backgroundRef))) {
     const capabilities = currentModelCapabilities();
     const imageDisabled = mediaGenerationDisabled(capabilities, 'image');

@@ -191,7 +191,7 @@ describe('entry point 3 — the settings entry in the rail’s account menu',  (
     expect(shell).toContain(
       '<SettingsDialog open={settingsOpen} onOpenChange={setSettingsOpen} />',
     );
-    expect(shell).toContain('onOpenSettings={ => setSettingsOpen(true)}');
+    expect(shell).toMatch(/onOpenSettings=\{\s*\(\) => setSettingsOpen\(true\)\}/);
   });
   it('sits with the language and theme controls in the menu',  () => {
     const order = [

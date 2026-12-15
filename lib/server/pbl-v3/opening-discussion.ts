@@ -13,7 +13,7 @@ const excerptChars = 320;
 // Read only completed public text blocks. A streamed partial reply, tool payload or
 // lossy teaching-context checkpoint cannot stand in for an original quotation.
 const mentorText = `SELECT block #>> '{}' AS body
-  FROM jsonb_path_query(e.data, '$.message.content[*] ? (@.type == "text" && @.text.type == "string").text') block`;
+  FROM jsonb_path_query(e.data, '$.message.content[*] ? (@.type == "text" && @.text.type() == "string").text') block`;
 const learnerText = `SELECT e.data->>'text' AS body WHERE jsonb_typeof(e.data->'text')='string'`;
 /**
  * The recap runner supplies its verified study/owner/milestone; the model can choose

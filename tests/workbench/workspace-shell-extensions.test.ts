@@ -370,8 +370,8 @@ describe('merging nested providers',  () => {
   });
   it('merges through the provider tree', async  () => {
     const seen = vi.fn();
-    function Probe (){
-      seen(useWorkbenchShellExtensions);
+    function Probe() {
+      seen(useWorkbenchShellExtensions());
       return null;
     }
     const container = document.createElement('div');

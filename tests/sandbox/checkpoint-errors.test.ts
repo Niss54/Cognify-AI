@@ -64,8 +64,8 @@ it('stops consuming a stuck export when its deadline aborts', async  () => {
   const source: AsyncIterable<Uint8Array> = {
     [Symbol.asyncIterator]:  () => ({ next:  () => new Promise( () => {}) }),
   };
-  const next = checkpointChunks(source, 1024, controller.signal).next;
-  const rejected = expect(next()).rejects.toThrow('deadline');
+  const iterator = checkpointChunks(source, 1024, controller.signal);
+  const rejected = expect(iterator.next()).rejects.toThrow('deadline');
   controller.abort(new DOMException('deadline', 'TimeoutError'));
   await rejected;
 });

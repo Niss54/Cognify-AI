@@ -246,7 +246,7 @@ export function WorkspaceRowMenu({
               return;
             }
             setDeleting(true);
-            void Promise.resolve(onDelete).finally( () => {
+            void Promise.resolve(onDelete()).finally(() => {
               setDeleting(false);
               setOpen(false);
             });

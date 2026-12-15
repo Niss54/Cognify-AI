@@ -724,7 +724,7 @@ describe('PBL runtime hydration', () => {
   });
   it('retains the shared maintenance lock after a timed-out hydration until work settles', async  () => {
     vi.useFakeTimers();
-    vi.stubGlobal('navigator', { locks: readWriteLockManager });
+    vi.stubGlobal('navigator', { locks: readWriteLockManager() });
     const project = transitionProjectUiPhase(makeProject(), 'workspace');
     const eventId = project.runtimeEvents![0]!.id;
     const store = new SlowFirstAppendRuntimeStore(eventId);

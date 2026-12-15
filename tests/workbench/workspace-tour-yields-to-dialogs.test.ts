@@ -62,11 +62,11 @@ afterEach(async  () => {
   document.body.innerHTML = '';
 });
 it('holds the focus in its card while nothing else is open', async  () => {
-  expect(document.activeElement).toBe(next);
+  expect(document.activeElement).toBe(next());
   const outside = document.createElement('input');
   document.body.appendChild(outside);
   await act(async  () => outside.focus());
-  expect(document.activeElement).toBe(next);
+  expect(document.activeElement).toBe(next());
 });
 it('lets a modal dialog opened over it keep the focus and the keys', async  () => {
   const { input } = openDialog();
@@ -100,5 +100,5 @@ it('takes the focus back once the dialog closes', async  () => {
   dialog.remove();
   await frames();
   expect(tour().dataset.yielded).toBeUndefined();
-  expect(document.activeElement).toBe(next);
+  expect(document.activeElement).toBe(next());
 });

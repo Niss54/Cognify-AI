@@ -112,7 +112,7 @@ describe('RendererScreenCanvas',  () => {
     );
     const { document } = parseHTML(html);
     const label = document.querySelector('.shape-text');
-    const prose = document.querySelector('.shape-text.slide-renderer-prose');
+    const prose = document.querySelector('.shape-text .slide-renderer-prose');
     expect(label?.getAttribute('style')).toContain('padding:10px');
     expect(label?.getAttribute('style')).toContain('line-height:1.625');
     expect(prose?.getAttribute('style')).toContain('--paragraphSpace:12px');

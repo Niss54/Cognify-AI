@@ -167,14 +167,14 @@ it('presents saved board cues during local reading of a failed reply', async  ()
   await board.show([first]);
   await advance(200);
   expect(board.onBoard.mock.calls).toEqual([[true]]);
-  await act( () => board.narration().togglePause);
+  await act( () => board.narration().togglePause());
   await board.show([failed]);
   await advance(8000);
   expect(board.narration().paused).toBe(true);
   expect(board.narration().boardCursor?.seq).toBe(0);
   expect(board.onBoard.mock.calls).toEqual([[true]]);
   // The learner can minimize at this point. Only the next presented drawing reopens it.
-  await act( () => board.narration().togglePause);
+  await act( () => board.narration().togglePause());
   // Allow each queued action its own React commit, as in a visible workspace.
   for (let i = 0; i < 80 && board.onBoard.mock.calls.length < 3; i++) {
     await advance(100);
@@ -199,12 +199,12 @@ it('releases board writes in reading order even while speech is held', async  ()
   await advance(40);
   expect(board.narration().boardCursor?.seq).toBeUndefined();
   expect(board.onBoard).not.toHaveBeenCalled();
-  await act( () => board.narration().togglePause);
+  await act( () => board.narration().togglePause());
   await board.show([{ ...turn, status: 'succeeded' }]);
   await advance(10000);
   expect(board.narration().boardCursor?.seq).toBeUndefined();
   expect(board.onBoard).not.toHaveBeenCalled();
-  await act( () => board.narration().togglePause);
+  await act( () => board.narration().togglePause());
   for (const seq of [0, 1]) {
     for (
       let elapsed = 0;
@@ -272,7 +272,7 @@ it.each(['draw', 'point'] as const)(
     expect(board.narration().boardCursor?.seq).toBe(0);
     expect(board.onBoard.mock.calls).toEqual([[true]]);
     board.onPoint.mockClear();
-    await act( () => board.narration().togglePause);
+    await act(() => board.narration().togglePause());
     await board.show([
       { ...live, status: 'succeeded', parts: [live.parts[0], success, live.parts[2]] },
     ]);
@@ -281,7 +281,7 @@ it.each(['draw', 'point'] as const)(
     expect(board.narration().boardCursor?.seq).toBe(0);
     expect(board.onBoard.mock.calls).toEqual([[true]]);
     expect(board.onPoint).not.toHaveBeenCalled();
-    await act( () => board.narration().togglePause);
+    await act(() => board.narration().togglePause());
     expect(board.narration().boardCursor?.seq).toBe(kind === 'draw' ? 1 : 0);
     expect(board.onBoard.mock.calls).toEqual([[true], [kind === 'draw']]);
     if (kind === 'point')

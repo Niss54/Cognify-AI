@@ -159,7 +159,7 @@ describe('app runtime payload validators',  () => {
           id: 'element-add:valid',
           sessionId: 'whiteboard-session',
           createdAt: now,
-          payload: validElementPayload,
+          payload: validElementPayload(),
         },
         { expectedLastSeq: null },
       ),

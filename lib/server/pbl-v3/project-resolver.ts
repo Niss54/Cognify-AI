@@ -54,7 +54,7 @@ export async function installProjectPackage(
         await db.query(
           `UPDATE asset_entries SET expires_at=now()+($2::double precision * interval '1 millisecond')
            WHERE id=$1 AND committed_at IS NULL AND expires_at IS NOT NULL`,
-          [assetId, resolveAssetPendingTtlMs],
+          [assetId, resolveAssetPendingTtlMs()],
         );
       }
     }

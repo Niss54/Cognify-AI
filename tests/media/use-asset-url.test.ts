@@ -99,7 +99,7 @@ describe('asset URL ownership', () => {
     // Same-id replacement is a store capability, not an application one: the
     // browser-facing `AssetPoolStore` surface deliberately does not expose it,
     // so the concrete store is what this reaches through.
-    const pool = getAssetPool as unknown as BrowserAssetStore;
+    const pool = getAssetPool() as unknown as BrowserAssetStore;
     const ref = await pool.put(new Blob(['old'], { type: 'text/plain' }));
     const urls: string[] = [];
     let resolveFirst!: () => void;

@@ -126,7 +126,7 @@ describe('element ref labels',  () => {
         { selector: '#cta', outerHTML: '<button id="cta">开始</button>', text: '开始' },
         t,
       ),
-    ).toEqual(interactiveRef);
+    ).toEqual(interactiveRef());
   });
 });
 describe('element ref list operations',  () => {
@@ -230,9 +230,9 @@ describe('parseElementRefs',  () => {
     );
   });
   it('strictly decodes the interactive variant',  () => {
-    expect(decodeElementRefs([interactiveRef])).toEqual({
+    expect(decodeElementRefs([interactiveRef()])).toEqual({
       ok: true,
-      refs: [interactiveRef],
+      refs: [interactiveRef()],
     });
   });
   it.each([

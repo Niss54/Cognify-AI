@@ -605,12 +605,12 @@ describe('Model Services → provider changes',  () => {
       expect(rows.indexOf(selectedRow())).toBeGreaterThan(0);
       expect(selectedRow().textContent).toContain('MiniMax');
       expect(panelTitle()).toBe('MiniMax');
-      expect(scrolled).toEqual([selectedRow]);
+      expect(scrolled).toEqual([selectedRow()]);
       // Picking another row moves the highlight and the panel together.
       click(byText('OpenAI'));
       expect(selectedRow().textContent).toContain('OpenAI');
       expect(panelTitle()).toBe('OpenAI');
-      expect(scrolled.at(-1)).toBe(selectedRow);
+      expect(scrolled.at(-1)).toBe(selectedRow());
     } finally {
       vi.mocked(Element.prototype.scrollIntoView).mockRestore();
     }

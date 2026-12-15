@@ -308,7 +308,7 @@ describe('whiteboard RuntimeStore service',  () => {
       }),
     ).rejects.toThrow('WHITEBOARD_RUNTIME_OPERATION_CONFLICT');
     expect((await runtime.read('stage-1')).whiteboard?.elements).toEqual([
-      codeElement,
+      codeElement(),
       textElement('reused-id', 'second'),
     ]);
     expect(

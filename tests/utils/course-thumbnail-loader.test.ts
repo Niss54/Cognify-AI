@@ -96,7 +96,7 @@ describe('CourseThumbnailLoader',  () => {
   it('never loads a withdrawn queued course', async  () => {
     const h = harness(1);
     h.loader.request('a', 1);
-    h.loader.request('b', 1);
+    h.loader.request('b', 1)();
     await h.settle('a', cover('a'));
     expect(h.load.mock.calls.map(([id]) => id)).toEqual(['a']);
   });
@@ -143,7 +143,7 @@ describe('CourseThumbnailLoader',  () => {
     const h = harness(1);
     h.loader.request('a', 1);
     await h.settle('a', cover('a'));
-    h.loader.request('b', 1);
+    h.loader.request('b', 1)();
     h.loader.request('c', 1);
     const inFlight = h.pending[0]!;
     h.onChange.mockClear();
@@ -165,7 +165,7 @@ describe('CourseThumbnailLoader',  () => {
   it('retain forgets and releases thumbnails of courses no longer listed', async  () => {
     const h = harness(2);
     h.loader.request('a', 1);
-    h.loader.request('b', 1);
+    h.loader.request('b', 1)();
     await h.settle('a', cover('a'));
     await h.settle('b', cover('b'));
     h.loader.retain(new Set(['b']));

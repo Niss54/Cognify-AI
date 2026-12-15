@@ -89,7 +89,7 @@ function addButton(): HTMLButtonElement {
 }
 describe('add-provider dialog name',  () => {
   it('says why a name without a Latin letter or digit cannot be added',  () => {
-    const { apply } = mountDialog;
+    const { apply } = mountDialog();
     type(field(BASE_URL), 'https://1.1.1.1/v1');
     type(field(NAME), '我的中转');
     expect(document.body.textContent).toContain(NEEDS_LATIN);

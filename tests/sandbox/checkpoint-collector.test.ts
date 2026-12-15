@@ -9,7 +9,7 @@ afterEach( () => {
 describe('checkpoint collector schedule',  () => {
   it('does not start without a database',  () => {
     vi.stubEnv('DATABASE_URL', '');
-    expect(startCheckpointCollector).toBeUndefined();
+    expect(startCheckpointCollector()).toBeUndefined();
   });
   it('runs once, retries on its own timer, and stops without owning the shared pool', async  () => {
     vi.useFakeTimers();

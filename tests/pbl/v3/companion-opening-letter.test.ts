@@ -43,7 +43,7 @@ async function fixture(animateArrival = true) {
       createElement(CompanionOpeningLetter, {
         phase,
         animateArrival,
-        onArrived:  () => onArrived,
+        onArrived,
         projectTitle: 'Repair the wheel',
         roleName: 'Tutor',
         overview: createElement(
@@ -114,7 +114,7 @@ it('stays sealed through sustained hover and opens the original overview without
     expect(f.onReceive).not.toHaveBeenCalled();
     await act(async  () => button.click());
     expect(f.onReceive).toHaveBeenCalledOnce();
-    expect(document.activeElement).toBe(f.sheet);
+    expect(document.activeElement).toBe(f.sheet());
     expect(f.sheet()?.querySelector('#pbl-project-overview')).toBeTruthy();
     expect(f.sheet()!.children).toHaveLength(1);
     expect(f.sheet()?.textContent).not.toContain('pblV3.assistant.avatarHint');
@@ -136,7 +136,7 @@ it('keeps the focused envelope sealed until native activation, then moves focus 
     expect(f.onReceive).not.toHaveBeenCalled();
     // Enter and Space on a native button both produce a click without a pointer.
     await act(async  () => button.click());
-    expect(document.activeElement).toBe(f.sheet);
+    expect(document.activeElement).toBe(f.sheet());
     await f.switchTo('sealed');
     await act(async  () => {
       const touch = new MouseEvent('pointermove', { bubbles: true });

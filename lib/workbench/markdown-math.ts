@@ -1,5 +1,5 @@
 import { math } from 'micromark-extension-math';
-const FORMULA_CHAR_RE = /^[\s0-9A-Za-z\p{Script=Greek}\\{}[\]^_+\-*/=<>≤≥≈.,:;'|!%√]+$/u;
+const FORMULA_CHAR_RE = /^[\s0-9A-Za-z\p{Script=Greek}()\\{}[\]^_+\-*/=<>≤≥≈.,:;'|!%√]+$/u;
 const LATEX_COMMAND_RE = /\\(?:[A-Za-z]+|[%{}_$#&])/;
 const UNICODE_MATH_SYMBOL_RE = /(?=[^\x00-\x7f])\p{Sm}/u;
 const LONG_WORD_RE = /[A-Za-z]{3,}/g;
@@ -94,7 +94,7 @@ const selectiveSingleDollarMathText: typeof officialMathText = {
   },
 };
 interface MarkdownProcessor {
-  data: object;
+  data(): object;
 }
 /**
  * Adds formula-aware single-dollar math to the same micromark parser used by
@@ -102,7 +102,7 @@ interface MarkdownProcessor {
  * next dollar is considered without source rewriting or reparsing.
  */
 export function remarkSelectiveSingleDollarMath(this: MarkdownProcessor): void {
-  const data = this.data as { micromarkExtensions?: ReturnType<typeof math>[] };
+  const data = this.data() as { micromarkExtensions?: ReturnType<typeof math>[] };
   const extensions = data.micromarkExtensions ?? (data.micromarkExtensions = []);
   extensions.push({ text: { [36]: selectiveSingleDollarMathText } });
 }

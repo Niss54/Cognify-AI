@@ -328,7 +328,7 @@ describe('Pi Google native migration through real model resolution',  () => {
     models: ['alias'],
   };
   const native = { preset: 'google', apiKey: 'test-key', models: ['gemini-3.8-flash'] };
-  const body = chatBody;
+  const body = chatBody();
   async function refused(response: Response) {
     expect(response.status).toBe(400);
     expect(response.headers.get('Content-Type')).not.toContain('text/event-stream');

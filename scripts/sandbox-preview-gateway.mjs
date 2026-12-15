@@ -136,7 +136,7 @@ function watchAuthorization(ticket, host, close) {
     try {
       await resolve(ticket, host);
     } catch {
-      if (!stopped) close;
+      if (!stopped) close();
     } finally {
       pending = false;
     }
@@ -294,34 +294,34 @@ const server = http.createServer(async (req, res) => {
         // The owner page exchanges its newly issued grant directly. The
         // learner document receives neither the bearer nor an activity signal.
         if (
-          (target().transport !== 'document' && target().renewableDocument !== true) ||
-          typeof target().appOrigin !== 'string' ||
-          req.headers.origin !== target().appOrigin
+          (target.transport !== 'document' && target.renewableDocument !== true) ||
+          typeof target.appOrigin !== 'string' ||
+          req.headers.origin !== target.appOrigin
         )
           throw new Error('Invalid renewal origin');
         res.writeHead(200, {
-          'access-control-allow-origin': target().appOrigin,
+          'access-control-allow-origin': target.appOrigin,
           'access-control-allow-credentials': 'true',
           vary: 'Origin',
           'cache-control': 'no-store',
           'content-type': 'application/json',
-          'set-cookie': previewAuthorizationCookies(cookieName, ticket, target().expiresAt),
+          'set-cookie': previewAuthorizationCookies(cookieName, ticket, target.expiresAt),
         });
-        res.end(JSON.stringify({ expiresAt: target().expiresAt }));
+        res.end(JSON.stringify({ expiresAt: target.expiresAt }));
         return;
       }
       res.writeHead(200, {
         'cache-control': 'no-store',
         'content-type': 'application/json',
-        'set-cookie': previewAuthorizationCookies(cookieName, ticket, target().expiresAt),
+        'set-cookie': previewAuthorizationCookies(cookieName, ticket, target.expiresAt),
       });
       // Bootstrap requires the raw signed ticket, never just the app's cookie.
       res.end(
         JSON.stringify({
           activityKey: activityKey(host),
-          expiresAt: target().expiresAt,
-          appOrigin: target().appOrigin,
-          standaloneDocument: target().transport === 'document',
+          expiresAt: target.expiresAt,
+          appOrigin: target.appOrigin,
+          standaloneDocument: target.transport === 'document',
         }),
       );
       return;
@@ -339,13 +339,13 @@ const server = http.createServer(async (req, res) => {
       )
         throw new Error('Invalid activity capability');
       const target = await resolve(ticket, host, true);
-      const renewed = target().authorization;
+      const renewed = target.authorization;
       if (
         renewed &&
         (typeof renewed.ticket !== 'string' ||
           renewed.ticket.length > 4096 ||
           !/^[-_a-zA-Z0-9.]+$/.test(renewed.ticket) ||
-          renewed.expiresAt !== target().expiresAt)
+          renewed.expiresAt !== target.expiresAt)
       )
         throw new PreviewResolveError(502);
       res.writeHead(204, {
@@ -375,7 +375,7 @@ const server = http.createServer(async (req, res) => {
     const target = await resolve(ticket, host, false, document);
     // The browser may have left before the upstream cleanup listener exists.
     if (res.destroyed) return;
-    if (target().transport === 'document') {
+    if (target.transport === 'document') {
       res.writeHead(200, {
         'content-type': 'text/html; charset=utf-8',
         'cache-control': 'no-store',
@@ -385,11 +385,11 @@ const server = http.createServer(async (req, res) => {
         'content-security-policy':
           "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'",
       });
-      res.end(req.method === 'HEAD' ? undefined : target().html);
+      res.end(req.method === 'HEAD' ? undefined : target.html);
       return;
     }
     // Use only path/query: a client request can never select the upstream host or port.
-    const url = new URL(target().url);
+    const url = new URL(target.url);
     url.pathname = path.pathname;
     url.search = documentUrl ? '' : path.search;
     if (Number(req.headers['content-length'] ?? 0) > maxBody) {
@@ -397,10 +397,10 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     const agent =
-      target().transport === 'sdk'
+      target.transport === 'sdk'
         ? previewAgent({ backend, gatewayKey, ticket, host })
         : new https.Agent({ keepAlive: false, maxSockets: 1 });
-    const upstream = (target().transport === 'native' ? https : http).request(
+    const upstream = (target.transport === 'native' ? https : http).request(
       url,
       { method: req.method, headers: headersFor(req, target), timeout: 30_000, agent },
       (reply) => {
@@ -415,7 +415,7 @@ const server = http.createServer(async (req, res) => {
     );
     const timer = setTimeout(
        () => upstream.destroy(),
-      Math.max(1, Math.min(120_000, target().expiresAt - Date.now())),
+      Math.max(1, Math.min(120_000, target.expiresAt - Date.now())),
     );
     let sent = 0;
     req.on('data', (chunk) => {
@@ -451,14 +451,14 @@ server.on('upgrade', async (req, socket, head) => {
     const target = await resolve(ticket, host);
     if (socket.destroyed) return;
     const path = new URL(req.url, example.origin);
-    const url = new URL(target().url);
+    const url = new URL(target.url);
     url.pathname = path.pathname;
     url.search = path.search;
     const agent =
-      target().transport === 'sdk'
+      target.transport === 'sdk'
         ? previewAgent({ backend, gatewayKey, ticket, host })
         : new https.Agent({ keepAlive: false, maxSockets: 1 });
-    upstream = (target().transport === 'native' ? https : http).request(url, {
+    upstream = (target.transport === 'native' ? https : http).request(url, {
       headers: headersFor(req, target, true),
       timeout: 30_000,
       agent,
@@ -486,7 +486,7 @@ server.on('upgrade', async (req, socket, head) => {
             remote.destroy();
             socket.destroy();
           },
-          Math.max(1, Math.min(60_000, target().expiresAt - Date.now())),
+          Math.max(1, Math.min(60_000, target.expiresAt - Date.now())),
         );
         remote.on('error',  () => socket.destroy());
         remote.on('close',  () => socket.destroy());

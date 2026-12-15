@@ -54,6 +54,13 @@ vi.mock('@/lib/server/instance-secret-check',  () => ({ warnAboutInstanceSecret:
 vi.mock('@/lib/server/material-extraction/runner',  () => ({
   startMaterialExtractionRunner:  () => ({ stop: async  () => {} }),
 }));
+vi.mock('@/lib/server/material-extraction/owner-extraction', () => ({
+  startOwnerExtractionRunner: () => ({ stop: async () => {} }),
+}));
+vi.mock('@/lib/server/materials/migrate-to-pool', () => ({
+  migrateOwnerMaterialsToPool: async () => ({}),
+  removeDeletedOriginals: async () => ({}),
+}));
 vi.mock('@/lib/server/agent-runtime/event-notify-bus',  () => ({
   startAgentEventNotifyBus:  () => ({ stop: async  () => {} }),
   stopAgentEventNotifyBus: async  () => {},
@@ -101,7 +108,7 @@ async function signalAndExit(handler:  () => void, code: number): Promise<void> 
   process.exit(code);
   await shutdownComplete.promise;
   // The hold is over once process.exit is the stub again.
-  await vi.waitFor( () => expect(process.exit()).toBe(exit));
+  await vi.waitFor( () => expect(process.exit).toBe(exit));
 }
 afterEach(async  () => {
   if (runtime.terminate) await signalAndExit(runtime.terminate, 143);
@@ -194,7 +201,7 @@ it('keeps monitoring while the runner drains, so a schema refusal then hands ses
     release.resolve();
     await retirement;
     expect(runtime.exit).toHaveBeenCalledWith(error);
-    expect(process.exit()).toBe(exit);
+    expect(process.exit).toBe(exit);
     expect(exit).not.toHaveBeenCalled();
   } finally {
     release.resolve();
@@ -219,7 +226,7 @@ it('still exits with code 1 when the retirement cannot report the schema refusal
   );
   expect(exit).toHaveBeenCalledOnce();
   expect(exit).toHaveBeenCalledWith(1);
-  expect(process.exit()).toBe(exit);
+  expect(process.exit).toBe(exit);
 });
 it('hands running sessions off before draining when the process monitor refuses the schema', async  () => {
   vi.stubEnv('COGNIFY_AI_AGENT_RUNTIME_ENABLED', 'true');
@@ -290,7 +297,7 @@ it('leaves the exit to a schema-refusal retirement under way when a signal arriv
     await retirement;
     // The retirement reports the refusal and exits with its own code.
     expect(runtime.exit).toHaveBeenCalledWith(error);
-    await vi.waitFor( () => expect(process.exit()).toBe(exit));
+    await vi.waitFor( () => expect(process.exit).toBe(exit));
     expect(exit).not.toHaveBeenCalled();
   } finally {
     release.resolve();
@@ -455,7 +462,7 @@ it('lets a schema refusal exit even when a signal arrives while it is exiting', 
   );
   expect(exit).toHaveBeenCalledOnce();
   expect(exit).toHaveBeenCalledWith(1);
-  expect(process.exit()).toBe(exit);
+  expect(process.exit).toBe(exit);
 });
 it('clears the retirement deadline when the normal drain completes', async  () => {
   await register();

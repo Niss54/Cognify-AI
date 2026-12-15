@@ -138,7 +138,7 @@ describe('the home model picker',  () => {
     });
   }
   it.each(['click', 'Enter', ' '])('selects and closes repeatedly with %s', async (method) => {
-    const apply = allowSelection;
+    const apply = allowSelection();
     mount(workspace());
     for (let i = 0; i < 10; i++) {
       openPicker();
@@ -155,7 +155,7 @@ describe('the home model picker',  () => {
     expect(apply).toHaveBeenCalledTimes(10);
   });
   it('switches provider and remains usable after repeated keyboard dismissal', async  () => {
-    const apply = allowSelection;
+    const apply = allowSelection();
     mount(workspace());
     openPicker();
     const row = [...dialog()!.querySelectorAll<HTMLElement>('[role="button"]')].find((row) =>
@@ -176,8 +176,10 @@ describe('the home model picker',  () => {
     openPicker();
     // Radix installs its outside-pointer listener on the next task.
     await act(async  () => new Promise((resolve) => setTimeout(resolve, 0)));
-    await act(async  () => {
+    await act(async () => {
       document.body.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }));
+      document.body.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      await Promise.resolve();
     });
     expect(dialog()).toBeNull();
     openPicker();

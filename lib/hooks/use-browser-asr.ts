@@ -117,12 +117,12 @@ export function useBrowserASR(options: UseBrowserASROptions = {}) {
       setIsListening(false);
       setInterimTranscript('');
     };
-    recognition.start;
+    recognition.start();
     recognitionRef.current = recognition;
   }, [language, savedLanguage, locale, continuous, interimResults]);
   const stopListening = useCallback( () => {
     if (recognitionRef.current) {
-      recognitionRef.current.stop;
+      recognitionRef.current.stop();
       recognitionRef.current = null;
       setIsListening(false);
       setInterimTranscript('');

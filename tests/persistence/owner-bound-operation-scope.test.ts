@@ -55,10 +55,10 @@ function collectGarbage(): () => void {
 describe('owner-bound store operation scope', () => {
   it('builds no AsyncLocalStorage per store, and each store gates its own operation', async  () => {
     const before = storages.constructed;
-    const pools = Array.from({ length: 500 }, () => recordingPool);
+    const pools = Array.from({ length: 500 }, () => recordingPool());
     const stores = pools.map((pool) =>
       createOwnerBoundDocumentStore({
-        pool: pool(),
+        pool,
         ownerId: 'owner-1',
         validateScene: (scene) => scene as never,
         validateStage: (stage) => stage as never,
@@ -72,7 +72,7 @@ describe('owner-bound store operation scope', () => {
     expect(loaded.every((doc) => doc === null)).toBe(true);
     expect(storages.constructed).toBe(before);
     pools.forEach((pool, index) => {
-      expect(pool().gatedStageIds).toEqual([`stage-${index}`]);
+      expect(pool.gatedStageIds).toEqual([`stage-${index}`]);
     });
   });
   it('keeps nested operations of different stores apart', async  () => {
@@ -82,7 +82,7 @@ describe('owner-bound store operation scope', () => {
     await a.run(op('a-outer'), async  () => {
       await tick();
       seen.aOuter = a.current()?.stageId;
-      seen.bOutsideB = b.current;
+      seen.bOutsideB = b.current()?.stageId;
       await b.run(op('b'), async  () => {
         await tick();
         seen.aInsideB = a.current()?.stageId;
@@ -95,7 +95,7 @@ describe('owner-bound store operation scope', () => {
         seen.aAfterInner = a.current()?.stageId;
       });
       seen.aAfterB = a.current()?.stageId;
-      seen.bAfterB = b.current;
+      seen.bAfterB = b.current()?.stageId;
     });
     expect(seen).toEqual({
       aOuter: 'a-outer',
@@ -143,7 +143,7 @@ describe('owner-bound store operation scope', () => {
       };
       hop(0);
     });
-    const gc = collectGarbage;
+    const gc = collectGarbage();
     for (let round = 0; round < 3; round += 1) {
       await tick();
       gc();

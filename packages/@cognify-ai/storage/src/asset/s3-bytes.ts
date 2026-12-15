@@ -313,9 +313,9 @@ export class S3AssetByteStore implements AssetByteStore {
   ): Promise<void> {
     // Resolved outside the try so a missing optional dependency reports itself
     // by name instead of being flattened into an opaque "write failed".
-    options?.signal?.throwIfAborted;
+    options?.signal?.throwIfAborted();
     const commands = await this.commands();
-    options?.signal?.throwIfAborted;
+    options?.signal?.throwIfAborted();
     try {
       await this.client.send(
         commands.put({

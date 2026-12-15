@@ -79,7 +79,7 @@ async function importArchive(onSuccess = vi.fn()) {
   );
   const bytes = await zip.generateAsync({ type: 'uint8array' });
   const input = { files: [bytes], value: 'selected' };
-  await createImportHarness(onSuccess()).handleFileChange({
+  await createImportHarness(onSuccess).handleFileChange({
     target: input,
   } as unknown as ChangeEvent<HTMLInputElement>);
   expect(input.value).toBe('');

@@ -64,8 +64,8 @@ describe('buildStoredZip',  () => {
     expect((await zip.file('audio/empty.mp3')!.async('uint8array')).length).toBe(0);
     // DOS times carry no zone; JSZip reads them as UTC fields.
     const date = zip.file('media/clip.mp4')!.date;
-    expect([date.getUTCFullYear, date.getUTCMonth, date.getUTCDate]).toEqual([2026, 9, 8]);
-    expect([date.getUTCHours, date.getUTCMinutes, date.getUTCSeconds]).toEqual([13, 45, 30]);
+    expect([date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()]).toEqual([2026, 9, 8]);
+    expect([date.getUTCHours(), date.getUTCMinutes(), date.getUTCSeconds()]).toEqual([13, 45, 30]);
     // Stored: the archive is the data plus headers, nothing compressed away.
     const headers = 4 * (30 + 46) + 22;
     const names = ['classroom.html', 'README.txt', 'media/clip.mp4', 'audio/empty.mp3'];

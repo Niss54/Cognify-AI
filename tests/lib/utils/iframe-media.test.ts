@@ -42,8 +42,8 @@ describe('HTML media coordination',  () => {
     const { post, session } = fixture();
     expect(post).not.toHaveBeenCalled();
     const timer = vi.spyOn(window, 'setTimeout');
-    expect(session.pause).toBeUndefined();
-    expect(session.pause).toBeUndefined();
+    expect(session.pause()).toBeUndefined();
+    expect(session.pause()).toBeUndefined();
     expect(post.mock.calls).toEqual([
       [{ type: MEDIA_CONTROL, documentId: 'current', action: 'pause' }, '*'],
       [{ type: MEDIA_CONTROL, documentId: 'current', action: 'pause' }, '*'],

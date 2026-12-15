@@ -207,7 +207,7 @@ describe('SlideElementPickOverlay with the real playback renderer',  () => {
     const initialFrames = frames.splice(0);
     act( () => initialFrames.forEach((callback) => callback(0)));
     expect(
-      container.querySelector('[data-shape-geometry-error].base-element-text'),
+      container.querySelector('[data-shape-geometry-error] .base-element-text'),
     ).not.toBeNull();
     const outline = container.querySelector('.border-violet-400\\/70') as HTMLElement;
     expect(outline.style.cssText).toContain('left: 80px');

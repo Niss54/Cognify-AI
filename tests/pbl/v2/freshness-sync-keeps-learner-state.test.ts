@@ -177,7 +177,7 @@ async function openAndSync (){
 }
 async function syncPass (){
   const before = manifestReads;
-  await act(async  () => MockEventSource.instances.at(-1)!.emitFreshness);
+  await act(async  () => MockEventSource.instances.at(-1)!.emitFreshness());
   await vi.waitFor( () => expect(manifestReads).toBeGreaterThan(before));
   await act(async  () => {
     await new Promise((resolve) => setTimeout(resolve, 150));
@@ -206,7 +206,7 @@ beforeEach(async  () => {
   const persisted = await preparePBLScenesForDocumentPersistence(STAGE, [pblScene(project())]);
   await documents.saveDocument({
     stage: { id: STAGE, name: 'Course', createdAt: 1, updatedAt: 1 } as Stage,
-    scenes: [slideScene, ...persisted] as AppScene[],
+    scenes: [slideScene(), ...persisted] as AppScene[],
     outline: { outlines: [], createdAt: 1, updatedAt: 1 },
   } as never);
   vi.stubGlobal(

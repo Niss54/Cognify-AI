@@ -386,18 +386,18 @@ describe('quiz runtime authoritative reads',  () => {
     });
   });
   it('retains legacy keys when migration cannot commit to RuntimeStore', async  () => {
-    const store = makeStore;
+    const store = makeStore();
     const failingStore = new Proxy(store, {
       get(target, property) {
         if (property === 'appendRecord') {
-          return async  () => {
+          return async () => {
             throw new Error('storage unavailable');
           };
         }
         const value = Reflect.get(target, property);
         return typeof value === 'function' ? value.bind(target) : value;
       },
-    })() as RuntimeStore;
+    }) as RuntimeStore;
     localStorageStub.setItem(ANSWERS_KEY_PREFIX + 'quiz-1', JSON.stringify({ q1: 'legacy' }));
     await expect(
       loadQuizAttemptState(
@@ -643,7 +643,7 @@ describe('quiz runtime authoritative reads',  () => {
     });
   });
   it('uses the canonical root Web Lock when rereading a retry session', async  () => {
-    vi.stubGlobal('navigator', { locks: serialLockManager });
+    vi.stubGlobal('navigator', { locks: serialLockManager() });
     const indexedDB = new IDBFactory();
     const dbName = 'quiz-runtime-root-lock';
     const setupStore = new BrowserRuntimeStore({ indexedDB, dbName });

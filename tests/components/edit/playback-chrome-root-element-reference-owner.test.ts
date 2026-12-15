@@ -459,16 +459,16 @@ describe('PlaybackChromeRoot element-reference ownership', () => {
     mocks.engineMode = 'playing';
     const ownerRef = createRef<PlaybackChromeRootHandle>();
     await renderOwner({ ref: ownerRef });
-    act( () => ownerRef.current?.pauseForInteractiveMedia);
+    act(() => ownerRef.current?.pauseForInteractiveMedia());
     expect(mocks.enginePause).toHaveBeenCalledOnce();
     mocks.engineMode = 'paused';
-    act( () => ownerRef.current?.pauseForInteractiveMedia);
+    act(() => ownerRef.current?.pauseForInteractiveMedia());
     expect(mocks.enginePause).toHaveBeenCalledOnce();
   });
   it('notifies only the current frame before speech without awaiting a reply', async  () => {
     mocks.sendFrameMessage.mockReturnValue(new Promise( () => {}));
     await renderOwner();
-    expect(mocks.engineOptions!.beforeSpeech!).toBeUndefined();
+    expect(mocks.engineOptions!.beforeSpeech!()).toBeUndefined();
     expect(mocks.sendFrameMessage).toHaveBeenCalledWith('cognify-ai:media:control:v1', {});
     expect(mocks.hiddenFrameMessage).not.toHaveBeenCalled();
   });

@@ -494,7 +494,7 @@ it('hands the dimmed guide directly to the sealed letter, even while the receipt
   await click(tourClose());
   await advance(210);
   expect(tourClose()).not.toBeNull();
-  expect(document.querySelector('.ws-tour-leaving.pbl-letter-curtain')).not.toBeNull();
+  expect(document.querySelector('.ws-tour-leaving .pbl-letter-curtain')).not.toBeNull();
   expect(envelope()).toBeNull();
   await advance(20);
   expect(tourClose()).toBeNull();
@@ -924,7 +924,7 @@ it.each(['failure', 'pending', 'success'] as const)(
     root = createRoot(host);
     await render();
     await publish();
-    expect(!!guide).toBe(outcome === 'failure');
+    expect(!!guide()).toBe(outcome === 'failure');
     expect(commands).toEqual([]);
   },
 );
@@ -1015,13 +1015,13 @@ it.each([false, true])(
       'true',
     );
     expect(host.querySelector('[data-status-action="environment"]')).toBeNull();
-    expect(!!loading).toBe(initial);
+    expect(!!loading()).toBe(initial);
     await publish();
     expect(commands).toHaveLength(1);
     await act(async  () => {
       finishRequest!();
     });
-    expect(!!loading).toBe(initial);
+    expect(!!loading()).toBe(initial);
     expect(guide()).toBeNull();
     revision = view.revision;
     await publish();

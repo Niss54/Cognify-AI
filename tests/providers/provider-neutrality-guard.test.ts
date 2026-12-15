@@ -293,10 +293,10 @@ const TEMPORARY_VENDOR_DEBT: readonly AllowedVendorDebt[] = [
   ),
   ...groupedDebt(
     'lib/persistence/asset-byte-store.ts',
-    'Temporary: asset-byte-store selection still switches between concrete storage implementations.',
+    'Temporary: asset-byte-store selection still switches between concrete storage implementations (includes AWS_S3_FORCE_PATH_STYLE).',
     [
       ['pg', 12],
-      ['s3', 18],
+      ['s3', 20],
     ],
   ),
   ...groupedDebt(

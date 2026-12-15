@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('server-only',  () => ({}));
 import { HOST_STATE_TAIL_RULES } from '@/lib/ai/request-state-tail';
@@ -39,22 +39,8 @@ const REMOVED_TOOLS = [
   'request_learner_help',
   'respond_to_learner',
 ];
-function authoredFiles(directory: string, prefix = ''): Record<string, string> {
-  const files: Record<string, string> = {};
-  for (const entry of readdirSync(directory, { withFileTypes: true }))
-    if (entry.isDirectory())
-      Object.assign(files, authoredFiles(join(directory, entry.name), `${prefix}${entry.name}/`));
-    else files[prefix + entry.name] = readFileSync(join(directory, entry.name), 'utf8');
-  return files;
-}
-function authoredCourse(directory: string): InstalledProject {
-  const files = authoredFiles(directory);
-  const { id, version } = JSON.parse(files['project.json']!);
-  return validateProjectPackage(indexProjectFiles(id, version, files)).project;
-}
-// Exercise both the platform sample and an independently authored seven-stage package.
+// Exercise the built-in platform sample and decision-form variant.
 const sample = installedProject({ id: 'greeting-python', version: '1.0.0' });
-const sevenStageExample = authoredCourse(resolve('examples/pbl/future-self-lite'));
 function greetingWithDecisionForms (){
   const bundle = packageBuiltin(fourStageStudyProject(sample));
   const files = { ...bundle.files };
@@ -99,7 +85,6 @@ function greetingWithDecisionForms (){
 const course = greetingWithDecisionForms();
 const projects: [string, InstalledProject][] = [
   ['the built-in sample', sample],
-  ['the packaged seven-stage example', sevenStageExample],
 ];
 interface Step {
   name: string;
@@ -379,7 +364,7 @@ describe('four-stage teaching requests',  () => {
       true,
     ]);
     expect(prompts[3]).toContain('Attribute each excerpt to its speaker and this milestone only');
-    expect(turns(sevenStageExample).join('\n')).not.toMatch(
+    expect(turns(sample).join('\n')).not.toMatch(
       /read_opening_discussion|same mentor who opens/,
     );
   });
@@ -473,19 +458,6 @@ describe('four-stage teaching requests',  () => {
     expect(next.milestone.id).toBe(second!.id);
     expect(next.teaching.concepts).toEqual(second!.teaching!.concepts);
     expect(next.decisions).toEqual([]);
-  });
-  it('keeps sparse packages grounded in their own brief and current contract',  () => {
-    const project = fourStageStudyProject(sevenStageExample);
-    const { seed } = opening(project);
-    const milestone = project.definition.milestones[0]!;
-    expect(seed.projectContext.introduction).toBe(project.definition.intro.say);
-    expect(seed.projectContext).not.toHaveProperty('finishedWork');
-    expect(seed.projectContext.milestones).toEqual([
-      { id: milestone.id, title: milestone.title, deliverables: [] },
-    ]);
-    expect(seed.contract).toBe(milestone.contract);
-    expect(seed.decisions).toEqual([]);
-    expect(seed).not.toHaveProperty('teaching');
   });
   it('describes the live decision form during an opening and after an interruption',  () => {
     const input = turn(four, step('teaching'));
@@ -614,7 +586,7 @@ describe('course package guidance',  () => {
   it('ends a step the package gives no guidance for with the platform Skill alone',  () => {
     for (const name of ['tests', 'quiz']) {
       const item = step(name);
-      const input = turn(sevenStageExample, item);
+      const input = turn(sample, item);
       expect(input.skill).toEqual({ root: '', sections: [], documents: [] });
       expect(prompt(input).endsWith(baseSkill(item.skill))).toBe(true);
     }

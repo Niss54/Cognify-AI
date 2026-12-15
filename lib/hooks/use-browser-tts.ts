@@ -51,6 +51,6 @@ export function useBrowserTTS(options: UseBrowserTTSOptions = {}) {
   }, []);
   const pause = useCallback( () => playerRef.current?.pause(), []);
   const resume = useCallback( () => playerRef.current?.resume(), []);
-  const cancel = useCallback( () => playerRef.current?.stop, []);
+  const cancel = useCallback(() => playerRef.current?.stop(), []);
   return { speak, pause, resume, cancel };
 }

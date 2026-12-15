@@ -213,7 +213,7 @@ describe('the exit beside the companion', () => {
       continueLabel: 'pblV3.journey.enterStep',
       task: 'task',
     });
-    (mocks.companion!.onContinue as () => void);
+    (mocks.companion!.onContinue as () => void)();
     expect(command).toHaveBeenCalledWith('next');
     // A later answer takes the floor again; the exit returns when it has been given.
     await layer({ ...teaching, busy: true }, command);
@@ -240,7 +240,7 @@ describe('the exit beside the companion', () => {
     const command = vi.fn(async  () => true);
     await layer(study(4, tests, { actions: ['evaluate'] }), command);
     expect(mocks.companion!.continueLabel).toBe('pblV3.runTests');
-    (mocks.companion!.onContinue as () => void);
+    (mocks.companion!.onContinue as () => void)();
     expect(command).toHaveBeenCalledWith('evaluate');
   });
   it('keeps an older cancelled four-stage opening recoverable beside the avatar', async  () => {

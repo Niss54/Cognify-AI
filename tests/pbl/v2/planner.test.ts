@@ -412,7 +412,7 @@ describe('PBL v2 Planner — scenario completion gate (no LLM needed)',  () => {
     expect(plannerCompletionGaps(p)).toEqual([]);
   });
   it('packaged scenario survives a JSON serialization round-trip unchanged',  () => {
-    const p = scenarioProject;
+    const p = scenarioProject();
     const roundTripped = JSON.parse(JSON.stringify(p)) as PBLProjectV2;
     expect(roundTripped).toEqual(p);
     // And it is still recognised as a valid v2 project + still coherent.

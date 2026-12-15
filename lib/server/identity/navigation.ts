@@ -97,8 +97,8 @@ function anonymousOwnersInUse(): boolean {
   try {
     return (
       resolveAnonymousPremint() &&
-      resolveSharedOwnerId === undefined &&
-      resolveSingleUserOwnerId === undefined
+      resolveSharedOwnerId() === undefined &&
+      resolveSingleUserOwnerId() === undefined
     );
   } catch {
     return false;

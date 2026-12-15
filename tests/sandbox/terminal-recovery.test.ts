@@ -54,7 +54,7 @@ beforeEach( () => {
     if (locked) throw new SandboxError('SANDBOX_BUSY', 429, 'busy');
     locked = true;
     try {
-      return await action;
+      return await action();
     } finally {
       locked = false;
     }

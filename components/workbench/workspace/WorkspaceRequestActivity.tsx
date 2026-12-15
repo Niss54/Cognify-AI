@@ -363,7 +363,7 @@ function RequestPreview({
           ]}
           activeCourseId={PREVIEW_TAB_ID}
           onActivate={(id) => (id === PREVIEW_TAB_ID ? undefined : strip?.onActivate(id))}
-          onClose={(id) => (id === PREVIEW_TAB_ID ? onClose : strip?.onCloseCourse(id))}
+          onClose={(id) => (id === PREVIEW_TAB_ID ? onClose() : strip?.onCloseCourse(id))}
         />
         <span className="ws-ctabs-rule" aria-hidden="true" />
         {/* "In progress" only while something is: at rest the tab says nothing. */}

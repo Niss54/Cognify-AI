@@ -241,7 +241,7 @@ beforeEach( () => {
       const url = String(input);
       if (url.includes('/manifest')) {
         mocks.manifestFetches += 1;
-        const body = manifest;
+        const body = manifest();
         if (mocks.manifestResponseGate) await mocks.manifestResponseGate;
         return { ok: true, status: 200, json: async  () => body };
       }

@@ -81,7 +81,7 @@ describe('the SDK retry layer and a host failure',  () => {
         {
           requirements: { requirement: 'Teach photosynthesis' },
           model: {
-            model: model,
+            model: model(),
             modelInfo: { capabilities: {} },
             modelString: 'openai:gpt-4o-mini',
             thinkingConfig: undefined,
@@ -132,7 +132,7 @@ describe('the SDK retry layer and a host failure',  () => {
       'a v2 model, streamed',
       async  () => {
         const result = streamLLM(
-          { model: v2Model as never, prompt: 'Hello' },
+          { model: v2Model() as never, prompt: 'Hello' },
           'gate',
           undefined,
           {
@@ -145,7 +145,7 @@ describe('the SDK retry layer and a host failure',  () => {
     ],
     [
       'a v2 model, generated',
-       () => callLLM({ model: v2Model as never, prompt: 'Hello' }, 'gate').catch( () => undefined),
+      () => callLLM({ model: v2Model() as never, prompt: 'Hello' }, 'gate').catch(() => undefined),
       3,
     ],
     [
@@ -223,7 +223,7 @@ describe('the SDK retry layer and a host failure',  () => {
       baseURL: 'https://llm.example.test/v1',
       fetch: (async  () => {
         calls += 1;
-        if (calls > 1) return hostGateway;
+        if (calls > 1) return hostGateway();
         return new Response(
           JSON.stringify({
             id: 'c1',

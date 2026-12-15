@@ -128,13 +128,13 @@ describe('the custom agents import',  () => {
   });
   it('sends them once, fenced, and records the import in the ledger', async  () => {
     const { storage, snapshot } = legacyRegistry();
-    const fetch = server;
-    await expect(runAgentsImport({ fetch: fetch(), storage })).resolves.toEqual({
+    const fetch = server();
+    await expect(runAgentsImport({ fetch, storage })).resolves.toEqual({
       outcome: 'imported',
       imported: 1,
       pending: [],
     });
-    const [, init] = fetch().mock.calls.find(([url]) => url === AGENTS_IMPORT_ENDPOINT)!;
+    const [, init] = fetch.mock.calls.find(([url]) => url === AGENTS_IMPORT_ENDPOINT)!;
     const ledger = loadLedger(storage)!;
     expect((init!.headers as Record<string, string>)[LEGACY_IMPORT_HEADER]).toBe(ledger.browserId);
     expect(JSON.parse(init!.body as string).agents.map((a: { id: string }) => a.id)).toEqual([
@@ -143,8 +143,8 @@ describe('the custom agents import',  () => {
     expect(ledger.agents).toBe('done');
     // The legacy key is read, never written.
     expect(storage.getItem(LEGACY_AGENT_REGISTRY_KEY)).toBe(snapshot);
-    fetch().mockClear();
-    await expect(runAgentsImport({ fetch: fetch(), storage })).resolves.toMatchObject({ outcome: 'none' });
+    fetch.mockClear();
+    await expect(runAgentsImport({ fetch, storage })).resolves.toMatchObject({ outcome: 'none' });
     expect(fetch).not.toHaveBeenCalled();
   });
   it('keeps the agents for a later load when the browser is not this owner’s', async  () => {
@@ -166,8 +166,8 @@ describe('the custom agents import',  () => {
   });
   it('creates no ledger for a browser with nothing to import', async  () => {
     const storage = new MemoryStorage();
-    const fetch = server;
-    await expect(runAgentsImport({ fetch: fetch(), storage })).resolves.toMatchObject({ outcome: 'none' });
+    const fetch = server();
+    await expect(runAgentsImport({ fetch, storage })).resolves.toMatchObject({ outcome: 'none' });
     expect(storage.getItem(LEDGER_KEY)).toBeNull();
     expect(fetch).not.toHaveBeenCalled();
   });

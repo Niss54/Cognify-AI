@@ -70,7 +70,7 @@ describe('declared observation boundary',  () => {
     const parsed = parse(immediate);
     expect(parsed.status).toBe('available');
     if (parsed.status === 'available') expect(parsed.observation).not.toHaveProperty('rendered');
-    const lagging = parse(fixture);
+    const lagging = parse(fixture());
     if (lagging.status === 'available')
       expect(lagging.observation).toMatchObject({
         state: fixture().state,

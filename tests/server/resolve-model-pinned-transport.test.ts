@@ -125,7 +125,7 @@ async function startStreamingServer (){
     };
     tick();
   });
-  return { ...server, state };
+  return Object.assign(server, { state });
 }
 async function resolveClientModel(baseUrl: string) {
   const { model } = await resolveWorkspace(

@@ -66,7 +66,7 @@ function scenarioProject(): PBLProjectV2 {
         scenarioStage: 'prep',
         microtasks: [],
       },
-      roleplayMilestone,
+      roleplayMilestone(),
       {
         id: 'ms-wrap',
         title: '收尾',

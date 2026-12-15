@@ -192,7 +192,7 @@ describe('asset collector schedule',  () => {
     vi.useFakeTimers();
   });
   afterEach(async  () => {
-    await schedule?.stop;
+    await schedule?.stop();
     schedule = undefined;
     vi.useRealTimers();
     vi.doUnmock('pg');

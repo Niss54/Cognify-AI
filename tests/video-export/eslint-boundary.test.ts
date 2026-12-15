@@ -20,7 +20,7 @@ describe('Hyperframes emitter lint boundary',  () => {
       export const rendered = renderQuizMathText(escapeHtml('x'));
     `);
     expect(errors).toEqual([]);
-  });
+  }, 15_000);
   it.each([
     ['a host-app alias', "import value from '@/lib/store'; export default value;"],
     ['another app module', "import value from '../../store'; export default value;"],

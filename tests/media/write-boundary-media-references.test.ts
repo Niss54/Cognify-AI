@@ -109,7 +109,7 @@ describe('the persistence write boundary rewrites stale placeholders',  () => {
   beforeEach( () => {
     // The aggregate save writes the device-local current-scene key on its way
     // out; the boundary pass runs long before that.
-    vi.stubGlobal('localStorage', memoryStorage);
+    vi.stubGlobal('localStorage', memoryStorage());
     clearPendingMediaAllocations();
     mocks.mutateDocument.mockReset();
     recordMediaAllocation({ stageId, placeholderRef: placeholder, assetId: 'ast_boundary' });

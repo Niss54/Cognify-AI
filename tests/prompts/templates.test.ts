@@ -21,7 +21,7 @@ describe('interactive listener contracts',  () => {
       "`const revealOrder` initialized from the embedded widget config's `revealOrder` array",
     );
     expect(contract).toContain('`let revealedCount = 1`');
-    expect(contract).toContain('`function renderStep`');
+    expect(contract).toContain('`function renderStep()`');
     expect(contract).toContain(
       'Next, Back, reset, and the listener below must use these same bindings',
     );

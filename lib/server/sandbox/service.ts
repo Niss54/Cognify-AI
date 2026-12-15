@@ -592,7 +592,7 @@ export class SandboxService {
       const dispatch = await this.prepareCommandUnlocked(id, body, undefined, {
         assessmentFile: true,
       });
-      return dispatch;
+      return await dispatch();
     });
   }
   /** Host-only declaration, not accepted from the generic command route. */

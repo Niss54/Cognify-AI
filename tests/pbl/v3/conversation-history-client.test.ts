@@ -543,10 +543,10 @@ it('keeps learner-stopped replies distinct from failures and copies only their v
       container.querySelectorAll<HTMLButtonElement>('button[aria-pressed]')[1].click(),
     );
     expect(
-      container.querySelector('[data-turn-id="second:turn-3"].pbl-teaching-prose')?.textContent,
+      container.querySelector('[data-turn-id="second:turn-3"] .pbl-teaching-prose')?.textContent,
     ).toBe(body);
     expect(
-      container.querySelector('[data-turn-id="first:turn-3"].pbl-teaching-prose')?.textContent,
+      container.querySelector('[data-turn-id="first:turn-3"] .pbl-teaching-prose')?.textContent,
     ).toBe(shown);
   } finally {
     await act(async  () => root.unmount());

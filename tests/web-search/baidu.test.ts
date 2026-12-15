@@ -59,8 +59,8 @@ describe('searchWithBaidu',  () => {
     });
     expect(proxyFetchMock).toHaveBeenCalledTimes(2);
     expect(proxyFetchMock.mock.calls.map((call) => String(call[0]))).toEqual([
-      'https://appbuilder.baidu.com/v2/baike/lemma/get_content?search_type=lemmaTitle&search_key=CognifyAI',
-      'https://qianfan.baidubce.com/v2/tools/baidu_scholar/search?wd=CognifyAI&pageNum=0&enable_ai_abstract=true',
+      'https://appbuilder.baidu.com/v2/baike/lemma/get_content?search_type=lemmaTitle&search_key=Cognify+AI',
+      'https://qianfan.baidubce.com/v2/tools/baidu_scholar/search?wd=Cognify+AI&pageNum=0&enable_ai_abstract=true',
     ]);
     expect(result.sources.map((source) => source.title)).toEqual([
       'Cognify AI - Baidu Baike',
@@ -98,8 +98,8 @@ describe('searchWithBaidu',  () => {
     await searchWithBaidu({ query: 'Cognify AI', apiKey: 'baidu-key' });
     expect(proxyFetchMock.mock.calls.map((call) => String(call[0]))).toEqual([
       'https://qianfan.baidubce.com/v2/ai_search/web_search',
-      'https://appbuilder.baidu.com/v2/baike/lemma/get_content?search_type=lemmaTitle&search_key=CognifyAI',
-      'https://qianfan.baidubce.com/v2/tools/baidu_scholar/search?wd=CognifyAI&pageNum=0&enable_ai_abstract=true',
+      'https://appbuilder.baidu.com/v2/baike/lemma/get_content?search_type=lemmaTitle&search_key=Cognify+AI',
+      'https://qianfan.baidubce.com/v2/tools/baidu_scholar/search?wd=Cognify+AI&pageNum=0&enable_ai_abstract=true',
     ]);
   });
 });

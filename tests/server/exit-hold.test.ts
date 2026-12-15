@@ -36,7 +36,7 @@ describe('holdProcessExit',  () => {
     expect(exit).toHaveBeenCalledOnce();
     expect(exit).toHaveBeenCalledWith(143);
     // The hold is gone: later exits go straight through.
-    expect(process.exit()).toBe(exit);
+    expect(process.exit).toBe(exit);
   });
   it('keeps the process up once it holds an exit', async  () => {
     const timeouts = vi.spyOn(globalThis, 'setTimeout');
@@ -96,7 +96,7 @@ describe('holdProcessExit',  () => {
     expect(exit).not.toHaveBeenCalled();
     // The owner releases the hold and exits with its own code.
     handle.release();
-    expect(process.exit()).toBe(exit);
+    expect(process.exit).toBe(exit);
     process.exit(1);
     expect(exit).toHaveBeenCalledOnce();
     expect(exit).toHaveBeenCalledWith(1);
@@ -110,7 +110,7 @@ describe('holdProcessExit',  () => {
     await vi.advanceTimersByTimeAsync(60_000);
     expect(exit).not.toHaveBeenCalled();
     handle.release();
-    expect(process.exit()).toBe(exit);
+    expect(process.exit).toBe(exit);
   });
   it('keeps a deadline longer than a timer can wait instead of exiting at once', async  () => {
     const shutdown = Promise.withResolvers<void>();
@@ -129,7 +129,7 @@ describe('holdProcessExit',  () => {
     const { handle } = hold();
     process.exit(143);
     handle.release();
-    expect(process.exit()).toBe(exit);
+    expect(process.exit).toBe(exit);
     expect(vi.getTimerCount()).toBe(0);
     process.exit(1);
     expect(exit).toHaveBeenCalledOnce();

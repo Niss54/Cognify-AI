@@ -47,7 +47,7 @@ describe('native HTML document preview',  () => {
 });
 describe('preview descriptor policy',  () => {
   it('accepts authenticated native HTTPS and explicit SDK loopback',  () => {
-    expect( () => validatePreviewTarget(native)).not.toThrow();
+    expect(() => validatePreviewTarget(native())).not.toThrow();
     expect( () =>
       validatePreviewTarget({
         transport: 'sdk',

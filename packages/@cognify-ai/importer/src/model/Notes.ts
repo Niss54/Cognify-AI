@@ -19,7 +19,7 @@ export function readSlideNoteParagraphs(slide: SlideData, files: PptxFiles): str
       .map((paragraph) =>
         paragraph
           .children('r')
-          .map((run) => run.child('t').text)
+          .map((run) => run.child('t').text())
           .join(''),
       );
   }

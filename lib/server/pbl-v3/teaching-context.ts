@@ -100,7 +100,7 @@ function withContinuation(
       .join('\n\n');
     const receipts = interruptedReply.tools.filter(({ id }) => !retainedTools.has(id)).slice(-8);
     interrupted = JSON.stringify({
-      savedTextEnding: missingText.slice(-2048).toWellFormed,
+      savedTextEnding: missingText.slice(-2048).toWellFormed(),
       otherCompletedTools: receipts.map(({ id, name, result }) =>
         result && JSON.stringify(result).length <= 256 ? { id, name, result } : { id, name },
       ),

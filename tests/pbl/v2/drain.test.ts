@@ -339,7 +339,7 @@ describe('drainProjectRuntime', () => {
     await drain(project, store, kv);
     expect(store.sessions).toHaveLength(1);
     expect(store.sessions[0]).toMatchObject({
-      id: deterministicPBLSessionId,
+      id: deterministicPBLSessionId(),
       kind: 'pbl',
       stageId: STAGE_ID,
       learnerKey: LEARNER_KEY,
@@ -575,9 +575,9 @@ describe('drainProjectRuntime', () => {
     const project = makeProject([runtimeEvent('evt-1')]);
     await Promise.all([drain(project, store, kv), drain(project, store, kv)]);
     expect(store.sessions).toHaveLength(1);
-    expect(store.sessions[0]?.id).toBe(deterministicPBLSessionId);
+    expect(store.sessions[0]?.id).toBe(deterministicPBLSessionId());
     expect(new Set(store.records.map((record) => record.sessionId))).toEqual(
-      new Set([deterministicPBLSessionId]),
+      new Set([deterministicPBLSessionId()]),
     );
     expect(store.records.map((record) => record.id)).toEqual(['evt-1']);
   });
@@ -737,7 +737,7 @@ describe('drainProjectRuntime', () => {
     warn.mockRestore();
   });
   it('keeps runtime-wide maintenance behind an active PBL drain', async  () => {
-    vi.stubGlobal('navigator', { locks: serialLockManager });
+    vi.stubGlobal('navigator', { locks: serialLockManager() });
     const store = new SlowFirstAppendStore('evt-maintenance-lock');
     const kv = new MemoryKVStore();
     const draining = drainProjectRuntime({
@@ -761,7 +761,7 @@ describe('drainProjectRuntime', () => {
     expect(maintenanceStarted).toBe(true);
   });
   it('enrolls queued PBL drains ahead of later runtime maintenance', async  () => {
-    vi.stubGlobal('navigator', { locks: serialLockManager });
+    vi.stubGlobal('navigator', { locks: serialLockManager() });
     const store = new SlowFirstAppendStore('evt-first-enrolled');
     const kv = new MemoryKVStore();
     const stageId = 'stage-queued-maintenance';

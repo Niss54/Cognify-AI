@@ -59,6 +59,6 @@ it('acknowledges scheduled generation with 202 instead of holding the HTTP reque
   expect((await response.json()).analysis.status).toBe('generating');
   expect(work).not.toHaveBeenCalled();
   expect(calls.after).toHaveBeenCalledOnce();
-  await calls.after.mock.calls[0][0];
+  await calls.after.mock.calls[0][0]();
   expect(work).toHaveBeenCalledOnce();
 });

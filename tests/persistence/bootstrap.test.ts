@@ -21,7 +21,7 @@ describe('persistence client bootstrap',  () => {
   it('configures the runtime, document and asset HTTP stores together, in every browser', async  () => {
     // No build-time switch: a browser always gets the server-backed seams.
     vi.stubGlobal('window', {});
-    vi.stubGlobal('localStorage', memoryStorage);
+    vi.stubGlobal('localStorage', memoryStorage());
     const fetchMock = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) =>
       Response.json({ learnerKey: 'anon:server-derived' }, { status: 200 }),
     );
@@ -36,8 +36,8 @@ describe('persistence client bootstrap',  () => {
     expect(runtime.isRuntimeStorageConfigured()).toBe(true);
     expect(documents.isDocumentStorageConfigured()).toBe(true);
     expect(assets.isAssetPoolStorageConfigured()).toBe(true);
-    const runtimeStore = runtime.getRuntimeStore;
-    const documentStore = documents.getDocumentStore;
+    const runtimeStore = runtime.getRuntimeStore();
+    const documentStore = documents.getDocumentStore();
     expect(runtimeStore).toBeInstanceOf(HttpRuntimeStore);
     expect(documentStore).toBeInstanceOf(HttpDocumentStore);
     const documentInternals = documentStore as unknown as {
@@ -60,7 +60,7 @@ describe('persistence client bootstrap',  () => {
     expect(fetchMock.mock.calls[0]?.[0]).toBe('/api/persistence/learner-key');
     expect(localStorage.length).toBe(0);
     // The asset pool is a server-backed pool over the same endpoint.
-    const assetStore = assets.resolveConfiguredAssetPoolStore;
+    const assetStore = assets.resolveConfiguredAssetPoolStore();
     expect(assetStore).toBeInstanceOf(HttpAssetStore);
     expect((assetStore as unknown as { baseUrl: string }).baseUrl).toBe('/api/persistence');
     expect((assetStore as unknown as { headersHook?: unknown }).headersHook).toBeUndefined();

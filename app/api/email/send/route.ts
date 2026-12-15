@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
 import { resolveRequestOwner } from '@/lib/server/identity/resolve';
+import { attachOwnerCookies } from '@/lib/server/identity/with-owner';
 import { sendTemplateEmail } from '@/lib/server/email/client';
 import { googleConfig, readGoogleSession } from '@/lib/server/identity/host/google';
 import { readAccountEmailCookie } from '@/lib/server/identity/host/neon-auth-client';
@@ -66,33 +67,43 @@ async function resolveVerifiedRecipientEmail(request: NextRequest): Promise<stri
 export async function POST(request: NextRequest) {
   const headers = { 'Cache-Control': 'private, no-store' };
   const owner = await resolveRequestOwner(request);
+  const setCookies = owner.ok ? owner.setCookies : [];
+  const respond = (response: NextResponse) => attachOwnerCookies(response, setCookies);
   if (!owner.ok || owner.principal.kind !== 'user') {
-    return NextResponse.json(
-      { ok: false, error: 'Sign in required to send notification emails.' },
-      { status: 401, headers },
+    return respond(
+      NextResponse.json(
+        { ok: false, error: 'Sign in required to send notification emails.' },
+        { status: 401, headers },
+      ),
     );
   }
 
   const recipient = await resolveVerifiedRecipientEmail(request);
   if (!recipient) {
-    return NextResponse.json(
-      { ok: false, error: 'No verified email address associated with this session.' },
-      { status: 400, headers },
+    return respond(
+      NextResponse.json(
+        { ok: false, error: 'No verified email address associated with this session.' },
+        { status: 400, headers },
+      ),
     );
   }
 
   if (!allowSend(owner.principal.ownerId)) {
-    return NextResponse.json(
-      { ok: false, error: 'Rate limit exceeded. Try again in a minute.' },
-      { status: 429, headers },
+    return respond(
+      NextResponse.json(
+        { ok: false, error: 'Rate limit exceeded. Try again in a minute.' },
+        { status: 429, headers },
+      ),
     );
   }
 
   const parsed = sendSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
-    return NextResponse.json(
-      { ok: false, error: 'Invalid email notification payload.' },
-      { status: 400, headers },
+    return respond(
+      NextResponse.json(
+        { ok: false, error: 'Invalid email notification payload.' },
+        { status: 400, headers },
+      ),
     );
   }
 
@@ -126,8 +137,8 @@ export async function POST(request: NextRequest) {
           : result.reason === 'suppressed'
             ? 422
             : 502;
-    return NextResponse.json({ ok: false, error: result.message }, { status, headers });
+    return respond(NextResponse.json({ ok: false, error: result.message }, { status, headers }));
   }
 
-  return NextResponse.json({ ok: true, id: result.id }, { headers });
+  return respond(NextResponse.json({ ok: true, id: result.id }, { headers }));
 }

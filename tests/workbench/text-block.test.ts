@@ -442,7 +442,7 @@ $$`,
 | $5 | $x$ |`),
     ).document;
     expect(document.querySelector('tbody')?.textContent).toContain('$5');
-    expect(document.querySelectorAll('tbody.katex')).toHaveLength(1);
+    expect(document.querySelectorAll('tbody .katex')).toHaveLength(1);
     expect(document.querySelector('tbody annotation')?.textContent).toBe('x');
   });
 });

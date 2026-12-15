@@ -184,7 +184,7 @@ describe('math rendering with user macro definitions disabled',  () => {
       withoutSource(
         katex.renderToString(latex, { ...options, output: 'mathml', throwOnError: true }),
       );
-    expect(katexOf(input, safeKatexOptions)).toBe(katexOf(rendered, {}));
+    expect(katexOf(input, safeKatexOptions())).toBe(katexOf(rendered, {}));
     expect(withoutSource(temml.renderToString(input, safeKatexOptions()))).toBe(
       withoutSource(temml.renderToString(rendered)),
     );
@@ -268,11 +268,11 @@ describe('built-in equation numbering survives the hardening',  () => {
           katexDisplay(latex, { output }),
         );
       }
-      expect(temmlDisplay(latex, safeKatexOptions)).toBe(temmlDisplay(latex, {}));
+      expect(temmlDisplay(latex, safeKatexOptions())).toBe(temmlDisplay(latex, {}));
       // Guard the comparison itself: stock output does show the tags.
       for (const tag of tags) {
         expect(textOf(katexDisplay(latex, safeKatexOptions({ output: 'html' })))).toContain(tag);
-        expect(textOf(temmlDisplay(latex, safeKatexOptions))).toContain(tag);
+        expect(textOf(temmlDisplay(latex, safeKatexOptions()))).toContain(tag);
       }
     });
   }
@@ -280,7 +280,7 @@ describe('built-in equation numbering survives the hardening',  () => {
   const autoNumbers = (html: string) => html.match(/class="(?:eqn-num|tml-eqn)"/g)?.length ?? 0;
   it('suppresses align numbers with \\nonumber and \\notag',  () => {
     const katexHtml = (latex: string) => katexDisplay(latex, safeKatexOptions({ output: 'html' }));
-    const temmlMathml = (latex: string) => temmlDisplay(latex, safeKatexOptions);
+    const temmlMathml = (latex: string) => temmlDisplay(latex, safeKatexOptions());
     for (const render of [katexHtml, temmlMathml]) {
       expect(
         autoNumbers(render('\\begin{align} a &= b \\\\ c &= d \\\\ e &= f \\end{align}')),
@@ -317,8 +317,8 @@ describe('built-in equation numbering survives the hardening',  () => {
     }
   });
   describe('the numbering path cannot define or expand anything else',  () => {
-    const render = (latex: string) => katexDisplay(latex, safeKatexOptions);
-    const renderTemml = (latex: string) => temmlDisplay(latex, safeKatexOptions);
+    const render = (latex: string) => katexDisplay(latex, safeKatexOptions());
+    const renderTemml = (latex: string) => temmlDisplay(latex, safeKatexOptions());
     it.each([
       ['a definition inside a tag', 'x \\tag{\\gdef\\ma{LEAK}} \\ma'],
       ['a definition used inside its tag', 'x \\tag{\\gdef\\ma{LEAK}\\ma}'],

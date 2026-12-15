@@ -126,10 +126,10 @@ function record(seq: number, value: WhiteboardRuntimePayloadV1 = payload()): Run
 }
 describe('whiteboard RuntimeStore payload contract',  () => {
   it('accepts a canonical exact-key import payload',  () => {
-    expect(validateWhiteboardRuntimePayload(payload)).toEqual({ valid: true });
+    expect(validateWhiteboardRuntimePayload(payload())).toEqual({ valid: true });
   });
   it('accepts only the canonical tool-agnostic element_added shape',  () => {
-    expect(validateWhiteboardRuntimePayload(elementPayload)).toEqual({ valid: true });
+    expect(validateWhiteboardRuntimePayload(elementPayload())).toEqual({ valid: true });
     expect(
       validateWhiteboardRuntimePayload({
         ...elementPayload(),
@@ -239,7 +239,7 @@ describe('whiteboard RuntimeStore payload contract',  () => {
       operationPayload('delete:extra', {
         kind: 'element_deleted',
         elementId: 'text-1',
-        whiteboard: board,
+        whiteboard: board(),
       } as never),
       operationPayload('clear:extra', { kind: 'elements_cleared', elementId: 'text-1' } as never),
       operationPayload('edit:empty-targets', {
@@ -391,7 +391,7 @@ describe('whiteboard RuntimeStore payload contract',  () => {
     ).toBe(false);
     expect(
       validateWithInheritedFields(
-        { kind: 'element_added', element: textElement },
+        { kind: 'element_added', element: textElement() },
         { ...elementPayload(), operation: {} },
       ).valid,
     ).toBe(false);
@@ -643,7 +643,7 @@ describe('whiteboard RuntimeStore fold',  () => {
     const { state, pages } = await foldWhiteboardRuntimeRecordsWithHistory('session-1', records);
     expect(state).toEqual(await foldWhiteboardRuntimeRecords('session-1', records));
     expect(pages.map((p) => p.beforeClearSeq)).toEqual([0, 3]);
-    expect(pages[0].whiteboard.elements).toEqual([textElement]);
+    expect(pages[0].whiteboard.elements).toEqual([textElement()]);
     expect(pages[1].whiteboard.elements).toEqual([textElement('second', 'second page')]);
     expect(state.whiteboard?.elements).toEqual([textElement('third', 'current page')]);
     expect(Object.isFrozen(pages[0].whiteboard.elements[0])).toBe(true);

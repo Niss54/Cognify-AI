@@ -133,7 +133,7 @@ describe('Legacy Pi Child shared transport consumer',  () => {
   });
   it('preserves ordinary streamed-text action accounting through the real shared loop', async  () => {
     mocks.streamLLM.mockReturnValue(
-      resultFrom([{ type: 'text-delta', text: actionOutput }, finish('stop')]),
+      resultFrom([{ type: 'text-delta', text: actionOutput() }, finish('stop')]),
     );
     const harness = makeHarness();
     const result = await execute(harness);

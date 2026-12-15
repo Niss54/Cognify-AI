@@ -975,7 +975,7 @@ it('shares the avatar draft with the pane and submits it in place, including dur
   const draft = 'Why save this draft?';
   await act(async  () => {
     Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')!.set!.call(
-      field,
+      field(),
       draft,
     );
     field().dispatchEvent(new Event('input', { bubbles: true }));
@@ -1010,7 +1010,7 @@ it('shares the avatar draft with the pane and submits it in place, including dur
   await act(async  () => {
     field().focus();
     Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')!.set!.call(
-      field,
+      field(),
       'Unsent question',
     );
     field().dispatchEvent(new Event('input', { bubbles: true }));
@@ -2783,12 +2783,12 @@ it.each(['avatar', 'window', 'docked', 'without board'])(
         await clickPlayback('[data-testid="pbl-companion-avatar"]');
       }
       const row = container.querySelector('[data-turn-id="planner:turn-8"]')!;
-      const prose =  () => row.querySelector('.pbl-teaching-prose')?.textContent;
-      const prefix = prose;
+      const prose = () => row.querySelector('.pbl-teaching-prose')?.textContent;
+      const prefix = prose();
       expect(prefix?.length).toBeGreaterThan(0);
       expect(prefix!.length).toBeLessThan(entry.parts[0].text.length);
       await readFor(6000);
-      expect(prose).toBe(prefix);
+      expect(prose()).toBe(prefix);
       expect(exit()).toBeNull();
       expect(container.querySelector('.pbl-recovery-notice')).toBeNull();
       await clickPlayback('[data-resume-reply]');
@@ -2847,10 +2847,10 @@ it('offers the final question choices only after the learner resumes and reaches
     await clickPlayback('[data-testid="pbl-companion-avatar"]');
     await readFor(240);
     await clickPlayback('[data-stop]');
-    const visible =  () =>
-      container.querySelector('[data-turn-id="planner:turn-8"].pbl-teaching-prose')?.textContent;
-    const suggestion =  () => playbackButton('[data-testid="pbl-reply-suggestions"] button');
-    const prefix = visible;
+    const visible = () =>
+      container.querySelector('[data-turn-id="planner:turn-8"] .pbl-teaching-prose')?.textContent;
+    const suggestion = () => playbackButton('[data-testid="pbl-reply-suggestions"] button');
+    const prefix = visible();
     const question = 'Which example would you like to discuss?';
     const final = entry.parts[0].text + ' ' + question;
     await publish({
@@ -2879,7 +2879,7 @@ it('offers the final question choices only after the learner resumes and reaches
       ],
     });
     await readFor(6000);
-    expect(visible).toBe(prefix);
+    expect(visible()).toBe(prefix);
     expect(suggestion()).toBeNull();
     await clickPlayback('[data-resume-reply]');
     await readFor(120);
@@ -3018,7 +3018,7 @@ it.each(['running', 'finished', 'rejected'])(
       await readFor(240);
       await clickPlayback('[data-stop]');
       const prefix = container.querySelector(
-        '[data-turn-id="planner:turn-8"].pbl-teaching-prose',
+        '[data-turn-id="planner:turn-8"] .pbl-teaching-prose',
       )!.textContent!;
       if (outcome === 'finished')
         await publish({
@@ -3085,11 +3085,11 @@ it.each(['running', 'finished', 'rejected'])(
         });
         await readFor(7000);
         expect(
-          container.querySelector('[data-turn-id="planner:turn-8"].pbl-teaching-prose')!
+          container.querySelector('[data-turn-id="planner:turn-8"] .pbl-teaching-prose')!
             .textContent,
         ).toBe(prefix);
         expect(
-          container.querySelector('[data-turn-id="planner:turn-13"].pbl-teaching-prose')!
+          container.querySelector('[data-turn-id="planner:turn-13"] .pbl-teaching-prose')!
             .textContent,
         ).toBe('Take the second case.');
         expect(

@@ -28,7 +28,7 @@ class MaterialUploadQueue {
       return await task();
     } finally {
       this.active -= 1;
-      this.waiting.shift?.();
+      this.waiting.shift()?.();
     }
   }
 }

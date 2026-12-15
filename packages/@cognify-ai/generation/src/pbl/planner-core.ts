@@ -221,7 +221,7 @@ export function buildScenarioDesignBlock(
     '5. one or more `add_milestone({ scenarioStage: "roleplay" })` + their beats as a dramatic arc (successWhen [required] / characterObjective / skillFocus / narration?)',
     '6. `add_milestone({ scenarioStage: "wrapup" })` + its one light microtask',
     '7. `set_scene_visual({ caption, bg1, bg2, accent, motifs })` — based on all the roleplay stages above',
-    '8. `mark_design_complete`',
+    '8. `mark_design_complete()`',
   ].join('\n');
 }
 function ordinaryPBLTextOnlyGaps(project: PBLProjectV2): string[] {

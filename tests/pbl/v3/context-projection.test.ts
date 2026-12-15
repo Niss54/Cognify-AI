@@ -412,7 +412,7 @@ describe('model-aware teaching context projection',  () => {
       expect(options?.maxTokens).toBe(selected.maxTokens);
       expect(options?.reasoning).toBeUndefined();
       const payload = JSON.parse(request.messages[0]!.content as string);
-      expect(payload.history.isWellFormed).toBe(true);
+      expect(payload.history.isWellFormed()).toBe(true);
       if (stream.mock.calls.length > 1)
         expect(payload.previousSummary).toBe('Known learner choice. '.repeat(45));
       const result = createAssistantMessageEventStream();

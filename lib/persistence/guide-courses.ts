@@ -57,7 +57,7 @@ export async function refuseSecondGuideCourse(
     `SELECT stage_id FROM stage_meta
       WHERE owner_id = $1 AND stage_id ~ $2 AND stage_id <> $3 AND deleted_at IS NULL
       LIMIT 1`,
-    [ownerId, currentGuideCourseIdPattern, stageId],
+    [ownerId, currentGuideCourseIdPattern(), stageId],
   );
   if (other.rows.length > 0) {
     throw new DocumentWriteRefusedError(

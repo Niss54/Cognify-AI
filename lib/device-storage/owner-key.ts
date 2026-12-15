@@ -20,9 +20,9 @@ function setResolvedOwnerKey(key: string | undefined): void {
 export function deviceOwnerKey(): Promise<string> {
   if (ownerKeyPromise) return ownerKeyPromise;
   const request = import('@/lib/persistence/bootstrap')
-    .then(({ getPersistenceLearnerKey }) => getPersistenceLearnerKey)
+    .then(({ getPersistenceLearnerKey }) => getPersistenceLearnerKey())
     // Preserve the partition used by existing course thumbnails.
-    .then((learnerKey) => sha256Hex(`course-thumbnail-owner:${learnerKey()}`))
+    .then((learnerKey) => sha256Hex(`course-thumbnail-owner:${learnerKey}`))
     .then((key) => {
       if (ownerKeyPromise === request) setResolvedOwnerKey(key);
       return key;

@@ -38,7 +38,7 @@ function makeSlideScene(overrides: Partial<Scene> = {}): Scene {
     type: 'slide',
     title: 'Test slide',
     order: 1,
-    content: makeSlideContent,
+    content: makeSlideContent(),
     ...overrides,
     // Fixture spreads a loose `Partial<Scene>` over a fixed-kind literal; cast
     // contained to the test helper.
@@ -61,7 +61,7 @@ function makeInteractiveScene(overrides: Partial<Scene> = {}): Scene {
     type: 'interactive',
     title: 'Test widget',
     order: 1,
-    content: makeInteractiveContent,
+    content: makeInteractiveContent(),
     ...overrides,
     // Fixture spreads a loose `Partial<Scene>` over a fixed-kind literal; cast
     // contained to the test helper.

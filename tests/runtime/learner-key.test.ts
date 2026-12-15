@@ -75,7 +75,7 @@ describe('getLearnerKey cross-tab locking',  () => {
     const locks = {
       request: (name: string, cb:  () => Promise<unknown>) => {
         requestedNames.push(name);
-        const granted = chain.then( () => cb);
+        const granted = chain.then(() => cb());
         chain = granted.catch( () => undefined);
         return granted;
       },

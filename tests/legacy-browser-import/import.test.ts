@@ -527,7 +527,7 @@ describe('failures',  () => {
           return await callback({ name: _name, mode: 'exclusive' } as Lock);
         } finally {
           held = false;
-          waiting.shift?.();
+          waiting.shift()?.();
         }
       };
       return { request, query: async  () => ({}) } as unknown as LockManager;

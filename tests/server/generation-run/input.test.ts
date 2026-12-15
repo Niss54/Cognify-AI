@@ -262,9 +262,9 @@ describe('outline validation',  () => {
     ['a fractional order', [outline({ order: 1.5 })], /order/],
     ['a missing order', [outline({ order: null })], /order/],
     ['a missing id', [outline({ id: null })], /id/],
-    ['a repeated order', [outline, outline({ id: 'o2' })], /repeat an order/],
-    ['a repeated id', [outline, outline({ order: 2 })], /repeat an id/],
-    ['a scene that is not an object', [outline, 'scene'], /object/],
+    ['a repeated order', [outline(), outline({ id: 'o2' })], /repeat an order/],
+    ['a repeated id', [outline(), outline({ order: 2 })], /repeat an id/],
+    ['a scene that is not an object', [outline(), 'scene'], /object/],
     ['no scenes', [], /1 to/],
     [
       'too many scenes',

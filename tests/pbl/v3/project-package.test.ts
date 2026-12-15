@@ -412,7 +412,7 @@ describe('self-contained PBL project packages',  () => {
         change(spec.runtime.application);
         files['project.json'] = JSON.stringify(spec);
       });
-    expect(validateProjectPackage(withApplication).project.application).toEqual(app);
+    expect(validateProjectPackage(withApplication()).project.application).toEqual(app);
     for (const decisionIds of [['unknown'], ['format', 'format']]) {
       const invalid = revised((files) => {
         files['skeleton/src/app.py'] = 'print("Application")\n';

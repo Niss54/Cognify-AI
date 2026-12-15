@@ -95,11 +95,11 @@ describe('generated course discovery production sync', () => {
       .mockResolvedValueOnce('recovered');
     const commit = vi.fn();
     const fail = vi.fn();
-    const reload = createCoalescedLatestLoader({ load, commit, fail })();
-    await reload;
+    const reload = createCoalescedLatestLoader({ load, commit, fail });
+    await reload();
     expect(fail).toHaveBeenCalledOnce();
     expect(commit).not.toHaveBeenCalled();
-    await reload;
+    await reload();
     expect(commit).toHaveBeenCalledOnce();
     expect(commit).toHaveBeenCalledWith('recovered');
   });

@@ -192,8 +192,8 @@ function CompactionDivider({ node, t }: { node: ChatNode; t: WorkbenchTranslator
       ? t('workbench.system.contextCompactedMeta', {
           messagesBefore,
           messagesAfter,
-          tokensBefore: tokensBefore.toLocaleString,
-          tokensAfter: tokensAfter.toLocaleString,
+          tokensBefore: tokensBefore.toLocaleString(),
+          tokensAfter: tokensAfter.toLocaleString(),
         })
       : '';
   return (

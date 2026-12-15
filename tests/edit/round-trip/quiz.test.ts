@@ -71,7 +71,7 @@ describe('quiz classroom-manifest round-trip',  () => {
     expect(q2.options).toBeUndefined();
   });
   it('introduces no non-JSON-serializable values (no data lost to JSON)',  () => {
-    const edited = buildEditedQuiz;
+    const edited = buildEditedQuiz();
     // If any field were a function / undefined-in-array / Map, stringify would
     // drop or mangle it and the deep-equal above would already fail; this
     // asserts the serialized form is itself stable (idempotent re-parse).

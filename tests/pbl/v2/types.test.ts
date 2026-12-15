@@ -260,7 +260,7 @@ describe('PBL v2 — types',  () => {
     expect(isPBLProject(canonicalContractProject)).toBe(true);
   });
   it('JSON round-trip is loss-free on a fully populated project',  () => {
-    const project = makeFullProject;
+    const project = makeFullProject();
     const serialized = JSON.stringify(project);
     const restored = JSON.parse(serialized) as PBLProjectV2;
     expect(restored).toEqual(project);
@@ -289,7 +289,7 @@ describe('PBL v2 — types',  () => {
 });
 describe('PBL v2 — isPBLProjectV2 type guard',  () => {
   it('accepts a valid v2 project',  () => {
-    expect(isPBLProjectV2(makeFullProject)).toBe(true);
+    expect(isPBLProjectV2(makeFullProject())).toBe(true);
   });
   it('rejects a v1 PBLProjectConfig shape (no uiPhase / milestones)',  () => {
     const v1Shape = {
@@ -319,7 +319,7 @@ describe('PBL v2 — isPBLProjectV2 type guard',  () => {
 });
 describe('PBL v2 — runnable workspace predicate',  () => {
   it('accepts a normal planner-shaped project',  () => {
-    expect(isRunnablePBLProjectV2(makeFullProject)).toBe(true);
+    expect(isRunnablePBLProjectV2(makeFullProject())).toBe(true);
   });
   it('requires an Instructor role and a microtask in every milestone',  () => {
     const withoutInstructor = makeFullProject();

@@ -28,7 +28,7 @@ const SHIPPED: readonly (readonly [
     1,
     'baseline',
     false,
-    '78ce8d4c7509425716c587ae8dbd163d5b5f5c81c6075ad4a74efaebc5a43aa9',
+    '3167ef41ca94086cca181a1255e1a84ee4108714ab62bae31dc2bf8a9df213e3',
   ],
   [
     'document',
@@ -49,7 +49,7 @@ const SHIPPED: readonly (readonly [
     2,
     'adopt_legacy_document_owners',
     true,
-    'd53921614f5337fb5f300e788e037968aa10c6d303a52d1e0b5a493468354834',
+    'a167fd05c37e4b24c2f917405894e134c294018bcaefa8bcb2a02199cc28a259',
   ],
   [
     'owner-merges',
@@ -308,7 +308,7 @@ const SHIPPED: readonly (readonly [
     9,
     'remove-development-checkpoint-blobs',
     true,
-    '5e9cf4ab91fc2db5388bde7140533c74f4aece46bab33173fa66ba7dba63bb13',
+    'a4108cb6df260c3d60daa2c084c3640ec19b32188b010e8392e013c9ef1bbccf',
   ],
   [
     'sandbox-environments',

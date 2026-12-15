@@ -219,7 +219,7 @@ describe('app document validators',  () => {
     ['interactive', interactiveScene],
     ['pbl', pblScene],
   ])('accepts a valid %s scene', (_kind, scene) => {
-    expect(validateAppScene(scene)).toEqual({ valid: true });
+    expect(validateAppScene(scene())).toEqual({ valid: true });
   });
   test('rejects projectV2 without the renderer-required containers',  () => {
     const scene = {

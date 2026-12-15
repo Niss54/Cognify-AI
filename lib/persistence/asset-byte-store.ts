@@ -85,10 +85,10 @@ export async function createAssetByteStore(
 ): Promise<AssetByteStore> {
   if (!bucket) return new PgAssetByteStore(queryable);
   const storage = await import('@cognify-ai/storage/asset/s3-bytes');
-  return storage.loadS3AssetByteStore(bucket, {
-    forcePathStyle: process.env.AWS_S3_FORCE_PATH_STYLE === 'true' ||
-      process.env.AWS_S3_FORCE_PATH_STYLE === '1' ? true : undefined,
-  });
+  const forcePathStyle =
+    process.env.AWS_S3_FORCE_PATH_STYLE === 'true' ||
+    process.env.AWS_S3_FORCE_PATH_STYLE === '1';
+  return storage.loadS3AssetByteStore(bucket, forcePathStyle ? { forcePathStyle: true } : {});
 }
 /**
  * A byte store whose construction is deferred to first use.

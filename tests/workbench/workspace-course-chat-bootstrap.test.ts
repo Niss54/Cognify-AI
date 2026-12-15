@@ -335,7 +335,7 @@ const draft = () =>
   } | null;
 beforeEach( () => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-  mocks.router = { push: mocks.routerPush(), replace: mocks.routerReplace() };
+  mocks.router = { push: mocks.routerPush, replace: mocks.routerReplace };
   vi.spyOn(window.history, 'pushState').mockImplementation((_state, _unused, url) => {
     mocks.routerPush(String(url));
   });
@@ -521,7 +521,7 @@ describe('a course opened without a conversation', () => {
   it('does not wait for the session list: a browsed course needs none of it', async  () => {
     mocks.sessionListState = 'loading';
     await render();
-    expect(draft ?? null).toBeNull();
+    expect(draft() ?? null).toBeNull();
     expect(mocks.classroomProps?.onTalkAboutCourse).toBeTypeOf('function');
     expect(mocks.routerReplace).not.toHaveBeenCalled();
     expect(mocks.startFirstMessage).not.toHaveBeenCalled();
@@ -550,7 +550,7 @@ describe('a course opened without a conversation', () => {
     await render();
     expect(mocks.routerReplace).not.toHaveBeenCalled();
     expect(mocks.startFirstMessage).not.toHaveBeenCalled();
-    expect(draft ?? null).toBeNull();
+    expect(draft() ?? null).toBeNull();
     // The classroom receives course data/navigation only. A running chat is
     // not a classroom mode and cannot alter its load lifecycle.
     expect(mocks.classroomProps).not.toHaveProperty('agentSessionId');
@@ -1097,7 +1097,7 @@ describe('a new conversation is a live composer, not a loading pane', () => {
     mocks.sessionRows = [{ id: 'session-1', stageId: 'stage-1', updatedAt: 9 }];
     await render();
     await act(async  () => {});
-    expect(draft ?? null).toBeNull();
+    expect(draft() ?? null).toBeNull();
   });
 });
 /**

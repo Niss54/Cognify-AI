@@ -39,7 +39,7 @@ describe('the clone target in the settings view',  () => {
   it('is the target the voice-registration adapter enrolls for',  () => {
     vi.stubEnv('TTS_QWEN_VOICE_CLONE_MODEL', 'cosyvoice-v3-plus');
     const adapter = getVoiceRegistrationAdapter('qwen-tts')!;
-    expect(provider('speech').cloneTarget).toBe(adapter.resolveRegistrationModel);
+    expect(provider('speech').cloneTarget).toBe(adapter.resolveRegistrationModel());
   });
   it('is absent for a speech service that does not bind saved voices to a target',  () => {
     expect(provider('vox')).not.toHaveProperty('cloneTarget');

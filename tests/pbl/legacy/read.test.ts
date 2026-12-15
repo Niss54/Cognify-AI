@@ -116,7 +116,7 @@ describe('PBL legacy read support',  () => {
     ['null', { projectV2: null }],
     ['damaged', { projectV2: { title: 'broken' } }],
   ])('resolves usable legacy content when projectV2 is %s', (_label, v2Content) => {
-    const projectConfig = legacyConfig;
+    const projectConfig = legacyConfig();
     expect(resolvePBLContent({ ...v2Content, projectConfig })).toEqual({
       kind: 'legacy',
       projectConfig,
@@ -127,7 +127,7 @@ describe('PBL legacy read support',  () => {
     ['null values', { projectV2: null, projectConfig: null }],
     ['damaged v2', { projectV2: { title: 'broken' } }],
     ['malformed legacy', { projectConfig: {} }],
-    ['title-only legacy', { projectConfig: titleOnlyLegacyConfig }],
+    ['title-only legacy', { projectConfig: titleOnlyLegacyConfig() }],
     [
       'empty legacy',
       {

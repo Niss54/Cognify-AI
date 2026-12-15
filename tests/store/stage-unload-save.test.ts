@@ -65,7 +65,7 @@ beforeEach(async  () => {
   vi.useFakeTimers();
   incrementalSave.mockReset().mockResolvedValue({ failedChanges: [] });
   aggregateSave.mockReset().mockResolvedValue(undefined);
-  unloadWrite.mockReset().mockImplementation(sendsSceneAndStage);
+  unloadWrite.mockReset().mockImplementation(sendsSceneAndStage());
   useStageStore.getState().clearStore();
   useStageStore.setState({
     stage,

@@ -330,7 +330,7 @@ describe('run-level failures from any call stop the run',  () => {
           listOwnedStages: async  () => {
             listings += 1;
             if (listings === 2) throw httpError(status, code);
-            return listing;
+            return listing();
           },
         }),
       );

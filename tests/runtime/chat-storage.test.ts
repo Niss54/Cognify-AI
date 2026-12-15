@@ -995,7 +995,7 @@ describe('chat RuntimeStore cutover',  () => {
           _name: string,
           optionsOrWork: LockOptions | ( () => Promise<unknown>),
           maybeWork?:  () => Promise<unknown>,
-        ) => (typeof optionsOrWork === 'function' ? optionsOrWork : maybeWork!),
+        ) => (typeof optionsOrWork === 'function' ? optionsOrWork : maybeWork!)(),
       },
     });
     const backing = makeRuntimeStore();
@@ -1116,7 +1116,7 @@ describe('chat RuntimeStore cutover',  () => {
           _name: string,
           optionsOrWork: LockOptions | ( () => Promise<unknown>),
           maybeWork?:  () => Promise<unknown>,
-        ) => (typeof optionsOrWork === 'function' ? optionsOrWork : maybeWork!),
+        ) => (typeof optionsOrWork === 'function' ? optionsOrWork : maybeWork!)(),
       },
     });
     const backing = makeRuntimeStore();
@@ -1168,7 +1168,7 @@ describe('chat RuntimeStore cutover',  () => {
           _name: string,
           optionsOrWork: LockOptions | ( () => Promise<unknown>),
           maybeWork?:  () => Promise<unknown>,
-        ) => (typeof optionsOrWork === 'function' ? optionsOrWork : maybeWork!),
+        ) => (typeof optionsOrWork === 'function' ? optionsOrWork : maybeWork!)(),
       },
     });
     const backing = makeRuntimeStore();
@@ -1220,7 +1220,7 @@ describe('chat RuntimeStore cutover',  () => {
           _name: string,
           optionsOrWork: LockOptions | ( () => Promise<unknown>),
           maybeWork?:  () => Promise<unknown>,
-        ) => (typeof optionsOrWork === 'function' ? optionsOrWork : maybeWork!),
+        ) => (typeof optionsOrWork === 'function' ? optionsOrWork : maybeWork!)(),
       },
     });
     const backing = makeRuntimeStore();
@@ -1575,7 +1575,7 @@ describe('chat RuntimeStore cutover',  () => {
               _name: string,
               optionsOrWork: LockOptions | ( () => Promise<unknown>),
               maybeWork?:  () => Promise<unknown>,
-            ) => (typeof optionsOrWork === 'function' ? optionsOrWork : maybeWork!),
+            ) => (typeof optionsOrWork === 'function' ? optionsOrWork : maybeWork!)(),
           },
         });
       }

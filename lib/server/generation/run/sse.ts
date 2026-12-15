@@ -35,7 +35,7 @@ export function maxRunStreamsPerOwner(): number {
 /** Take one of the owner's stream slots; a release function, or null when they are all taken. */
 export function acquireRunStreamSlot(ownerId: string): ( () => void) | null {
   const open = openStreams.get(ownerId) ?? 0;
-  if (open >= maxRunStreamsPerOwner) return null;
+  if (open >= maxRunStreamsPerOwner()) return null;
   openStreams.set(ownerId, open + 1);
   let released = false;
   return  () => {

@@ -173,7 +173,7 @@ describe('entering a draft conversation while the previous run is live',  () => 
     useWorkbenchStore.getState().detach();
     driveARunningSession();
     const keys = stateKeys();
-    const initial = createInitialSessionState as unknown as Record<string, unknown>;
+    const initial = createInitialSessionState() as unknown as Record<string, unknown>;
     const running = snapshot();
     // Non-vacuity: the comparison below proves nothing about a field that was
     // already sitting at its initial value, so ALL of them must have moved. A new

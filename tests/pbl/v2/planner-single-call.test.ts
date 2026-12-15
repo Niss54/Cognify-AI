@@ -207,7 +207,7 @@ describe('PBL v2 single-call planner — happy path',  () => {
     expect(project.proficiency).toBe('advanced');
   });
   it('parses output even when the model wraps it in ```json fences', async  () => {
-    const fenced = '```json\n' + validOutput + '\n```';
+    const fenced = '```json\n' + validOutput() + '\n```';
     const project = await generatePBLV2ProjectSingleCall(
       plannerInput(),
       textModel(fenced),

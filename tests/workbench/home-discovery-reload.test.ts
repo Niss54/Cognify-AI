@@ -149,10 +149,10 @@ describe('home discovery authoritative reloads',  () => {
     mocks.listFolders.mockRejectedValueOnce(new Error('down'));
     await mountDiscovery();
     expect(discovery?.foldersState).toBe('error');
-    await act(async  () => discovery?.reload);
+    await act(async () => discovery?.reload());
     expect(discovery?.foldersState).toBe('ready');
     mocks.listFolders.mockRejectedValueOnce(new Error('transient'));
-    await act(async  () => discovery?.reload);
+    await act(async () => discovery?.reload());
     expect(discovery?.foldersState).toBe('ready');
   });
 });

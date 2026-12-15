@@ -218,8 +218,8 @@ describe('buildAgent shared transport lifecycle',  () => {
       [1, 2].map((attemptSeq) => ({ ...key, toolCallId: 'call-1', attemptSeq, toolName: 'demo' })),
     );
     expect(attempts.every(Object.isFrozen)).toBe(true);
-    expect(getAgentStepKey).toBeUndefined();
-    expect(getAgentToolAttemptKey).toBeUndefined();
+    expect(getAgentStepKey()).toBeUndefined();
+    expect(getAgentToolAttemptKey()).toBeUndefined();
     expect(createRunId).not.toHaveBeenCalled();
     events.length = 0;
     agent.followUp(userMessage('next cycle'));
@@ -277,7 +277,7 @@ describe('buildAgent shared transport lifecycle',  () => {
       [childStep, { ...childStep, ...attempt }],
       [parentStep, parentAttempt],
     ]);
-    expect(getAgentToolAttemptKey).toBeUndefined();
+    expect(getAgentToolAttemptKey()).toBeUndefined();
     expect(events).toMatchObject([
       { type: 'run_start', runId: 'parent' },
       { type: 'step_end', stepKey: parentStep },
@@ -498,7 +498,7 @@ describe('buildAgent shared transport lifecycle',  () => {
     mocks.streamLLM.mockReturnValue({
       fullStream: (async function*  (){
         await gate;
-        yield toolCall;
+        yield toolCall();
         yield finish('length');
       })(),
       usage: new Promise( () => {}),
@@ -646,7 +646,7 @@ describe('buildAgent shared transport lifecycle',  () => {
       [{ type: 'text-delta', text: 'complete' }, finish('stop')],
     ]);
     const agent = makeAgent({
-      tool: makeTool(vi.fn(async  () => makeResult) as never),
+      tool: makeTool(vi.fn(async () => makeResult()) as never),
       afterToolCall: (context) => {
         observed.push(context.isError);
         return undefined;

@@ -70,7 +70,7 @@ describe('streamLLM slot fallback',  () => {
         stream: simulateReadableStream({
           chunks: [
             { type: 'stream-start', warnings: [] },
-            { type: 'error', error: overloaded },
+            { type: 'error', error: overloaded() },
           ],
         }),
       }),

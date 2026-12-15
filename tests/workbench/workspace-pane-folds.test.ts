@@ -456,7 +456,7 @@ describe('drag-to-collapse on a seam (live, one gesture)',  () => {
     // Both rail edges hand their drag to the shell, which outlives the swap.
     expect(railProps).toContain('drag={railDrag}');
     expect(miniProps).toContain('drag={railDrag}');
-    expect(shell).toContain('const railDrag = useResizeDragOwner;');
+    expect(shell).toContain('const railDrag = useResizeDragOwner();');
     // The chat seam stays a pure resize.
     expect(shell.match(/collapseBelow=/g)).toHaveLength(2);
   });

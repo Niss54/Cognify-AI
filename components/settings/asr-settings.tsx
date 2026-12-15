@@ -107,7 +107,7 @@ export function ASRSettings({ view, apply, entry }: ServicePanelProps) {
       recognition.onend =  () => {
         setIsRecording(false);
       };
-      recognition.start;
+      recognition.start();
       setIsRecording(true);
       return;
     }

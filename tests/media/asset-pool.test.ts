@@ -102,10 +102,10 @@ describe('getAssetPool',  () => {
     const config = await import('@/lib/media/asset-pool-config');
     config.configureAssetPoolStorage({ store: factory });
     const { clearAssetPool, getAssetPool } = await import('@/lib/media/asset-pool');
-    const first = getAssetPool;
+    const first = getAssetPool();
     await expect(clearAssetPool()).resolves.toBeUndefined();
     const reopened = getAssetPool();
-    expect(first()).toBe(firstClient);
+    expect(first).toBe(firstClient);
     expect(firstClient.close).toHaveBeenCalledOnce();
     expect(reopened).toBe(secondClient);
     expect(reopened).not.toBe(first);

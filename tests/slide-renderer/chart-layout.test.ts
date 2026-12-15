@@ -11,8 +11,8 @@ interface Rect {
   height: number;
 }
 interface ModelAccess {
-  getModel: {
-    getComponent(type: string): ComponentModel & { coordinateSystem: { getRect: Rect } };
+  getModel(): {
+    getComponent(type: string): ComponentModel & { coordinateSystem: { getRect(): Rect } };
   };
   getViewOfComponentModel(model: ComponentModel): {
     group: InstanceType<typeof echarts.graphic.Group>;
@@ -42,13 +42,13 @@ function render(option: ReturnType<typeof getPackageChartOption>, size = sizes[0
 }
 function plotRect(chart: echarts.ECharts): Rect {
   return (chart as unknown as ModelAccess)
-    .getModel
+    .getModel()
     .getComponent('grid')
-    .coordinateSystem.getRect;
+    .coordinateSystem.getRect();
 }
 function componentRect(chart: echarts.ECharts, type: string): Rect {
   const access = chart as unknown as ModelAccess;
-  const { group } = access.getViewOfComponentModel(access.getModel.getComponent(type));
+  const { group } = access.getViewOfComponentModel(access.getModel().getComponent(type));
   const rect = group.getBoundingRect().clone();
   const transform = group.getComputedTransform();
   if (transform) rect.applyTransform(transform);

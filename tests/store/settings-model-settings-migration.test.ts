@@ -112,7 +112,7 @@ describe('settings store v4 → v5',  () => {
       },
       4,
     );
-    const state = store.getState as unknown as Record<string, unknown>;
+    const state = store.getState() as unknown as Record<string, unknown>;
     expect(state).toMatchObject({
       ttsVoice: 'Cherry',
       ttsVoiceProviderId: 'qwen-tts',

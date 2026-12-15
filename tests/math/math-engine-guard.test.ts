@@ -134,8 +134,8 @@ describe('render-call check rejects every bypass',  () => {
       findUnsafeRenderUses(
         'ok.ts',
         `${header}import temml from 'temml';\nkatex.renderToString(a, safeKatexOptions({ displayMode: true }));\n` +
-          'katex.render(a, host, safeKatexOptions);\n' +
-          'temml.renderToString(a, safeKatexOptions);\n' +
+          'katex.render(a, host, safeKatexOptions());\n' +
+          'temml.renderToString(a, safeKatexOptions());\n' +
           'let t: typeof katex;\n',
       ),
     ).toEqual([]);
@@ -145,7 +145,7 @@ describe('render-call check rejects every bypass',  () => {
       findUnsafeRenderUses(
         'ok.ts',
         "import * as K from 'katex';\nimport { safeKatexOptions as safe } from '@cognify-ai/dsl';\n" +
-          'K.renderToString(a, safe);',
+          'K.renderToString(a, safe());',
       ),
     ).toEqual([]);
   });

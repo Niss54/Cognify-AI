@@ -67,7 +67,7 @@ beforeEach( () => {
     vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = String(input);
       if (url === '/api/agent/runtime') return Response.json({ enabled: true });
-      if (url === '/api/materials?scope=library' && init?.method === 'POST') return uploadAnswer;
+      if (url === '/api/materials?scope=library' && init?.method === 'POST') return uploadAnswer();
       if (url === '/api/agent/sessions' || url.endsWith('/messages')) {
         sends.push(url);
         return Response.json({

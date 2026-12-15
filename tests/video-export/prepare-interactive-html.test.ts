@@ -203,7 +203,7 @@ describe('prepareInteractiveHtmlScenes',  () => {
     const prepared = await prepareInteractiveHtmlScenes(
       [
         scene(
-          `<script defer id="python" src="${root}pyodide.js" onload="loadPyodide"></script>` +
+          `<script defer id="python" src="${root}pyodide.js" onload="loadPyodide()"></script>` +
             `<script src="${root}pyodide.js"></script>`,
         ),
       ],

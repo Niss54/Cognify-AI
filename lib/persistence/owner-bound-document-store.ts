@@ -541,7 +541,7 @@ export function createOwnerBoundDocumentStore<
   if (options.principal && options.principal.ownerId !== options.ownerId) {
     throw new Error('createOwnerBoundDocumentStore: principal does not match ownerId');
   }
-  const createHooks = options.createHooks ?? getPersistenceHooks;
+  const createHooks = options.createHooks ?? getPersistenceHooks();
   const actor: DocumentActor = options.principal
     ? { source: 'request', ownerId: options.ownerId, principal: options.principal }
     : { source: 'background', ownerId: options.ownerId };

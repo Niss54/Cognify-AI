@@ -25,7 +25,7 @@ const DELIMITERS: Delimiter[] = [
 const LATEX_COMMAND_RE = /\\[a-zA-Z]+/;
 const LATEX_COMMAND_GLOBAL_RE = /\\[a-zA-Z]+/g;
 const INLINE_OPERATOR_RE = /[A-Za-z0-9)\]}]\s*[+\-*/]\s*[A-Za-z0-9({\\]/;
-const FORMULA_CHAR_RE = /^[\s0-9A-Za-z\\{}[\]^_+\-*/=<>≤≥≈.,:;|!%√πθαβγδελμνρσφωΑΒΓΔΘΛΜΝΠΡΣΦΩ]+$/;
+const FORMULA_CHAR_RE = /^[\s0-9A-Za-z\\{}()[\]^_+\-*/=<>≤≥≈.,:;|!%√πθαβγδελμνρσφωΑΒΓΔΘΛΜΝΠΡΣΦΩ]+$/;
 const WORD_RE = /[A-Za-z]{3,}/g;
 const EXPLICIT_DELIMITER_RE = /\\\[|\\\(|(?:^|[^\\])\$\$?/;
 const LETTER_OR_COMMAND_RE = /[A-Za-z\\πθαβγδελμνρσφωΑΒΓΔΘΛΜΝΠΡΣΦΩ]/;

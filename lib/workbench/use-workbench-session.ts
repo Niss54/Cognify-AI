@@ -157,26 +157,26 @@ export function useWorkbenchStream(sessionId: string | null): void {
         // A switch away invalidates this attachment even if the user later
         // returns to the same id before its old request settles.
         if (!isCurrent()) return;
-        if (meta && typeof meta().prompt === 'string') {
+        if (meta && typeof meta.prompt === 'string') {
           const status =
-            meta().status === 'queued' ||
-            meta().status === 'running' ||
-            meta().status === 'succeeded' ||
-            meta().status === 'failed' ||
-            meta().status === 'cancelled'
-              ? meta().status
+            meta.status === 'queued' ||
+            meta.status === 'running' ||
+            meta.status === 'succeeded' ||
+            meta.status === 'failed' ||
+            meta.status === 'cancelled'
+              ? meta.status
               : undefined;
-          const detailTitle = typeof meta().title === 'string' && meta().title ? meta().title : null;
+          const detailTitle = typeof meta.title === 'string' && meta.title ? meta.title : null;
           useWorkbenchStore.getState().setSessionBootstrap({
-            prompt: meta().prompt,
+            prompt: meta.prompt,
             // Detail is only the cold-start title source. Once the owner list,
             // an owner event, or a local decision has seeded this attachment,
             // a GET that overtook an uncommitted PATCH must not replace it.
             ...(expectedTitleRevision === 0 ? { title: detailTitle, expectedTitleRevision } : {}),
             ...(status ? { status } : {}),
-            ...(typeof meta().stageId === 'string' && meta().stageId ? { stageId: meta().stageId } : {}),
-            ...(typeof meta().existingCourse === 'boolean'
-              ? { existingCourse: meta().existingCourse }
+            ...(typeof meta.stageId === 'string' && meta.stageId ? { stageId: meta.stageId } : {}),
+            ...(typeof meta.existingCourse === 'boolean'
+              ? { existingCourse: meta.existingCourse }
               : {}),
           });
         }

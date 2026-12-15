@@ -89,7 +89,7 @@ describe('Pi chat cue_user tool',  () => {
       'D',
     ]);
     expect(normalizeCueUserOptions([' ', ' A ', 'A'])).toBeUndefined();
-    expect(normalizeCueUserOptions).toBeUndefined();
+    expect(normalizeCueUserOptions()).toBeUndefined();
   });
   it('does not emit cue_user before any classroom agent turn when guarded', async  () => {
     const events: unknown[] = [];

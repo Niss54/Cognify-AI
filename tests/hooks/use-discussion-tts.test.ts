@@ -958,7 +958,7 @@ describe('PBL tutor voices', () => {
     for (const [i, voice] of [opening, 'onyx', 'echo', 'nova'].entries()) {
       expect(requests[i].body.ttsVoice).toBe(voice);
       await respond(i);
-      await act( () => FakeAudio.instances[0].end);
+      await act( () => FakeAudio.instances[0].end());
     }
     expect(requests).toHaveLength(4);
   });
@@ -1103,7 +1103,7 @@ describe('discussion TTS synthesis lookahead', () => {
     await rejectVoice(0);
     expect(requests[1].body.ttsVoice).toBe('female-yujie');
     await respond(1);
-    await act(async  () => FakeAudio.instances.at(-1)!.end);
+    await act(async () => FakeAudio.instances.at(-1)!.end());
     selection = { ...selection, accountScope: 'owner' };
     act( () => root.render(createElement(Probe)));
     await seal('next', 'student');
@@ -1186,13 +1186,13 @@ describe('discussion TTS synthesis lookahead', () => {
     await rejectVoice(0);
     expect(requests[1].body.ttsVoice).toBe('female-yujie');
     await respond(1);
-    await act(async  () => FakeAudio.instances.at(-1)!.end);
+    await act(async () => FakeAudio.instances.at(-1)!.end());
     await seal('student-line', 'student');
     expect(requests[2].body.ttsVoice).toBe(studentVoice);
     await rejectVoice(2);
     expect(requests[3].body.ttsVoice).toBe('female-yujie');
     await respond(3);
-    await act(async  () => FakeAudio.instances.at(-1)!.end);
+    await act(async () => FakeAudio.instances.at(-1)!.end());
     await seal('next', 'student');
     expect(requests[4].body.ttsVoice).toBe('female-yujie');
   });
@@ -1260,11 +1260,11 @@ describe('discussion TTS synthesis lookahead', () => {
       ['first', 'female-yujie'],
     ]);
     await respond(1);
-    await act(async  () => FakeAudio.instances.at(-1)!.end);
+    await act(async () => FakeAudio.instances.at(-1)!.end());
     await seal('second', 'student');
     expect(requests[2].body.ttsVoice).toBe('female-yujie');
     await respond(2);
-    await act(async  () => FakeAudio.instances.at(-1)!.end);
+    await act(async () => FakeAudio.instances.at(-1)!.end());
     selection = { ...selection, accountScope: 'second-account' };
     act( () => root.render(createElement(Probe)));
     await seal('third', 'student');

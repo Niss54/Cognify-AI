@@ -66,7 +66,7 @@ it('resolves signed standalone bootstrap metadata without returning a document',
 });
 it.each([
   sandboxInvalid('Invalid grant'),
-  sandboxNotFound,
+  sandboxNotFound(),
   sandboxConflict('Revoked grant'),
   new SandboxError('SANDBOX_PREVIEW_FORBIDDEN', 403, 'Revoked'),
 ])('keeps invalid or revoked access terminal: $code', async (error) => {

@@ -120,7 +120,7 @@ async function openCourse (){
   await act(async  () => root?.render(createElement(Harness)));
   // The first pass after the baseline verifies scenes and roster once.
   mocks.roster = LOADED;
-  await act(async  () => MockEventSource.instances[0]!.emitFreshness);
+  await act(async () => MockEventSource.instances[0]!.emitFreshness());
   expect(serverRosterBaseOf('stage-a')).toEqual(LOADED);
   return MockEventSource.instances[0]!;
 }

@@ -472,7 +472,7 @@ describe('strict connectivity probe redirect handling',  () => {
   it.each(strictProbeCases)(
     '$name stops a private redirect after one request and preserves its failure',
     async ({ probe, redirectResponse, expectedResult, assertRequest }) => {
-      fetchMock.mockResolvedValueOnce(redirectResponse);
+      fetchMock.mockResolvedValueOnce(redirectResponse());
       await expect(probe()).resolves.toEqual(expectedResult);
       expect(fetchMock).toHaveBeenCalledTimes(1);
       assertRequest();

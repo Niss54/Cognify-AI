@@ -96,7 +96,7 @@ describe('settings store — no pre-persist migration',  () => {
     );
     const { useSettingsStore } = await import('@/lib/store/settings');
     await useSettingsStore.persist.rehydrate();
-    expect(JSON.stringify(useSettingsStore.getState)).not.toContain(ANCIENT_KEY);
+    expect(JSON.stringify(useSettingsStore.getState())).not.toContain(ANCIENT_KEY);
     expect(await kv.get('settings-storage', 'account')).toBeNull();
   });
   it('leaves the pre-persist keys in place for their other readers', async  () => {

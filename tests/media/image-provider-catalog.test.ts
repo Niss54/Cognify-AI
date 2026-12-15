@@ -12,67 +12,67 @@ import {
   getImageProvider,
   testImageConnectivity,
 } from '@/lib/server/media/image-registry';
-const adapterMocks = vi.hoisted( () => {
-  const adapter =  () => ({ generate: vi.fn(), test: vi.fn() });
+const adapterMocks = vi.hoisted(() => {
+  const adapter = () => ({ generate: vi.fn(), test: vi.fn() });
   return {
-    seedream: adapter,
-    'openai-image': adapter,
-    'qwen-image': adapter,
-    'nano-banana': adapter,
-    'minimax-image': adapter,
-    'grok-image': adapter,
-    'glm-image': adapter,
-    'comfyui-image': adapter,
-    lemonade: adapter,
-    'openrouter-image': adapter,
+    seedream: adapter(),
+    'openai-image': adapter(),
+    'qwen-image': adapter(),
+    'nano-banana': adapter(),
+    'minimax-image': adapter(),
+    'grok-image': adapter(),
+    'glm-image': adapter(),
+    'comfyui-image': adapter(),
+    lemonade: adapter(),
+    'openrouter-image': adapter(),
   };
 });
 vi.mock('@/lib/media/adapters/seedream-adapter',  () => ({
-  generateWithSeedream: adapterMocks.seedream().generate,
-  testSeedreamConnectivity: adapterMocks.seedream().test,
+  generateWithSeedream: adapterMocks.seedream.generate,
+  testSeedreamConnectivity: adapterMocks.seedream.test,
 }));
 vi.mock('@/lib/media/adapters/openai-image-adapter',  () => ({
-  generateWithOpenAIImage: adapterMocks['openai-image']().generate,
-  testOpenAIImageConnectivity: adapterMocks['openai-image']().test,
+  generateWithOpenAIImage: adapterMocks['openai-image'].generate,
+  testOpenAIImageConnectivity: adapterMocks['openai-image'].test,
 }));
 vi.mock('@/lib/media/adapters/qwen-image-adapter',  () => ({
-  generateWithQwenImage: adapterMocks['qwen-image']().generate,
-  testQwenImageConnectivity: adapterMocks['qwen-image']().test,
+  generateWithQwenImage: adapterMocks['qwen-image'].generate,
+  testQwenImageConnectivity: adapterMocks['qwen-image'].test,
 }));
 vi.mock('@/lib/media/adapters/nano-banana-adapter',  () => ({
-  generateWithNanoBanana: adapterMocks['nano-banana']().generate,
-  testNanoBananaConnectivity: adapterMocks['nano-banana']().test,
+  generateWithNanoBanana: adapterMocks['nano-banana'].generate,
+  testNanoBananaConnectivity: adapterMocks['nano-banana'].test,
 }));
 vi.mock('@/lib/media/adapters/minimax-image-adapter',  () => ({
-  generateWithMiniMaxImage: adapterMocks['minimax-image']().generate,
-  testMiniMaxImageConnectivity: adapterMocks['minimax-image']().test,
+  generateWithMiniMaxImage: adapterMocks['minimax-image'].generate,
+  testMiniMaxImageConnectivity: adapterMocks['minimax-image'].test,
 }));
 vi.mock('@/lib/media/adapters/grok-image-adapter',  () => ({
-  generateWithGrokImage: adapterMocks['grok-image']().generate,
-  testGrokImageConnectivity: adapterMocks['grok-image']().test,
+  generateWithGrokImage: adapterMocks['grok-image'].generate,
+  testGrokImageConnectivity: adapterMocks['grok-image'].test,
 }));
 vi.mock('@/lib/media/adapters/glm-image-adapter',  () => ({
-  generateWithGlmImage: adapterMocks['glm-image']().generate,
-  testGlmImageConnectivity: adapterMocks['glm-image']().test,
+  generateWithGlmImage: adapterMocks['glm-image'].generate,
+  testGlmImageConnectivity: adapterMocks['glm-image'].test,
 }));
 vi.mock('@/lib/media/adapters/comfyui-image-adapter',  () => ({
-  generateWithComfyuiImage: adapterMocks['comfyui-image']().generate,
-  testComfyuiImageConnectivity: adapterMocks['comfyui-image']().test,
+  generateWithComfyuiImage: adapterMocks['comfyui-image'].generate,
+  testComfyuiImageConnectivity: adapterMocks['comfyui-image'].test,
 }));
 vi.mock('@/lib/media/adapters/lemonade-image-adapter',  () => ({
-  generateWithLemonadeImage: adapterMocks.lemonade().generate,
-  testLemonadeImageConnectivity: adapterMocks.lemonade().test,
+  generateWithLemonadeImage: adapterMocks.lemonade.generate,
+  testLemonadeImageConnectivity: adapterMocks.lemonade.test,
 }));
 // Partial: the module also carries URL helpers other modules read.
 vi.mock('@/lib/media/adapters/openrouter-image-adapter', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/lib/media/adapters/openrouter-image-adapter')>()),
-  generateWithOpenRouterImage: adapterMocks['openrouter-image']().generate,
-  testOpenRouterImageConnectivity: adapterMocks['openrouter-image']().test,
+  generateWithOpenRouterImage: adapterMocks['openrouter-image'].generate,
+  testOpenRouterImageConnectivity: adapterMocks['openrouter-image'].test,
 }));
 const CATALOG_IDS = Object.keys(IMAGE_PROVIDERS) as ImageProviderId[];
 function allAdapterCalls(): number {
   return Object.values(adapterMocks).reduce(
-    (total, mocks) => total + mocks().generate.mock.calls.length + mocks().test.mock.calls.length,
+    (total, mocks) => total + mocks.generate.mock.calls.length + mocks.test.mock.calls.length,
     0,
   );
 }
@@ -83,8 +83,8 @@ function configFor(providerId: ImageProviderId): ImageGenerationConfig {
 }
 beforeEach( () => {
   for (const mocks of Object.values(adapterMocks)) {
-    mocks().generate.mockReset();
-    mocks().test.mockReset();
+    mocks.generate.mockReset();
+    mocks.test.mockReset();
   }
 });
 describe('image provider catalog',  () => {
@@ -124,10 +124,10 @@ describe('image provider catalog',  () => {
         width: 8,
         height: 8,
       };
-      adapterMocks[id]().generate.mockResolvedValue(result);
+      adapterMocks[id].generate.mockResolvedValue(result);
       await expect(generateImage(config, options)).resolves.toBe(result);
-      expect(adapterMocks[id]().generate).toHaveBeenCalledTimes(1);
-      const [receivedConfig, receivedOptions] = adapterMocks[id]().generate.mock.calls[0]!;
+      expect(adapterMocks[id].generate).toHaveBeenCalledTimes(1);
+      const [receivedConfig, receivedOptions] = adapterMocks[id].generate.mock.calls[0]!;
       expect(receivedConfig).toBe(config);
       expect(receivedConfig.fetchImpl).toBe(config.fetchImpl);
       expect(receivedOptions).toBe(options);
@@ -137,7 +137,7 @@ describe('image provider catalog',  () => {
   );
   it.each(CATALOG_IDS)('passes a %s generation failure through unchanged', async (id) => {
     const failure = new Error(`${id} refused the prompt`);
-    adapterMocks[id]().generate.mockRejectedValue(failure);
+    adapterMocks[id].generate.mockRejectedValue(failure);
     await expect(generateImage(configFor(id), { prompt: 'a test image' })).rejects.toBe(failure);
   });
   it.each(CATALOG_IDS)(
@@ -145,13 +145,13 @@ describe('image provider catalog',  () => {
     async (id) => {
       const config = configFor(id);
       const success = { success: true, message: `${id} reachable` };
-      adapterMocks[id]().test.mockResolvedValueOnce(success);
+      adapterMocks[id].test.mockResolvedValueOnce(success);
       await expect(testImageConnectivity(config)).resolves.toBe(success);
-      expect(adapterMocks[id]().test).toHaveBeenCalledTimes(1);
-      expect(adapterMocks[id]().test.mock.calls[0]![0]).toBe(config);
-      expect(adapterMocks[id]().test.mock.calls[0]![0].fetchImpl).toBe(config.fetchImpl);
+      expect(adapterMocks[id].test).toHaveBeenCalledTimes(1);
+      expect(adapterMocks[id].test.mock.calls[0]![0]).toBe(config);
+      expect(adapterMocks[id].test.mock.calls[0]![0].fetchImpl).toBe(config.fetchImpl);
       const refusal = { success: false, message: `${id}: HTTP 401 invalid key` };
-      adapterMocks[id]().test.mockResolvedValueOnce(refusal);
+      adapterMocks[id].test.mockResolvedValueOnce(refusal);
       await expect(testImageConnectivity(config)).resolves.toBe(refusal);
       expect(allAdapterCalls()).toBe(2);
     },

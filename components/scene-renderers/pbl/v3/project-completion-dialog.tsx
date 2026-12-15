@@ -162,7 +162,7 @@ export function ProjectCompletionDialog({
               ref={primary}
               type="button"
               className="pbl-report-action mx-auto flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold shadow-sm"
-              onClick={ () => !dismissing.current && onOpenReport}
+              onClick={() => !dismissing.current && onOpenReport()}
             >
               {t('pblV3.completion.openReport')}
               <ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />

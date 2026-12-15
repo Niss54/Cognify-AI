@@ -146,7 +146,7 @@ describe('local previews',  () => {
       vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
         const url = String(input);
         if (url === '/api/agent/runtime') return Response.json({ enabled: true });
-        if (url === '/api/materials?scope=library' && init?.method === 'POST') return answer;
+        if (url === '/api/materials?scope=library' && init?.method === 'POST') return answer();
         return new Response('not found', { status: 404 });
       }),
     );
