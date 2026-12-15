@@ -113,15 +113,20 @@ function greeting(name?: string): string {
 interface BaseLayoutInput {
   readonly appUrl: string;
   readonly preheader: string;
-  readonly eyebrow: string;
   readonly title: string;
   readonly bodyHtml: string;
   readonly ctaLabel?: string;
   readonly ctaUrl?: string;
+  readonly showFallbackUrl?: boolean;
   readonly footnote?: string;
   readonly unsubscribeUrl?: string;
   readonly isSecurityEmail?: boolean;
 }
+
+const FONT_SANS =
+  "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Helvetica,Arial,sans-serif";
+const FONT_MONO =
+  "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Monaco,Consolas,'Liberation Mono',monospace";
 
 function resolveFooterUnsubscribeUrl(origin: string, raw?: string): string {
   return raw ? safeEmailUrl(raw, `${origin}/unsubscribe`) : `${origin}/unsubscribe`;
@@ -131,27 +136,37 @@ function renderBaseLayout(input: BaseLayoutInput): string {
   const base = safeEmailUrl(input.appUrl, 'https://cognifier.in');
   const origin = new URL(base).origin;
   const unsubUrl = resolveFooterUnsubscribeUrl(origin, input.unsubscribeUrl);
+  const safeCtaUrl = input.ctaUrl ? safeEmailUrl(input.ctaUrl, origin) : undefined;
   const unsubNote = input.isSecurityEmail
     ? 'Manage email preferences or unsubscribe from learning emails:'
     : 'Prefer fewer emails? You can unsubscribe anytime:';
+
   const ctaHtml =
-    input.ctaLabel && input.ctaUrl
-      ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 12px 0;">
+    input.ctaLabel && safeCtaUrl
+      ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:24px 0 8px 0;">
           <tr>
-            <td align="center" bgcolor="#722ed1" style="border-radius:10px;">
-              <a href="${escapeHtml(safeEmailUrl(input.ctaUrl, origin))}"
+            <td align="center" bgcolor="#0d0d0d" class="email-btn-cell" style="border-radius:6px;background-color:#0d0d0d;">
+              <a href="${escapeHtml(safeCtaUrl)}"
                  target="_blank"
                  rel="noopener noreferrer"
-                 style="display:inline-block;padding:13px 28px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:10px;background-color:#722ed1;">
+                 class="email-btn"
+                 style="display:inline-block;padding:12px 24px;font-family:${FONT_SANS};font-size:14px;font-weight:500;line-height:1.2;color:#ffffff;text-decoration:none;border-radius:6px;background-color:#0d0d0d;">
                 ${escapeHtml(input.ctaLabel)}
               </a>
             </td>
           </tr>
-        </table>`
+        </table>${
+          input.showFallbackUrl
+            ? `<p class="email-muted" style="margin:14px 0 0 0;font-family:${FONT_SANS};font-size:12px;line-height:1.55;color:#6e6e80;">
+                If the button doesn&rsquo;t work, copy and paste this link into your browser:<br />
+                <a href="${escapeHtml(safeCtaUrl)}" target="_blank" rel="noopener noreferrer" class="email-text" style="color:#353740;text-decoration:underline;word-break:break-all;">${escapeHtml(safeCtaUrl)}</a>
+              </p>`
+            : ''
+        }`
       : '';
 
   const footnoteHtml = input.footnote
-    ? `<p style="margin:20px 0 0 0;padding-top:16px;border-top:1px solid #e7eaf3;font-size:13px;line-height:1.55;color:#525870;">${escapeHtml(input.footnote)}</p>`
+    ? `<p class="email-muted" style="margin:24px 0 0 0;font-family:${FONT_SANS};font-size:13px;line-height:1.55;color:#6e6e80;">${escapeHtml(input.footnote)}</p>`
     : '';
 
   return `<!doctype html>
@@ -159,36 +174,52 @@ function renderBaseLayout(input: BaseLayoutInput): string {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="supported-color-schemes" content="light dark" />
   <title>${escapeHtml(input.title)}</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .email-bg { background-color: #212121 !important; color: #ececec !important; }
+      .email-ink { color: #ececec !important; }
+      .email-text { color: #d4d4d4 !important; }
+      .email-muted { color: #a3a3a3 !important; }
+      .email-surface { background-color: #2f2f2f !important; border-color: #3f3f3f !important; }
+      .email-rule { border-color: #3a3a3a !important; }
+      .email-btn-cell, .email-btn { background-color: #ececec !important; color: #171717 !important; }
+      .email-link { color: #a3a3a3 !important; }
+    }
+  </style>
 </head>
-<body style="margin:0;padding:0;background-color:#f4f5fa;font-family:Georgia,'Times New Roman',serif;color:#141625;">
+<body class="email-bg" style="margin:0;padding:0;background-color:#ffffff;font-family:${FONT_SANS};color:#0d0d0d;-webkit-font-smoothing:antialiased;">
   <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;">
     ${escapeHtml(input.preheader)}
   </div>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f5fa;padding:32px 12px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="email-bg" style="background-color:#ffffff;">
     <tr>
-      <td align="center">
-        <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#ffffff;border:1px solid #e2e6f0;border-radius:16px;overflow:hidden;">
+      <td align="center" style="padding:48px 20px 40px 20px;">
+        <table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;text-align:left;">
           <tr>
-            <td style="background:linear-gradient(135deg,#4c1d95 0%,#722ed1 100%);background-color:#4c1d95;padding:28px 36px;">
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                  <td style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:20px;font-weight:700;letter-spacing:-0.02em;color:#ffffff;">
-                    Cognify AI
-                  </td>
-                  <td align="right" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#68eacd;">
-                    ${escapeHtml(input.eyebrow)}
-                  </td>
-                </tr>
-              </table>
+            <td style="padding:0 0 32px 0;">
+              <a href="${escapeHtml(origin)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:#0d0d0d;">
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td style="vertical-align:middle;padding-right:9px;">
+                      <img src="${escapeHtml(origin)}/cognify-ai-mark.png" width="24" height="24" alt="" style="display:block;width:24px;height:24px;border:0;outline:none;" />
+                    </td>
+                    <td class="email-ink" style="vertical-align:middle;font-family:${FONT_SANS};font-size:17px;font-weight:600;letter-spacing:-0.02em;color:#0d0d0d;">
+                      Cognify AI
+                    </td>
+                  </tr>
+                </table>
+              </a>
             </td>
           </tr>
           <tr>
-            <td style="padding:36px 36px 28px 36px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
-              <h1 style="margin:0 0 18px 0;font-family:Georgia,'Times New Roman',serif;font-size:26px;line-height:1.25;font-weight:700;color:#141625;">
+            <td style="font-family:${FONT_SANS};">
+              <h1 class="email-ink" style="margin:0 0 18px 0;font-family:${FONT_SANS};font-size:24px;line-height:1.3;font-weight:600;letter-spacing:-0.02em;color:#0d0d0d;">
                 ${escapeHtml(input.title)}
               </h1>
-              <div style="font-size:15px;line-height:1.65;color:#272b3f;">
+              <div class="email-text" style="font-family:${FONT_SANS};font-size:15px;line-height:1.6;color:#353740;">
                 ${input.bodyHtml}
               </div>
               ${ctaHtml}
@@ -196,21 +227,27 @@ function renderBaseLayout(input: BaseLayoutInput): string {
             </td>
           </tr>
           <tr>
-            <td style="background-color:#f8f9fc;padding:20px 36px;border-top:1px solid #e7eaf3;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-height:1.6;color:#64708a;">
-              <p style="margin:0 0 8px 0;">
-                <strong>Cognify AI</strong> &middot; Interactive multi-agent classrooms, built by NISS.
-              </p>
-              <p style="margin:0 0 8px 0;">
-                <a href="${escapeHtml(origin)}/privacy" style="color:#722ed1;text-decoration:none;">Privacy Policy</a>
-                &nbsp;&middot;&nbsp;
-                <a href="${escapeHtml(origin)}/terms" style="color:#722ed1;text-decoration:none;">Terms of Service</a>
-                &nbsp;&middot;&nbsp;
-                <a href="${escapeHtml(origin)}" style="color:#722ed1;text-decoration:none;">Open Studio</a>
-              </p>
-              <p style="margin:0;color:#64708a;">
-                ${escapeHtml(unsubNote)}
-                <a href="${escapeHtml(unsubUrl)}" style="color:#722ed1;text-decoration:underline;">Unsubscribe</a>
-              </p>
+            <td style="padding:36px 0 0 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td class="email-rule email-muted" style="border-top:1px solid #e5e5e5;padding:20px 0 0 0;font-family:${FONT_SANS};font-size:12px;line-height:1.65;color:#6e6e80;">
+                    <p style="margin:0 0 6px 0;">
+                      Cognify AI &middot; Built by NISS
+                    </p>
+                    <p style="margin:0 0 6px 0;">
+                      <a href="${escapeHtml(origin)}/privacy" class="email-link" style="color:#6e6e80;text-decoration:none;">Privacy Policy</a>
+                      &nbsp;&middot;&nbsp;
+                      <a href="${escapeHtml(origin)}/terms" class="email-link" style="color:#6e6e80;text-decoration:none;">Terms of Service</a>
+                      &nbsp;&middot;&nbsp;
+                      <a href="${escapeHtml(origin)}" class="email-link" style="color:#6e6e80;text-decoration:none;">Open Studio</a>
+                    </p>
+                    <p style="margin:0;">
+                      ${escapeHtml(unsubNote)}
+                      <a href="${escapeHtml(unsubUrl)}" class="email-link" style="color:#6e6e80;text-decoration:underline;">Unsubscribe</a>
+                    </p>
+                  </td>
+                </tr>
+              </table>
             </td>
           </tr>
         </table>
@@ -242,31 +279,30 @@ export function renderEmailTemplate<K extends EmailTemplateName>(
       const greet = greeting(p.name);
       const via = p.method ? ` via ${cleanSingleLine(p.method)}` : '';
       return {
-        subject: 'Welcome to Cognify AI — your classroom studio is ready',
+        subject: 'Welcome to Cognify AI',
         html: renderBaseLayout({
           appUrl: origin,
           preheader: 'Turn any topic, question, or PDF into an interactive classroom.',
-          eyebrow: 'Welcome',
           title: 'Welcome to Cognify AI',
           unsubscribeUrl: unsubUrl,
           isSecurityEmail,
           bodyHtml: `
             <p style="margin:0 0 14px 0;">${escapeHtml(greet)}</p>
-            <p style="margin:0 0 14px 0;">Your personal Cognify AI workspace has been created${escapeHtml(via)}. Upload a PDF handout, enter any topic, or open an interactive lab to start building multi-agent classrooms.</p>
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:18px 0;background-color:#f8f9fc;border:1px solid #e7eaf3;border-radius:12px;">
+            <p style="margin:0 0 18px 0;">Your personal Cognify AI workspace has been created${escapeHtml(via)}. Upload a PDF handout, enter any topic, or open an interactive lab to start building multi-agent classrooms.</p>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="email-surface" style="margin:20px 0 4px 0;background-color:#f9f9f9;border:1px solid #ebebeb;border-radius:8px;">
               <tr>
-                <td style="padding:16px 20px;font-size:14px;line-height:1.6;color:#272b3f;">
-                  <strong>What you can do right away:</strong><br />
-                  &bull; Generate structured slides, quizzes, and live discussions<br />
-                  &bull; Explore offline Motion Lab &amp; Rover Race simulations<br />
-                  &bull; Access your studio on web, iPhone, iPad, MacBook, and Android
+                <td class="email-text" style="padding:18px 20px;font-family:${FONT_SANS};font-size:14px;line-height:1.65;color:#353740;">
+                  <div class="email-ink" style="font-weight:600;color:#0d0d0d;margin-bottom:8px;">What you can do right away</div>
+                  <div style="margin-bottom:4px;">&bull;&nbsp; Generate structured slides, quizzes, and live discussions</div>
+                  <div style="margin-bottom:4px;">&bull;&nbsp; Explore offline Motion Lab &amp; Rover Race simulations</div>
+                  <div>&bull;&nbsp; Use your studio on web, iPhone, iPad, MacBook, and Android</div>
                 </td>
               </tr>
             </table>`,
-          ctaLabel: 'Open Your Workspace',
+          ctaLabel: 'Open Workspace',
           ctaUrl: `${origin}/workspace`,
           footnote:
-            'If you did not create this account, you can ignore this email or review our Privacy Policy below.',
+            'If you did not create this account, you can safely ignore this email or review our Privacy Policy below.',
         }),
         text: [
           greet,
@@ -274,7 +310,7 @@ export function renderEmailTemplate<K extends EmailTemplateName>(
           `Your personal Cognify AI workspace has been created${via}.`,
           'Upload a PDF handout, enter any topic, or open an interactive lab to start learning.',
           '',
-          `Open Your Workspace: ${origin}/workspace`,
+          `Open Workspace: ${origin}/workspace`,
           `Privacy Policy: ${origin}/privacy`,
         ].join('\n'),
       };
@@ -285,36 +321,42 @@ export function renderEmailTemplate<K extends EmailTemplateName>(
       const greet = greeting(p.name);
       const mins = p.expiresInMinutes ?? 15;
       const otpBlock = p.otpCode
-        ? `<div style="margin:20px 0;padding:18px;text-align:center;background-color:#f3e8ff;border:1px solid #d8b4fe;border-radius:12px;">
-             <div style="font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#4c1d95;margin-bottom:6px;">Verification Code</div>
-             <div style="font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:30px;font-weight:700;letter-spacing:0.25em;color:#3b0764;">${escapeHtml(cleanSingleLine(p.otpCode))}</div>
-           </div>`
+        ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="email-surface" style="margin:24px 0;background-color:#f4f4f4;border:1px solid #e5e5e5;border-radius:8px;">
+             <tr>
+               <td align="center" style="padding:22px 24px;">
+                 <div class="email-muted" style="font-family:${FONT_SANS};font-size:12px;font-weight:500;letter-spacing:0.02em;color:#6e6e80;margin-bottom:8px;">Verification code</div>
+                 <div class="email-ink" style="font-family:${FONT_MONO};font-size:32px;font-weight:600;letter-spacing:0.22em;color:#0d0d0d;font-variant-numeric:tabular-nums;">${escapeHtml(cleanSingleLine(p.otpCode))}</div>
+               </td>
+             </tr>
+           </table>`
         : '';
       const verifyUrl = p.verifyUrl ? safeEmailUrl(p.verifyUrl, origin) : undefined;
       return {
-        subject: 'Verify your email for Cognify AI',
+        subject: p.otpCode
+          ? `Your Cognify AI verification code is ${cleanSingleLine(p.otpCode)}`
+          : 'Verify your email address',
         html: renderBaseLayout({
           appUrl: origin,
-          preheader: `Confirm your email address. Expires in ${mins} minutes.`,
-          eyebrow: 'Verification',
+          preheader: `Enter this code to confirm your email address. Expires in ${mins} minutes.`,
           title: 'Confirm your email address',
           unsubscribeUrl: unsubUrl,
           isSecurityEmail,
           bodyHtml: `
             <p style="margin:0 0 14px 0;">${escapeHtml(greet)}</p>
-            <p style="margin:0 0 10px 0;">Please verify your email address to finish securing your Cognify AI account. This verification expires in <strong>${escapeHtml(String(mins))} minutes</strong>.</p>
+            <p style="margin:0 0 6px 0;">Please verify your email address to finish securing your Cognify AI account. This code expires in <strong class="email-ink" style="color:#0d0d0d;">${escapeHtml(String(mins))} minutes</strong>.</p>
             ${otpBlock}`,
-          ctaLabel: verifyUrl ? 'Verify Email Address' : undefined,
+          ctaLabel: verifyUrl ? 'Verify email address' : undefined,
           ctaUrl: verifyUrl,
+          showFallbackUrl: Boolean(verifyUrl),
           footnote:
-            'If you did not request this verification, you can safely ignore this message.',
+            'If you did not request this verification, you can safely ignore this email. Someone else may have typed your address by mistake.',
         }),
         text: [
           greet,
           '',
           `Please verify your email address for Cognify AI (expires in ${mins} minutes).`,
-          p.otpCode ? `Code: ${cleanSingleLine(p.otpCode)}` : '',
-          verifyUrl ? `Verify: ${verifyUrl}` : '',
+          p.otpCode ? `Verification code: ${cleanSingleLine(p.otpCode)}` : '',
+          verifyUrl ? `Verify link: ${verifyUrl}` : '',
         ]
           .filter(Boolean)
           .join('\n'),
@@ -330,23 +372,23 @@ export function renderEmailTemplate<K extends EmailTemplateName>(
         subject: 'Reset your Cognify AI password',
         html: renderBaseLayout({
           appUrl: origin,
-          preheader: `Reset link expires in ${mins} minutes.`,
-          eyebrow: 'Security',
-          title: 'Reset your password',
+          preheader: `Your password reset link expires in ${mins} minutes.`,
+          title: 'Change password',
           unsubscribeUrl: unsubUrl,
           isSecurityEmail,
           bodyHtml: `
             <p style="margin:0 0 14px 0;">${escapeHtml(greet)}</p>
-            <p style="margin:0 0 14px 0;">We received a request to reset the password for your Cognify AI account. Click the button below to choose a new password. This link expires in <strong>${escapeHtml(String(mins))} minutes</strong>.</p>`,
-          ctaLabel: 'Choose New Password',
+            <p style="margin:0 0 8px 0;">A password change was requested for your Cognify AI account. Click the button below to choose a new password. This link expires in <strong class="email-ink" style="color:#0d0d0d;">${escapeHtml(String(mins))} minutes</strong>.</p>`,
+          ctaLabel: 'Reset password',
           ctaUrl: resetUrl,
+          showFallbackUrl: true,
           footnote:
-            'If you did not request a password reset, no action is needed — your current password remains unchanged.',
+            'If you did not request this, you can safely ignore this email. Your current password will remain unchanged.',
         }),
         text: [
           greet,
           '',
-          `Reset your Cognify AI password (link expires in ${mins} minutes):`,
+          `A password change was requested for your Cognify AI account (link expires in ${mins} minutes):`,
           resetUrl,
           '',
           'If you did not request this, you can safely ignore this email.',
@@ -363,27 +405,31 @@ export function renderEmailTemplate<K extends EmailTemplateName>(
         subject: 'New sign-in to your Cognify AI account',
         html: renderBaseLayout({
           appUrl: origin,
-          preheader: `New sign-in via ${cleanSingleLine(p.method)}.`,
-          eyebrow: 'Account Alert',
-          title: 'New sign-in detected',
+          preheader: `New sign-in detected via ${cleanSingleLine(p.method)}.`,
+          title: 'New sign-in to your account',
           unsubscribeUrl: unsubUrl,
           isSecurityEmail,
           bodyHtml: `
             <p style="margin:0 0 14px 0;">${escapeHtml(greet)}</p>
-            <p style="margin:0 0 14px 0;">Your Cognify AI account was just signed in:</p>
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:12px 0;background-color:#f8f9fc;border:1px solid #e7eaf3;border-radius:12px;">
+            <p style="margin:0 0 18px 0;">We noticed a new sign-in to your Cognify AI account. If this was you, no action is needed.</p>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="email-rule" style="margin:4px 0 8px 0;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5;">
               <tr>
-                <td style="padding:14px 18px;font-size:14px;line-height:1.7;color:#272b3f;">
-                  <strong>Method:</strong> ${escapeHtml(cleanSingleLine(p.method))}<br />
-                  <strong>Time (UTC):</strong> ${escapeHtml(when)}<br />
-                  <strong>Device:</strong> ${escapeHtml(device)}
-                </td>
+                <td class="email-muted email-rule" style="width:110px;padding:11px 0;border-bottom:1px solid #f0f0f0;font-family:${FONT_SANS};font-size:13px;color:#6e6e80;">Method</td>
+                <td class="email-ink email-rule" style="padding:11px 0;border-bottom:1px solid #f0f0f0;font-family:${FONT_SANS};font-size:14px;font-weight:500;color:#0d0d0d;">${escapeHtml(cleanSingleLine(p.method))}</td>
+              </tr>
+              <tr>
+                <td class="email-muted email-rule" style="width:110px;padding:11px 0;border-bottom:1px solid #f0f0f0;font-family:${FONT_SANS};font-size:13px;color:#6e6e80;">Time (UTC)</td>
+                <td class="email-ink email-rule" style="padding:11px 0;border-bottom:1px solid #f0f0f0;font-family:${FONT_SANS};font-size:14px;font-weight:500;color:#0d0d0d;">${escapeHtml(when)}</td>
+              </tr>
+              <tr>
+                <td class="email-muted" style="width:110px;padding:11px 0;font-family:${FONT_SANS};font-size:13px;color:#6e6e80;">Device</td>
+                <td class="email-ink" style="padding:11px 0;font-family:${FONT_SANS};font-size:14px;font-weight:500;color:#0d0d0d;">${escapeHtml(device)}</td>
               </tr>
             </table>`,
           ctaLabel: 'Open Cognify AI',
           ctaUrl: `${origin}/workspace`,
           footnote:
-            'If this was not you, sign out of active sessions and reset your password right away.',
+            'If this was not you, sign out of active sessions and reset your password immediately.',
         }),
         text: [
           greet,
@@ -405,7 +451,7 @@ export function renderEmailTemplate<K extends EmailTemplateName>(
       const courseUrl = safeEmailUrl(p.courseUrl, `${origin}/workspace`);
       const listHtml =
         p.highlights && p.highlights.length > 0
-          ? `<ul style="margin:14px 0;padding-left:20px;font-size:14px;line-height:1.65;color:#272b3f;">
+          ? `<ul style="margin:16px 0 6px 0;padding-left:20px;font-size:14px;line-height:1.65;color:#353740;" class="email-text">
                ${p.highlights
                  .slice(0, 5)
                  .map((item) => `<li style="margin-bottom:6px;">${escapeHtml(cleanSingleLine(item).slice(0, 180))}</li>`)
@@ -417,15 +463,14 @@ export function renderEmailTemplate<K extends EmailTemplateName>(
         html: renderBaseLayout({
           appUrl: origin,
           preheader: `${title} is ready to explore in Cognify AI.`,
-          eyebrow: 'Classroom Ready',
-          title: 'Your interactive classroom is ready',
+          title: 'Your classroom is ready',
           unsubscribeUrl: unsubUrl,
           isSecurityEmail,
           bodyHtml: `
             <p style="margin:0 0 14px 0;">${escapeHtml(greet)}</p>
-            <p style="margin:0 0 10px 0;">Your new Cognify AI classroom <strong>${escapeHtml(title)}</strong> has finished generating and is ready to open.</p>
+            <p style="margin:0 0 6px 0;">Your new Cognify AI classroom <strong class="email-ink" style="color:#0d0d0d;">${escapeHtml(title)}</strong> has finished generating and is ready to open.</p>
             ${listHtml}`,
-          ctaLabel: 'Enter Classroom',
+          ctaLabel: 'Open classroom',
           ctaUrl: courseUrl,
         }),
         text: [
@@ -443,7 +488,7 @@ export function renderEmailTemplate<K extends EmailTemplateName>(
       const headline = cleanSingleLine(p.headline).slice(0, 120);
       const itemsHtml =
         p.items && p.items.length > 0
-          ? `<ul style="margin:14px 0;padding-left:20px;font-size:14px;line-height:1.65;color:#272b3f;">
+          ? `<ul style="margin:16px 0 6px 0;padding-left:20px;font-size:14px;line-height:1.65;color:#353740;" class="email-text">
                ${p.items
                  .slice(0, 6)
                  .map((item) => `<li style="margin-bottom:6px;">${escapeHtml(cleanSingleLine(item).slice(0, 180))}</li>`)
@@ -456,15 +501,14 @@ export function renderEmailTemplate<K extends EmailTemplateName>(
         html: renderBaseLayout({
           appUrl: origin,
           preheader: cleanSingleLine(p.summary).slice(0, 140),
-          eyebrow: 'Learning Update',
           title: headline,
           unsubscribeUrl: unsubUrl,
           isSecurityEmail,
           bodyHtml: `
             <p style="margin:0 0 14px 0;">${escapeHtml(greet)}</p>
-            <p style="margin:0 0 10px 0;">${escapeHtml(p.summary)}</p>
+            <p style="margin:0 0 6px 0;">${escapeHtml(p.summary)}</p>
             ${itemsHtml}`,
-          ctaLabel: p.ctaLabel ? cleanSingleLine(p.ctaLabel).slice(0, 48) : 'Continue Learning',
+          ctaLabel: p.ctaLabel ? cleanSingleLine(p.ctaLabel).slice(0, 48) : 'Continue learning',
           ctaUrl,
         }),
         text: [
@@ -483,23 +527,22 @@ export function renderEmailTemplate<K extends EmailTemplateName>(
       const p = props as EmailTemplatePropsMap['day3FollowUp'];
       const greet = greeting(p.name);
       return {
-        subject: 'Ready to build your next interactive classroom?',
+        subject: 'Ready to build your next classroom?',
         html: renderBaseLayout({
           appUrl: origin,
           preheader: 'Three quick ideas to get more from Cognify AI this week.',
-          eyebrow: 'Day 3 Check-In',
-          title: 'Make your next study session interactive',
+          title: 'Three quick ways to get started',
           unsubscribeUrl: unsubUrl,
           isSecurityEmail,
           bodyHtml: `
             <p style="margin:0 0 14px 0;">${escapeHtml(greet)}</p>
-            <p style="margin:0 0 14px 0;">You joined Cognify AI three days ago. If you haven&rsquo;t tried turning your own notes or a tricky topic into a guided classroom yet, here are three fast ways to start:</p>
-            <ul style="margin:14px 0;padding-left:20px;font-size:14px;line-height:1.7;color:#272b3f;">
-              <li style="margin-bottom:6px;"><strong>Drop in a PDF handout:</strong> generate slides, narration, and mastery quizzes automatically.</li>
-              <li style="margin-bottom:6px;"><strong>Ask a visual &ldquo;why&rdquo;:</strong> compare distance-time graphs inside Motion Lab or Rover Race.</li>
-              <li style="margin-bottom:6px;"><strong>Install the app:</strong> add Cognify AI to your home screen as a PWA for quick access.</li>
+            <p style="margin:0 0 14px 0;">You joined Cognify AI three days ago. If you haven&rsquo;t turned your own notes or a tricky topic into a guided classroom yet, here are three fast places to start:</p>
+            <ul style="margin:14px 0 6px 0;padding-left:20px;font-size:14px;line-height:1.7;color:#353740;" class="email-text">
+              <li style="margin-bottom:8px;"><strong class="email-ink" style="color:#0d0d0d;">Drop in a PDF handout</strong> &mdash; generate slides, narration, and mastery quizzes automatically.</li>
+              <li style="margin-bottom:8px;"><strong class="email-ink" style="color:#0d0d0d;">Ask a visual &ldquo;why&rdquo;</strong> &mdash; compare distance-time graphs inside Motion Lab or Rover Race.</li>
+              <li style="margin-bottom:4px;"><strong class="email-ink" style="color:#0d0d0d;">Install the app</strong> &mdash; add Cognify AI to your home screen as a PWA for quick access.</li>
             </ul>`,
-          ctaLabel: 'Create a Classroom',
+          ctaLabel: 'Create a classroom',
           ctaUrl: `${origin}/workspace`,
           footnote: 'This is a one-time Day-3 check-in after signing up.',
         }),
@@ -511,7 +554,7 @@ export function renderEmailTemplate<K extends EmailTemplateName>(
           '- Explore Motion Lab and Rover Race interactive simulations',
           '- Install Cognify AI as a PWA on your phone or laptop',
           '',
-          `Create a Classroom: ${origin}/workspace`,
+          `Create a classroom: ${origin}/workspace`,
         ].join('\n'),
       };
     }
