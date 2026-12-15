@@ -45,12 +45,14 @@ export function AuthForm({
   initialMode,
   resetToken,
   variant = 'page',
+  initialSession = null,
   onClose,
   onAuthenticated,
 }: {
   initialMode: 'signin' | 'signup' | 'reset';
   resetToken?: string;
   variant?: 'page' | 'modal';
+  initialSession?: AuthSessionStatus | null;
   onClose?: () => void;
   onAuthenticated?: (meta: { isNewSignup: boolean }) => void;
 }) {
@@ -58,7 +60,7 @@ export function AuthForm({
     initialMode === 'reset' || initialMode === 'signup' ? 'credentials' : 'identify',
   );
   const [mode, setMode] = useState<AuthMode>(initialMode);
-  const [status, setStatus] = useState<AuthSessionStatus | null>(null);
+  const [status, setStatus] = useState<AuthSessionStatus | null>(initialSession);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -254,8 +256,8 @@ export function AuthForm({
       ) : null}
 
       <div className="mb-6 text-center">
-        <div className="mx-auto mb-3 flex size-10 items-center justify-center rounded-full bg-neutral-100 dark:bg-[#212121]">
-          <img src="/logo.svg" alt="" className="size-6 object-contain" />
+        <div className="mx-auto mb-3 flex size-11 items-center justify-center rounded-2xl border border-black/10 bg-neutral-100 p-1.5 dark:border-white/10 dark:bg-[#212121]">
+          <img src="/cognify-ai-mark.png" alt="" className="size-7 object-contain" />
         </div>
         <h1 className="text-[24px] font-semibold tracking-tight text-neutral-900 dark:text-white">
           {mode === 'reset'
@@ -336,6 +338,8 @@ export function AuthForm({
 
           <form onSubmit={handleContinueEmail} className="space-y-3">
             <input
+              id="auth-email-identify"
+              name="email"
               type="email"
               required
               autoComplete="email"
@@ -472,6 +476,8 @@ export function AuthForm({
             {mode === 'signin' || mode === 'signup' || mode === 'reset' ? (
               <div className="relative">
                 <input
+                  id="auth-password-field"
+                  name="password"
                   type={showPassword ? 'text' : 'password'}
                   required
                   minLength={mode === 'signin' ? 1 : 8}

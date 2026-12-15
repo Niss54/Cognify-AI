@@ -2015,12 +2015,12 @@
   opacity: 1;
 }
 .ws-account-summary {
-  background: linear-gradient(135deg, #f6f3ff, #eef4ff);
-  color: rgb(15 23 42);
+  background: #f4f4f5;
+  color: rgb(24 24 27);
 }
 .dark .ws-account-summary {
-  background: linear-gradient(135deg, rgba(139, 92, 246, 0.16), rgba(59, 130, 246, 0.1));
-  color: rgb(241 245 249);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgb(236 236 236);
 }
 .ws-mini-seg {
   display: flex;

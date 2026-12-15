@@ -307,6 +307,7 @@ export function CognifyHostShellProvider({ children }: { readonly children: Reac
               key={authModalMode}
               initialMode={authModalMode}
               variant="modal"
+              initialSession={session}
               onClose={() => setAuthModalOpen(false)}
               onAuthenticated={({ isNewSignup }) => {
                 setAuthModalOpen(false);
@@ -545,6 +546,7 @@ function OnboardingWizardModal({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
+        showCloseButton={false}
         data-testid="onboarding-wizard-dialog"
         className="max-w-[460px] rounded-3xl border border-black/10 bg-white p-6 dark:border-white/12 dark:bg-[#2f2f2f]"
       >
