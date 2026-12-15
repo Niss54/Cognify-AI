@@ -183,7 +183,7 @@ export function WorkspaceHome({
           data-testid="pro-workspace-featured"
           className="ws-featured flex w-full flex-col items-center [&>div]:mt-0"
         >
-          <GoogleAccount />
+          <GoogleAccount placement="up" align="center" />
           {homeSection ? (
             <div className="w-full" data-testid="pro-workspace-host-section">
               {homeSection}
@@ -191,7 +191,7 @@ export function WorkspaceHome({
           ) : null}
         </section>
 
-        <footer className="mt-16 pb-4 text-center text-xs text-muted-foreground/50">
+        <footer className="mt-16 pb-4 text-center text-xs text-muted-foreground">
           Cognify AI · Built by NISS
         </footer>
       </div>

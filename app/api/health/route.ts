@@ -1,7 +1,8 @@
+import packageJson from '@/package.json';
 import { apiSuccess } from '@/lib/server/api-response';
 import { resolveServerGenerationCapabilities } from '@/lib/server/generation-capabilities';
 import { getParallelSceneConcurrency } from '@/lib/server/provider-config';
-const version = process.env.npm_package_version || '0.1.0';
+const version = packageJson.version || process.env.npm_package_version || '0.1.0';
 export async function GET (){
   return apiSuccess({
     status: 'ok',

@@ -1356,12 +1356,12 @@ describe('toPosixPath', () => {
     );
   });
   it('converts Windows backslashes to forward slashes', () => {
-    const windowsPath = 'C:\\repo\\Cognify AI\\skills\\agent-runtime\\build-personal-skill';
+    const windowsPath = 'C:\\repo\\cognify-ai\\skills\\agent-runtime\\build-personal-skill';
     const posix = windowsPath.split('\\').join('/');
     expect(posix).toBe('C:/repo/cognify-ai/skills/agent-runtime/build-personal-skill');
   });
   it('handles mixed separators', () => {
-    const mixed = 'C:\\repo/Cognify AI\\skills/SKILL.md';
+    const mixed = 'C:\\repo/cognify-ai\\skills/SKILL.md';
     const posix = mixed.split('\\').join('/');
     expect(posix).toBe('C:/repo/cognify-ai/skills/SKILL.md');
   });
@@ -1369,8 +1369,8 @@ describe('toPosixPath', () => {
 describe('normalizeSkillFileInfo', () => {
   it('normalizes both path and name from a Windows-shaped FileInfo', () => {
     const info = {
-      name: 'C:\\repo\\Cognify AI\\skills\\agent-runtime\\quiz\\SKILL.md',
-      path: 'C:\\repo\\Cognify AI\\skills\\agent-runtime\\quiz\\SKILL.md',
+      name: 'C:\\repo\\cognify-ai\\skills\\agent-runtime\\quiz\\SKILL.md',
+      path: 'C:\\repo\\cognify-ai\\skills\\agent-runtime\\quiz\\SKILL.md',
       isFile: true,
       isDirectory: false,
       size: 1024,

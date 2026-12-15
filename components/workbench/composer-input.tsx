@@ -250,7 +250,7 @@ export function ComposerInput({
       'data-mention-keep-open': '',
       ...(testId ? { 'data-testid': testId } : {}),
       ...(ariaKeyShortcuts ? { 'aria-keyshortcuts': ariaKeyShortcuts } : {}),
-      ...(placeholder ? { 'aria-placeholder': placeholder } : {}),
+      ...(placeholder ? { 'aria-placeholder': placeholder, 'aria-label': placeholder } : {}),
       ...(disabled ? { 'aria-disabled': 'true' } : {}),
     }),
     [ariaKeyShortcuts, className, disabled, placeholder, rows, testId],

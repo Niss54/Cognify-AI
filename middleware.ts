@@ -149,6 +149,6 @@ export const config = {
   // The duplex machine route authenticates its signed descriptor itself. Middleware
   // forwarding buffers POST bodies and would deadlock a bidirectional stream.
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|sw\\.js$|manifest\\.webmanifest$|icons/|offline$|offline\\.html$|privacy$|terms$|unsubscribe$|logos/|api/sandbox/preview/tunnel$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|robots\\.txt$|sitemap\\.xml$|sw\\.js$|manifest\\.webmanifest$|icons/|offline$|offline\\.html$|privacy$|terms$|unsubscribe$|logos/|api/sandbox/preview/tunnel$).*)',
   ],
 };

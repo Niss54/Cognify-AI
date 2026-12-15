@@ -58,6 +58,7 @@
   --radius-4xl: calc(var(--radius) + 16px);
 }
 :root {
+  color-scheme: light;
   /* Inter is loaded from @fontsource in app/layout.tsx, which declares one
      @font-face per unicode subset. Previously this came from next/font wrapping
      a single latin-only file, which left Cyrillic and Vietnamese text to OS
@@ -97,6 +98,7 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 .dark {
+  color-scheme: dark;
   --background: #212121;
   --foreground: #ececec;
   --card: #2a2a2a;

@@ -108,7 +108,7 @@ export function SettingsDialog({ open, onOpenChange, initialSection }: SettingsD
   // The Token Plan section puts its region switch in the header.
   const [regionSlot, setRegionSlot] = useState<HTMLDivElement | null>(null);
   // Resizable sidebar width
-  const [sidebarWidth, setSidebarWidth] = useState(192);
+  const [sidebarWidth, setSidebarWidth] = useState(224);
   const [isResizing, setIsResizing] = useState(false);
   const resizeRef = useRef<{
     startX: number;

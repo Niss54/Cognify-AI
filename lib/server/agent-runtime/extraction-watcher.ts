@@ -36,6 +36,10 @@ export interface ExtractionWatcherOptions {
   intervalMs?: number;
 }
 export const EXTRACTION_WATCH_INTERVAL_MS = 2_000;
+const CLOSED_DB_PATTERN = /PGlite is closed|Cannot use a pool after calling end/i;
+function isClosedDatabaseError(error: unknown): boolean {
+  return error instanceof Error && CLOSED_DB_PATTERN.test(error.message);
+}
 /** The default read: one statement over the watched ids. */
 export async function readSettledSources(
   queryable: Queryable,
@@ -90,6 +94,14 @@ export function startExtractionWatcher(options: ExtractionWatcherOptions): Extra
       const settled = await readSettled([...watched]);
       if (!stopped) report(settled, observedAt);
     } catch (error) {
+      if (isClosedDatabaseError(error)) {
+        stopped = true;
+        watched.clear();
+        changedAt.clear();
+        if (timer) clearInterval(timer);
+        timer = undefined;
+        return;
+      }
       // The next interval tries again; a list refetch is only a convenience.
       console.warn('[extraction-watcher] status read failed', error);
     } finally {

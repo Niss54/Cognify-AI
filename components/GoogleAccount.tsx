@@ -13,7 +13,13 @@ interface UnifiedSession {
   email: string | null;
 }
 
-export function GoogleAccount() {
+export function GoogleAccount({
+  placement = 'down',
+  align = 'right',
+}: {
+  placement?: 'down' | 'up';
+  align?: 'right' | 'center';
+} = {}) {
   const [session, setSession] = useState<UnifiedSession | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -50,7 +56,11 @@ export function GoogleAccount() {
         <CircleUserRound size={19} />
         <span className="hidden sm:inline">{session.authenticated ? 'Account' : 'Sign in'}</span>
       </summary>
-      <div className="absolute right-0 top-full z-50 mt-2 w-64 rounded-2xl border bg-white p-4 text-left text-zinc-950 shadow-lg dark:border-zinc-800 dark:bg-zinc-900 dark:text-white">
+      <div
+        className={`absolute z-50 w-64 rounded-2xl border bg-white p-4 text-left text-zinc-950 shadow-lg dark:border-zinc-800 dark:bg-zinc-900 dark:text-white ${
+          placement === 'up' ? 'bottom-full mb-2' : 'top-full mt-2'
+        } ${align === 'center' ? 'left-1/2 -translate-x-1/2' : 'right-0'}`}
+      >
         {session.authenticated ? (
           <div>
             <p className="mb-1 text-xs uppercase tracking-wider text-zinc-500">

@@ -205,7 +205,7 @@ export function WorkspaceAccountBlock({
       <button
         type="button"
         data-testid="workspace-account"
-        aria-label={t('workspace.account.menu')}
+        aria-label={`${account.name} — ${t('workspace.account.menu')}`}
         className="ws-account"
       >
         <AccountAvatar src={account.avatar} name={account.name} size={32} badge={badge} />

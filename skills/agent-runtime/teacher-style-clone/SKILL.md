@@ -1,7 +1,7 @@
 ---
 name: teacher-style-clone
 title: "名师风格"
-description: 工作台会话挂载了教师课堂录像/讲义材料时使用。
+description: "Use when a workspace session has a teacher's classroom recording or handout attached to teach the topic in that teacher's evidenced delivery style. 工作台会话挂载了教师课堂录像/讲义材料时使用。"
 ---
 
 # Teacher style extraction and transfer
