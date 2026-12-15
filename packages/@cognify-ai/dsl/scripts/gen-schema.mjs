@@ -64,4 +64,4 @@ function invokedDirectly (){
     return false;
   }
 }
-if (invokedDirectly) main();
+if (invokedDirectly()) main();

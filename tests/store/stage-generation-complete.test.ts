@@ -272,7 +272,7 @@ describe('generationComplete',  () => {
   });
   it('drops generating placeholders on load when generation already completed', async  () => {
     loadStageDataMock.mockResolvedValue({
-      stage: makeStage,
+      stage: makeStage(),
       scenes: [makeSlideScene('a', 1), makeSlideScene('b', 2)], // order 3 was deleted
       currentSceneId: 'a',
       chats: [],
@@ -292,7 +292,7 @@ describe('generationComplete',  () => {
   // the first deletion would regenerate the slide.
   it('infers and persists completion for a legacy fully-generated deck', async  () => {
     loadStageDataMock.mockResolvedValue({
-      stage: makeStage,
+      stage: makeStage(),
       scenes: [makeSlideScene('a', 1), makeSlideScene('b', 2), makeSlideScene('c', 3)],
       currentSceneId: 'a',
       chats: [],
@@ -312,7 +312,7 @@ describe('generationComplete',  () => {
   it('does not infer completion for a legacy deck while an outline is failed', async  () => {
     useStageStore.setState({ stage: makeStage(), failedOutlines: [makeOutline(2)] });
     loadStageDataMock.mockResolvedValue({
-      stage: makeStage,
+      stage: makeStage(),
       scenes: [makeSlideScene('a', 1), makeSlideScene('b', 2)],
       currentSceneId: 'a',
       chats: [],
@@ -374,7 +374,7 @@ describe('generationComplete',  () => {
   // still shows as a placeholder, marked interrupted (nothing produces it).
   it('keeps placeholders for a browser-produced course and marks them interrupted', async  () => {
     loadStageDataMock.mockResolvedValue({
-      stage: makeStage,
+      stage: makeStage(),
       scenes: [makeSlideScene('a', 1), makeSlideScene('b', 2)],
       currentSceneId: 'a',
       chats: [],
@@ -392,7 +392,7 @@ describe('generationComplete',  () => {
   it('does not mark a server-produced course interrupted: its job finishes it', async  () => {
     stageOutlinesGet.mockResolvedValue(undefined);
     loadStageDataMock.mockResolvedValue({
-      stage: makeStage,
+      stage: makeStage(),
       scenes: [makeSlideScene('a', 1)],
       currentSceneId: 'a',
       chats: [],
@@ -413,7 +413,7 @@ describe('generationComplete',  () => {
     const diskScene = makeSlideScene('disk', 1);
     const freshScene = makeSlideScene('fresh', 1);
     loadStageDataMock.mockResolvedValue({
-      stage: makeStage,
+      stage: makeStage(),
       scenes: [diskScene],
       currentSceneId: 'disk',
       chats: [],

@@ -159,7 +159,7 @@ async function renderPdfPageToPngDataUrl(pdfData: Uint8Array, targetWidth = 1024
   }
 }
 async function emfPdfToPngDataUrl(pdfData: Uint8Array, targetWidth = 1024): Promise<string> {
-  if (!hasUsable2dCanvas) {
+  if (!hasUsable2dCanvas()) {
     // No real 2D canvas here (DOM shims), so pdfjs would hang; fall back.
     return TRANSPARENT_PNG_DATA_URL;
   }

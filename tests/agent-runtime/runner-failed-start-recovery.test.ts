@@ -227,7 +227,7 @@ describe('a session whose first run failed before completing anything',  () => {
     const store = makeStore();
     const tree = await emptyTree();
     mocks.getAgentSessionStore.mockResolvedValue(store);
-    mocks.openEntryStorage.mockImplementation(async  () => tree.getStorage);
+    mocks.openEntryStorage.mockImplementation(async () => tree.getStorage());
     // Created with an attached classroom: the opening message is durable.
     const courseRefs = [{ kind: 'course', stageId: 'stage-9', title: 'Fractions' }];
     const opening = store.postUserMessage('Move this course into a folder', { courseRefs });
@@ -255,7 +255,7 @@ describe('a session whose first run failed before completing anything',  () => {
     const store = makeStore();
     const tree = await emptyTree();
     mocks.getAgentSessionStore.mockResolvedValue(store);
-    mocks.openEntryStorage.mockImplementation(async  () => tree.getStorage);
+    mocks.openEntryStorage.mockImplementation(async () => tree.getStorage());
     await failFirstRun(store, tree, makeMeta());
     const followUp = store.postUserMessage('Please try again');
     const received: string[] = [];
@@ -271,7 +271,7 @@ describe('a session whose first run failed before completing anything',  () => {
     const store = makeStore();
     const tree = await emptyTree();
     mocks.getAgentSessionStore.mockResolvedValue(store);
-    mocks.openEntryStorage.mockImplementation(async  () => tree.getStorage);
+    mocks.openEntryStorage.mockImplementation(async () => tree.getStorage());
     const received: string[] = [];
     mocks.buildAgent.mockImplementation( () => makeAgent(received));
     await runSession({ running: new Map(), shuttingDown: false }, makeMeta());
@@ -279,7 +279,7 @@ describe('a session whose first run failed before completing anything',  () => {
     expect((await tree.getEntries()).length).toBeGreaterThan(0);
     // The tree is lost (here: a fresh, empty one) while the log keeps its run.
     const lost = await emptyTree();
-    mocks.openEntryStorage.mockImplementation(async  () => lost.getStorage);
+    mocks.openEntryStorage.mockImplementation(async () => lost.getStorage());
     store.postUserMessage('Next step');
     received.length = 0;
     await runSession({ running: new Map(), shuttingDown: false }, makeMeta({ attempt: 2 }));

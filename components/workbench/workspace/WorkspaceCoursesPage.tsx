@@ -698,7 +698,7 @@ export function WorkspaceCoursesPage({
               <button
                 type="button"
                 data-testid="workspace-courses-new-folder"
-                onClick={ () => startNewFolder}
+                onClick={() => startNewFolder()}
                 className="ws-page-btn"
               >
                 <FolderPlus className="size-4" aria-hidden="true" />

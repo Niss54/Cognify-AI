@@ -45,7 +45,7 @@ describe('model discovery deadlines and retries',  () => {
     const signals: AbortSignal[] = [];
     const fetchMock = vi.fn(async (_url, init) => {
       signals.push(init.signal);
-      if (signals.length === 2) return successful;
+      if (signals.length === 2) return successful();
       await new Promise((resolve) => setTimeout(resolve, 10_000));
       return { ok: true, status: 200, json:  () => stalled(init.signal) };
     });
@@ -93,7 +93,7 @@ describe('model discovery deadlines and retries',  () => {
     const fetchMock = vi
       .fn()
       .mockRejectedValueOnce(new TypeError('fetch failed'))
-      .mockResolvedValueOnce(successful);
+      .mockResolvedValueOnce(successful());
     expect(
       await fetchModels('https://example.com', '', { fetchImpl: fetchMock as never }),
     ).toHaveLength(1);

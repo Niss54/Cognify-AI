@@ -156,7 +156,7 @@ describe('request-scoped optional whiteboard preview',  () => {
   it('shares failure across Director and multiple Children without changing readable text to read_failed', async  () => {
     const preview = createWhiteboardPreview('owner', 'stage')!;
     mocks.fetch.mockResolvedValue(new Response('busy', { status: 429 }));
-    const read = vi.fn().mockResolvedValue(state);
+    const read = vi.fn().mockResolvedValue(state());
     const options = { preview, service: service(read), stageId: 'stage', ...child };
     const director = createDirectorTailStateTransform({
       ...options,
@@ -186,7 +186,7 @@ describe('request-scoped optional whiteboard preview',  () => {
     cleared.whiteboard!.elements = [];
     const read = vi
       .fn()
-      .mockResolvedValueOnce(state)
+      .mockResolvedValueOnce(state())
       .mockResolvedValueOnce(cleared)
       .mockRejectedValueOnce(new Error('offline'));
     const transform = createChildTailStateTransform({
@@ -210,7 +210,7 @@ describe('request-scoped optional whiteboard preview',  () => {
         outcomes.push(outcome);
       },
     })!;
-    const read = vi.fn().mockResolvedValueOnce(state).mockResolvedValueOnce(state(1));
+    const read = vi.fn().mockResolvedValueOnce(state()).mockResolvedValueOnce(state(1));
     const history: AgentMessage[] = [{ role: 'user', content: 'Question', timestamp: 0 }];
     const before = structuredClone(history);
     const transformContext = vi.fn(
@@ -507,7 +507,7 @@ describe('whiteboard preview outcomes',  () => {
     const { preview, outcomes } = observed();
     const read = vi
       .fn()
-      .mockResolvedValueOnce(state)
+      .mockResolvedValueOnce(state())
       .mockRejectedValueOnce(new Error('storage unavailable'));
     const transform = createDirectorTailStateTransform({
       preview,

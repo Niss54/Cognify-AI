@@ -176,7 +176,7 @@ export function Whiteboard({
                     className={mobileIconButton}
                     aria-label={t('whiteboard.resetView')}
                     disabled={!viewModified}
-                    onClick={ () => canvasRef.current?.resetView}
+                    onClick={() => canvasRef.current?.resetView()}
                   >
                     <RotateCcw className="w-4 h-4" />
                   </button>

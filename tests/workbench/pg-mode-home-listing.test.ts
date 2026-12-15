@@ -83,8 +83,8 @@ function foldersResponse (){
 function ownerListingsFetch (){
   const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
     const url = String(input);
-    if (url === '/api/stages') return stagesResponse;
-    if (url === '/api/folders') return foldersResponse;
+    if (url === '/api/stages') return stagesResponse();
+    if (url === '/api/folders') return foldersResponse();
     throw new Error(`unexpected fetch: ${url}`);
   });
   vi.stubGlobal('fetch', fetchMock);
@@ -124,7 +124,7 @@ describe('home listing',  () => {
     expect(mocks.listDocuments).not.toHaveBeenCalled();
   });
   it('mounts the home library on the owner listing with no persistence warning', async  () => {
-    const fetchMock = ownerListingsFetch;
+    const fetchMock = ownerListingsFetch();
     const container = document.createElement('div');
     document.body.appendChild(container);
     root = createRoot(container);

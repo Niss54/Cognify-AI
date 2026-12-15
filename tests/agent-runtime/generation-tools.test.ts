@@ -333,7 +333,7 @@ describe('generation and deck tools',  () => {
         ),
         'generate_scene',
       );
-      const before = structuredClone(current.get);
+      const before = structuredClone(current.get());
       const originalLogFormat = process.env.LOG_FORMAT;
       const originalLogLevel = process.env.LOG_LEVEL;
       process.env.LOG_FORMAT = 'json';

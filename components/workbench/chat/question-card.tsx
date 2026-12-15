@@ -198,7 +198,7 @@ export function QuestionCard({
               type="button"
               data-testid="workbench-question-revive"
               className={styles.questionCard.revive}
-              onClick={ () => onRevive}
+              onClick={() => onRevive()}
             >
               {t('workbench.question.revive')}
             </button>

@@ -131,7 +131,7 @@ export function useHomeDiscovery({
         },
       });
     }
-    return classroomLoaderRef.current;
+    return classroomLoaderRef.current();
   }, []);
   const folderLoaderRef = useRef<( () => Promise<void>) | null>(null);
   const loadFolders = useCallback( () => {
@@ -153,7 +153,7 @@ export function useHomeDiscovery({
         },
       });
     }
-    return folderLoaderRef.current;
+    return folderLoaderRef.current();
   }, []);
   const reload = useCallback(async  () => {
     // Keep an already-usable tree visible during background reconciliation;

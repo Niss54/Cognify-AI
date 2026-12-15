@@ -256,7 +256,7 @@ async function chat(req: NextRequest, principal: OwnerPrincipal): Promise<Respon
       let heartbeatTimer: ReturnType<typeof setInterval> | null = null;
       const startHeartbeat =  () => {
         heartbeatTimer = setInterval( () => {
-          writer.write(encoder.encode(`:heartbeat\n\n`)).catch( () => stopHeartbeat);
+          writer.write(encoder.encode(`:heartbeat\n\n`)).catch(() => stopHeartbeat());
         }, 15_000);
       };
       const stopHeartbeat =  () => {

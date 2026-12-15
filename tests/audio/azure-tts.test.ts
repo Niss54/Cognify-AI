@@ -16,7 +16,7 @@ function audioResponse (){
 describe('Azure TTS SSML locale',  () => {
   beforeEach( () => {
     mockFetch.mockReset();
-    mockFetch.mockResolvedValue(audioResponse);
+    mockFetch.mockResolvedValue(audioResponse());
   });
   it('uses the selected non-Chinese voice locale in both SSML language attributes', async  () => {
     await generateTTS(

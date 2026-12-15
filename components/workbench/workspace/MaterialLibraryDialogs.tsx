@@ -237,7 +237,7 @@ export function DeleteDialog({
   };
   const busy = phase.kind === 'busy';
   return (
-    <AlertDialog open onOpenChange={(next) => (!next && !busy ? onClose : undefined)}>
+    <AlertDialog open onOpenChange={(next) => (!next && !busy ? onClose() : undefined)}>
       <AlertDialogContent
         data-testid={testId}
         onCloseAutoFocus={returnFocus}

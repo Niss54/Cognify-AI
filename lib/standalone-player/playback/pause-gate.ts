@@ -80,7 +80,7 @@ export function pausableDelay(
       signal.removeEventListener('abort', finish);
       resolve();
     }
-    const unsubscribe = gate.subscribe((paused) => (paused ? stop : start));
+    const unsubscribe = gate.subscribe((paused) => (paused ? stop() : start()));
     signal.addEventListener('abort', finish, { once: true });
     skip?.(finish);
     if (!gate.paused) start();

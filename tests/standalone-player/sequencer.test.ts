@@ -50,7 +50,7 @@ function fakePorts (){
         log.push(`video:${elementId}`);
         const d = deferred<void>();
         videos.set(elementId, { ...d, control });
-        control.signal.addEventListener('abort',  () => d.resolve);
+        control.signal.addEventListener('abort', () => d.resolve());
         return d.promise;
       },
       sendWidgetMessage: (type: string, payload: Record<string, unknown>) => {

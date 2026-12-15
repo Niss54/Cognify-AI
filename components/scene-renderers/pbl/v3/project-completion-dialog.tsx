@@ -94,7 +94,7 @@ export function ProjectCompletionDialog({
     animation.onfinish = onDismiss;
   }
   return (
-    <Dialog.Root open onOpenChange={(open) => !open && dismiss}>
+    <Dialog.Root open onOpenChange={(open) => !open && dismiss()}>
       <Dialog.Portal container={root.current}>
         <Dialog.Overlay
           ref={overlay}

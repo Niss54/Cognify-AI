@@ -35,7 +35,7 @@ const mocks = vi.hoisted( () => ({
 }));
 vi.mock('node:crypto', async (importActual) => {
   const actual = await importActual<typeof import('node:crypto')>();
-  return { ...actual, randomUUID: mocks.randomUUID() };
+  return { ...actual, randomUUID: mocks.randomUUID };
 });
 vi.mock('@/lib/server/agent-runtime/store',  () => ({
   getAgentSessionStore: mocks.getAgentSessionStore,
@@ -242,7 +242,7 @@ describe('runner: global tool-call execution bound',  () => {
     const gate = new Promise<void>((resolve) => {
       started = resolve;
     });
-    mocks.openEntryStorage.mockResolvedValue(session.getStorage);
+    mocks.openEntryStorage.mockResolvedValue(session.getStorage());
     mocks.getAgentSessionStore.mockResolvedValue(store);
     mocks.assembleRunnerTools.mockReturnValue([makeHungTool(captured, started)]);
     useResponses([
@@ -295,7 +295,7 @@ describe('runner: cancel of a hung tool',  () => {
     const gate = new Promise<void>((resolve) => {
       started = resolve;
     });
-    mocks.openEntryStorage.mockResolvedValue(session.getStorage);
+    mocks.openEntryStorage.mockResolvedValue(session.getStorage());
     mocks.getAgentSessionStore.mockResolvedValue(store);
     mocks.assembleRunnerTools.mockReturnValue([makeHungTool(captured, started)]);
     useResponses([[toolCallPart(), finish('tool-calls')]]);
@@ -336,7 +336,7 @@ describe('runner: unbounded V3 teaching turns',  () => {
       const session = await makeEntryTree(),
         store = makeStore(meta);
       if (resume) await session.appendMessage({ role: 'user', content: meta.prompt, timestamp: 1 });
-      mocks.openEntryStorage.mockResolvedValue(session.getStorage);
+      mocks.openEntryStorage.mockResolvedValue(session.getStorage());
       mocks.getAgentSessionStore.mockResolvedValue(store);
       const text = 'Exact saved plan for this learner version.';
       const initialPlan = {
@@ -409,7 +409,7 @@ describe('runner: unbounded V3 teaching turns',  () => {
       const gate = new Promise<void>((resolve) => {
         started = resolve;
       });
-      mocks.openEntryStorage.mockResolvedValue(session.getStorage);
+      mocks.openEntryStorage.mockResolvedValue(session.getStorage());
       mocks.getAgentSessionStore.mockResolvedValue(store);
       mocks.teachingRunnerConfig.mockResolvedValue({
         preloadMessages:  () => [],
@@ -464,7 +464,7 @@ describe('runner: unbounded V3 teaching turns',  () => {
         },
         wireMaxOutputTokens,
       });
-      mocks.openEntryStorage.mockResolvedValue(session.getStorage);
+      mocks.openEntryStorage.mockResolvedValue(session.getStorage());
       mocks.getAgentSessionStore.mockResolvedValue(store);
       mocks.teachingRunnerConfig.mockResolvedValue({
         preloadMessages:  () => [],
@@ -520,7 +520,7 @@ describe('runner: unbounded V3 teaching turns',  () => {
         wireMaxOutputTokens: output,
       },
     });
-    mocks.openEntryStorage.mockResolvedValue(session.getStorage);
+    mocks.openEntryStorage.mockResolvedValue(session.getStorage());
     mocks.getAgentSessionStore.mockResolvedValue(store);
     mocks.teachingRunnerConfig.mockResolvedValue({
       preloadMessages:  () => [],
@@ -583,7 +583,7 @@ describe('runner: unbounded V3 teaching turns',  () => {
           wireMaxOutputTokens: sharedOutput,
         },
       });
-      mocks.openEntryStorage.mockResolvedValue(session.getStorage);
+      mocks.openEntryStorage.mockResolvedValue(session.getStorage());
       mocks.getAgentSessionStore.mockResolvedValue(store);
       mocks.teachingRunnerConfig.mockResolvedValue({
         preloadMessages:  () => [],
@@ -655,7 +655,7 @@ describe('runner: unbounded V3 teaching turns',  () => {
       piModel: { api: 'openai-completions', provider: 'openai', id: 'driver-model' },
       wireMaxOutputTokens: undefined,
     });
-    mocks.openEntryStorage.mockResolvedValue(session.getStorage);
+    mocks.openEntryStorage.mockResolvedValue(session.getStorage());
     mocks.getAgentSessionStore.mockResolvedValue(store);
     mocks.teachingRunnerConfig.mockResolvedValue({
       preloadMessages:  () => [],
@@ -721,7 +721,7 @@ describe('runner: unbounded V3 teaching turns',  () => {
     const meta = makeMeta({ id: 'pbl-role-thinking-per-request' }),
       session = await makeEntryTree(),
       store = makeStore(meta);
-    mocks.openEntryStorage.mockResolvedValue(session.getStorage);
+    mocks.openEntryStorage.mockResolvedValue(session.getStorage());
     mocks.getAgentSessionStore.mockResolvedValue(store);
     let ready = false;
     const tool = {
@@ -766,7 +766,7 @@ describe('runner: unbounded V3 teaching turns',  () => {
     const meta = makeMeta({ id: 'pbl-role-many-tools' }),
       session = await makeEntryTree(),
       store = makeStore(meta);
-    mocks.openEntryStorage.mockResolvedValue(session.getStorage);
+    mocks.openEntryStorage.mockResolvedValue(session.getStorage());
     mocks.getAgentSessionStore.mockResolvedValue(store);
     const tool = {
       ...makeHungTool([]),
@@ -807,7 +807,7 @@ it('fails an ended teaching turn after one continuation rather than continuing i
   const meta = makeMeta({ id: 'pbl-role-no-reply' });
   const session = await makeEntryTree();
   const store = makeStore(meta);
-  mocks.openEntryStorage.mockResolvedValue(session.getStorage);
+  mocks.openEntryStorage.mockResolvedValue(session.getStorage());
   mocks.getAgentSessionStore.mockResolvedValue(store);
   mocks.teachingRunnerConfig.mockResolvedValue({
     preloadMessages:  () => [],
@@ -842,7 +842,7 @@ it('persists a request timeout as failed and releases the worker without cancell
   const meta = makeMeta({ id: 'pbl-role-silent-request' });
   const session = await makeEntryTree(),
     store = makeStore(meta);
-  mocks.openEntryStorage.mockResolvedValue(session.getStorage);
+  mocks.openEntryStorage.mockResolvedValue(session.getStorage());
   mocks.getAgentSessionStore.mockResolvedValue(store);
   mocks.teachingRunnerConfig.mockResolvedValue({
     preloadMessages:  () => [],
@@ -921,7 +921,7 @@ describe('runner: one teaching continuation per run',  () => {
     const session = await makeEntryTree();
     const store = makeStore(meta, { cancelRequested: options.cancelRequested });
     if (options.takeover) for (const message of repliedTurn) await session.appendMessage(message);
-    mocks.openEntryStorage.mockResolvedValue(session.getStorage);
+    mocks.openEntryStorage.mockResolvedValue(session.getStorage());
     mocks.getAgentSessionStore.mockResolvedValue(store);
     const settle = vi.fn(async (_messages: AgentMessage[]) => {});
     const historyWindow: Record<string, unknown> = { stageKey: 'm:0', studentTurns: 1 };

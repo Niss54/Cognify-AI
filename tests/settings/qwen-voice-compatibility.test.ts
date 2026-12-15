@@ -124,7 +124,7 @@ it('clears a mount-time mark once the server plays the voice', async  () => {
   mocks.profiles = [teacher, previousAssistant];
   await render();
   expect(notice('Assistant')).not.toBeNull();
-  mocks.fetch.mockResolvedValueOnce(success);
+  mocks.fetch.mockResolvedValueOnce(success());
   await preview('Assistant');
   expect(notice('Assistant')).toBeNull();
   await render();
@@ -134,7 +134,7 @@ it('clears a mount-time mark once the server plays the voice', async  () => {
 it('drops a successful preview verdict when settings report a different clone target', async  () => {
   mocks.profiles = [teacher, previousAssistant];
   await render({ cloneTarget: 'cosyvoice-v3-plus' });
-  mocks.fetch.mockResolvedValueOnce(success);
+  mocks.fetch.mockResolvedValueOnce(success());
   await preview('Assistant');
   expect(notice('Assistant')).toBeNull();
   await render();
@@ -147,7 +147,7 @@ it('drops a successful preview verdict when settings report a different clone ta
 it('drops an incompatible preview verdict when the reported clone target changes', async  () => {
   mocks.profiles = [teacher, previousAssistant];
   await render({ cloneTarget: 'cosyvoice-v3-plus' });
-  mocks.fetch.mockResolvedValueOnce(rejected);
+  mocks.fetch.mockResolvedValueOnce(rejected());
   await preview('Teacher');
   expect(notice('Teacher')?.textContent).toBe(instruction);
   await render();
@@ -192,7 +192,7 @@ it.each([
 );
 it('keeps the re-clone instruction on only the voice a preview finds stale', async  () => {
   await render();
-  mocks.fetch.mockResolvedValueOnce(rejected);
+  mocks.fetch.mockResolvedValueOnce(rejected());
   await preview('Teacher');
   expect(notice('Teacher')?.textContent).toBe(instruction);
   expect(row('Teacher').textContent).toContain('teacher.wav');
@@ -205,7 +205,7 @@ it('shows the instruction in the interface language, not the server message', as
   mocks.messages = zhCN.settings;
   mocks.profiles = [teacher, previousAssistant];
   await render();
-  mocks.fetch.mockResolvedValueOnce(rejected);
+  mocks.fetch.mockResolvedValueOnce(rejected());
   await preview('Teacher');
   expect(notice('Teacher')?.textContent).toBe(zhCN.settings.qwenCloneRecloneRequired);
   expect(notice('Assistant')?.textContent).toBe(zhCN.settings.qwenCloneRecloneRequired);
@@ -220,10 +220,10 @@ it('does not infer incompatibility from a prefix, message text or an unrelated f
 });
 it('clears the notice after the same voice previews successfully', async  () => {
   await render();
-  mocks.fetch.mockResolvedValueOnce(rejected);
+  mocks.fetch.mockResolvedValueOnce(rejected());
   await preview('Teacher');
   expect(notice('Teacher')).not.toBeNull();
-  mocks.fetch.mockResolvedValueOnce(success);
+  mocks.fetch.mockResolvedValueOnce(success());
   await preview('Teacher');
   expect(notice('Teacher')).toBeNull();
   expect(mocks.setTTSVoice).not.toHaveBeenCalled();
@@ -238,7 +238,7 @@ it('ignores an incompatible response from a preview superseded by another voice'
       }),
   );
   await preview('Teacher');
-  mocks.fetch.mockResolvedValueOnce(success);
+  mocks.fetch.mockResolvedValueOnce(success());
   await preview('Assistant');
   await act(async  () => finish(rejected()));
   expect(host.querySelector('[role="status"]')).toBeNull();
@@ -246,7 +246,7 @@ it('ignores an incompatible response from a preview superseded by another voice'
 });
 it('keeps a confirmed warning when the user cancels a retry before its response', async  () => {
   await render();
-  mocks.fetch.mockResolvedValueOnce(rejected);
+  mocks.fetch.mockResolvedValueOnce(rejected());
   await preview('Teacher');
   let finish!: (response: Response) => void;
   mocks.fetch.mockImplementationOnce(

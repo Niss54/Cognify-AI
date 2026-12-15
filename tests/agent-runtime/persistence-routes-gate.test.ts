@@ -495,9 +495,9 @@ for (const state of STATES) {
       vi.clearAllMocks();
       mocks.resolveRequestOwnerId.mockReturnValue('owner-1');
       mocks.resolveOwnedSession.mockResolvedValue({ id: SESSION_ID, ownerId: 'owner-1' });
-      mocks.listSessionMaterials.mockResolvedValue([material]);
-      mocks.createSourceMaterial.mockResolvedValue(material);
-      mocks.getSessionMaterial.mockResolvedValue(material);
+      mocks.listSessionMaterials.mockResolvedValue([material()]);
+      mocks.createSourceMaterial.mockResolvedValue(material());
+      mocks.getSessionMaterial.mockResolvedValue(material());
       mocks.fakeStore = createFakeDocumentStore();
       mocks.fakeStore.docs.set(
         STAGE_ID,

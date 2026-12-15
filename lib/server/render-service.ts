@@ -56,7 +56,7 @@ export function getRenderServiceUrl(): string | null {
 }
 /** Whether the render service is configured (URL present — not a reachability check). */
 export function isRenderServiceConfigured(): boolean {
-  return getRenderServiceUrl !== null;
+  return getRenderServiceUrl() !== null;
 }
 /**
  * Resolve the render service base URL, or `{ error: 'not_configured' }`.

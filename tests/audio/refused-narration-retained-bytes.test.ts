@@ -184,8 +184,8 @@ describe('narration refused for want of room',  () => {
   // The whole point, in one run: the provider is paid once, ever.
   it('keeps the billed clip and lets the next load upload it with no provider call', async  () => {
     const rows = modelAudioTable();
-    mocks.poolPut.mockRejectedValueOnce(quotaRefusal);
-    mockFetch.mockResolvedValueOnce(ttsResponse);
+    mocks.poolPut.mockRejectedValueOnce(quotaRefusal());
+    mockFetch.mockResolvedValueOnce(ttsResponse());
     const scene = sceneWithOneLine();
     const audioId = await generateAndStoreTTS(
       derivedRef,
@@ -225,8 +225,8 @@ describe('narration refused for want of room',  () => {
   // the rest of the course's life.
   it('leaves the line unvoiced when the refused bytes cannot be kept locally', async  () => {
     mocks.audioPut.mockRejectedValue(new Error('local quota exceeded'));
-    mocks.poolPut.mockRejectedValue(quotaRefusal);
-    mockFetch.mockResolvedValueOnce(ttsResponse);
+    mocks.poolPut.mockRejectedValue(quotaRefusal());
+    mockFetch.mockResolvedValueOnce(ttsResponse());
     await expect(generateAndStoreTTS(derivedRef, 'Welcome')).resolves.toBeNull();
     expect(mocks.audioPut).toHaveBeenCalledTimes(1);
   });
@@ -237,7 +237,7 @@ describe('narration refused for want of room',  () => {
   it('keeps nothing when the pool fails for a reason that is not room', async  () => {
     modelAudioTable();
     mocks.poolPut.mockRejectedValue(new Error('asset store unavailable'));
-    mockFetch.mockResolvedValueOnce(ttsResponse);
+    mockFetch.mockResolvedValueOnce(ttsResponse());
     await expect(generateAndStoreTTS('tts_s2_action_1', 'Hello class')).resolves.toBeNull();
     expect(mocks.audioPut).not.toHaveBeenCalled();
   });

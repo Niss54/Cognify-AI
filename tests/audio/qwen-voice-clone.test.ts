@@ -80,7 +80,7 @@ describe('Qwen voice cloning',  () => {
   it.each(['query', 'delete'] as const)(
     'uses the default target for adapter %s without a model',
     async (action) => {
-      fetchMock.mockResolvedValue(readyVoiceResponse);
+      fetchMock.mockResolvedValue(readyVoiceResponse());
       const adapter = getVoiceRegistrationAdapter('qwen-tts')!;
       const cfg = { apiKey: CONFIG.apiKey, baseUrl: CONFIG.baseUrl };
       const voiceId = `${CONFIG.targetModel}-saved-id`;
@@ -552,7 +552,7 @@ describe('Qwen voice cloning',  () => {
           Response.json({ output: { target_model: CONFIG.targetModel, status: 'UNDEPLOYED' } }),
         )
         .mockResolvedValueOnce(Response.json({ output: { voice_id: 'replacement-id' } }))
-        .mockResolvedValueOnce(readyVoiceResponse);
+        .mockResolvedValueOnce(readyVoiceResponse());
       await expect(adapter.registerVoice(cfg, params)).rejects.toMatchObject({
         code: 'QWEN_VC_VOICE_REJECTED',
       });
@@ -567,7 +567,7 @@ describe('Qwen voice cloning',  () => {
     it('evicts a previously ready memo when a fresh lookup reports audit rejection', async  () => {
       fetchMock
         .mockResolvedValueOnce(Response.json({ output: { voice_id: 'saved-id' } }))
-        .mockResolvedValueOnce(readyVoiceResponse);
+        .mockResolvedValueOnce(readyVoiceResponse());
       await adapter.registerVoice(cfg, params);
       fetchMock.mockResolvedValueOnce(
         Response.json({ output: { target_model: CONFIG.targetModel, status: 'UNDEPLOYED' } }),
@@ -577,13 +577,13 @@ describe('Qwen voice cloning',  () => {
       });
       fetchMock
         .mockResolvedValueOnce(Response.json({ output: { voice_id: 'new-id' } }))
-        .mockResolvedValueOnce(readyVoiceResponse);
+        .mockResolvedValueOnce(readyVoiceResponse());
       await expect(adapter.registerVoice(cfg, params)).resolves.toBe('new-id');
     });
     it('registers without transcript metadata', async  () => {
       fetchMock
         .mockResolvedValueOnce(Response.json({ output: { voice_id: 'sample-id' } }))
-        .mockResolvedValueOnce(readyVoiceResponse);
+        .mockResolvedValueOnce(readyVoiceResponse());
       await expect(adapter.registerVoice(cfg, { ...params, refText: undefined })).resolves.toBe(
         'sample-id',
       );
@@ -608,7 +608,7 @@ describe('Qwen voice cloning',  () => {
           Response.json({ code: 'BadRequest.ResourceNotExist' }, { status: 400 }),
         )
         .mockResolvedValueOnce(Response.json({ output: { voice_id: 'replacement-id' } }))
-        .mockResolvedValueOnce(readyVoiceResponse);
+        .mockResolvedValueOnce(readyVoiceResponse());
       await expect(adapter.registerVoice(cfg, params)).rejects.toMatchObject({
         code: 'QWEN_VC_VOICE_NOT_FOUND',
       });
@@ -668,7 +668,7 @@ describe('Qwen voice cloning',  () => {
             createSignal = init.signal;
             return delayedCreate(createSignal, 25_000, bodyLate);
           })
-          .mockImplementation(async  () => readyVoiceResponse);
+          .mockImplementation(async () => readyVoiceResponse());
         const pending = expect(
           adapter.registerVoice(cfg, {
             ...params,
@@ -759,7 +759,7 @@ describe('Qwen voice cloning',  () => {
             resolveVendor = resolve;
           }),
       )
-      .mockImplementation(async  () => readyVoiceResponse);
+      .mockImplementation(async () => readyVoiceResponse());
     const adapter = getVoiceRegistrationAdapter('qwen-tts')!;
     const params = {
       voiceId: 'Teacher',
@@ -786,7 +786,7 @@ describe('Qwen voice cloning',  () => {
             resolveVendor = resolve;
           }),
       )
-      .mockImplementation(async  () => readyVoiceResponse);
+      .mockImplementation(async () => readyVoiceResponse());
     const adapter = getVoiceRegistrationAdapter('qwen-tts')!;
     const params = {
       voiceId: 'Teacher',
@@ -829,7 +829,7 @@ describe('Qwen voice cloning',  () => {
   it('uses a successful memo to avoid duplicate enrollment after an ambiguous lookup', async  () => {
     const fetchSpy = fetchMock
       .mockResolvedValueOnce(new Response(JSON.stringify({ output: { voice_id: 'vendor_voice' } })))
-      .mockResolvedValueOnce(readyVoiceResponse)
+      .mockResolvedValueOnce(readyVoiceResponse())
       .mockImplementation(
         async  () => new Response(JSON.stringify({ code: 'UpstreamFailure' }), { status: 503 }),
       );
@@ -851,7 +851,7 @@ describe('Qwen voice cloning',  () => {
   it('does not use an ambiguous registration memo from another account', async  () => {
     const fetchSpy = fetchMock
       .mockResolvedValueOnce(new Response(JSON.stringify({ output: { voice_id: 'vendor_voice' } })))
-      .mockResolvedValueOnce(readyVoiceResponse)
+      .mockResolvedValueOnce(readyVoiceResponse())
       .mockImplementation(
         async  () => new Response(JSON.stringify({ code: 'UpstreamFailure' }), { status: 503 }),
       );
@@ -884,7 +884,7 @@ describe('Qwen voice cloning',  () => {
       for (const connection of [cfg, other]) {
         fetchMock
           .mockResolvedValueOnce(Response.json({ output: { voice_id: 'shared-id' } }))
-          .mockResolvedValueOnce(readyVoiceResponse);
+          .mockResolvedValueOnce(readyVoiceResponse());
         await adapter.registerVoice(connection, params);
       }
       fetchMock.mockResolvedValueOnce(
@@ -903,7 +903,7 @@ describe('Qwen voice cloning',  () => {
     vi.spyOn(Date, 'now').mockImplementation( () => now);
     const fetchSpy = fetchMock
       .mockResolvedValueOnce(new Response(JSON.stringify({ output: { voice_id: 'vendor_voice' } })))
-      .mockResolvedValueOnce(readyVoiceResponse)
+      .mockResolvedValueOnce(readyVoiceResponse())
       .mockImplementation(
         async  () => new Response(JSON.stringify({ code: 'UpstreamFailure' }), { status: 503 }),
       );
@@ -1024,7 +1024,7 @@ describe('Qwen voice cloning',  () => {
       .mockResolvedValueOnce(
         new Response(JSON.stringify({ output: { voice_id: 'cosyvoice-v3.5-plus-vendor-one' } })),
       )
-      .mockResolvedValueOnce(readyVoiceResponse)
+      .mockResolvedValueOnce(readyVoiceResponse())
       .mockResolvedValueOnce(
         new Response(JSON.stringify({ code: 'VoiceNotFound', message: 'voice does not exist' }), {
           status: 400,
@@ -1033,7 +1033,7 @@ describe('Qwen voice cloning',  () => {
       .mockResolvedValueOnce(
         new Response(JSON.stringify({ output: { voice_id: 'cosyvoice-v3.5-plus-vendor-two' } })),
       )
-      .mockResolvedValueOnce(readyVoiceResponse);
+      .mockResolvedValueOnce(readyVoiceResponse());
     const adapter = getVoiceRegistrationAdapter('qwen-tts')!;
     const params = {
       voiceId: 'Teacher',

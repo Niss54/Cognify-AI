@@ -41,7 +41,7 @@ vi.mock('@/lib/persistence/schema-boot-check', async (importActual) => ({
 }));
 vi.mock('node:crypto', async (importActual) => {
   const actual = await importActual<typeof import('node:crypto')>();
-  return { ...actual, randomUUID: mocks.randomUUID() };
+  return { ...actual, randomUUID: mocks.randomUUID };
 });
 vi.mock('@/lib/server/agent-runtime/store',  () => ({
   getAgentSessionStore: mocks.getAgentSessionStore,
@@ -343,7 +343,7 @@ async function gatedEntryStorage() {
       gated = true;
     },
     flushing: flushing.promise,
-    release:  () => flushed.resolve,
+    release: () => flushed.resolve(),
   };
 }
 /** A store whose claims hand out `metas` in order, then nothing. */
@@ -360,9 +360,9 @@ async function startRunnerWith(agent: FakeAgent, storage?: unknown) {
   const store = claimingStore(meta);
   const session = await makeEntryTree();
   mocks.getAgentSessionStore.mockResolvedValue(store);
-  mocks.openEntryStorage.mockResolvedValue(storage ?? session.getStorage);
+  mocks.openEntryStorage.mockResolvedValue(storage ?? session.getStorage());
   mocks.buildAgent.mockReturnValue(agent);
-  const runner = startAgentRunner;
+  const runner = startAgentRunner();
   await vi.advanceTimersByTimeAsync(0);
   expect(mocks.buildAgent).toHaveBeenCalledOnce();
   return { store, session, runner };
@@ -409,7 +409,7 @@ describe('runner tool observer factory',  () => {
         return options;
       });
       mocks.getAgentSessionStore.mockResolvedValue(store);
-      mocks.openEntryStorage.mockResolvedValue((await makeEntryTree()).getStorage);
+      mocks.openEntryStorage.mockResolvedValue((await makeEntryTree()).getStorage());
       mocks.buildAgent.mockReturnValue(makeFakeAgent({ onPrompt: emitTextTurn }));
       setDefaultRunnerToolObserverFactory(defaultFactory);
       const runner = startAgentRunner(
@@ -457,7 +457,7 @@ describe('runner claim drain',  () => {
         .mockResolvedValueOnce(meta),
     };
     mocks.getAgentSessionStore.mockResolvedValue(store);
-    mocks.openEntryStorage.mockResolvedValue((await makeEntryTree()).getStorage);
+    mocks.openEntryStorage.mockResolvedValue((await makeEntryTree()).getStorage());
     mocks.buildAgent.mockReturnValue(makeFakeAgent({ onPrompt: emitToolCallTurn }));
     const runner = startAgentRunner();
     try {
@@ -484,7 +484,7 @@ describe('runner claim drain',  () => {
     };
     store.releaseLease.mockImplementation( () => release.promise);
     mocks.getAgentSessionStore.mockResolvedValue(store);
-    mocks.openEntryStorage.mockResolvedValue((await makeEntryTree()).getStorage);
+    mocks.openEntryStorage.mockResolvedValue((await makeEntryTree()).getStorage());
     mocks.buildAgent.mockReturnValue(makeFakeAgent({}));
     const runner = startAgentRunner();
     const drained = vi.fn();
@@ -525,7 +525,7 @@ describe('runner claim drain',  () => {
       claimNextSession: vi.fn((_workerId: string) => claim.promise),
     };
     mocks.getAgentSessionStore.mockResolvedValue(store);
-    mocks.openEntryStorage.mockResolvedValue((await makeEntryTree()).getStorage);
+    mocks.openEntryStorage.mockResolvedValue((await makeEntryTree()).getStorage());
     mocks.buildAgent.mockReturnValue(makeFakeAgent({}));
     const runner = startAgentRunner();
     try {
@@ -612,7 +612,7 @@ describe('shutdown drain',  () => {
     const { store, runner } = await startRunnerWith(agent);
     try {
       const stopped = vi.fn();
-      const stopping = runner().stop().then(stopped);
+      const stopping = runner.stop().then(stopped);
       // Inside the drain window of the default budget (10s, 5s of it to drain).
       await vi.advanceTimersByTimeAsync(3_000);
       expect(agent.abort).not.toHaveBeenCalled();
@@ -631,7 +631,7 @@ describe('shutdown drain',  () => {
       expect(runEvents(store).map((event) => event.type)).not.toContain('session_interrupted');
     } finally {
       turn.resolve();
-      await finishStop(runner());
+      await finishStop(runner);
     }
   });
   it('hands off a session still running when the drain window closes', async  () => {
@@ -642,11 +642,11 @@ describe('shutdown drain',  () => {
         emitPendingToolCall(emit);
         await aborted.promise;
       },
-      onAbort:  () => aborted.resolve,
+      onAbort: () => aborted.resolve(),
     });
     const { store, session, runner } = await startRunnerWith(agent);
     try {
-      const stopping = runner().stop();
+      const stopping = runner.stop();
       await vi.advanceTimersByTimeAsync(4_800);
       expect(agent.abort).not.toHaveBeenCalled();
       // The window closes at 5s; the remaining 5s settle the handoff.
@@ -663,7 +663,7 @@ describe('shutdown drain',  () => {
       expect(store.finishSession).not.toHaveBeenCalled();
     } finally {
       aborted.resolve();
-      await finishStop(runner());
+      await finishStop(runner);
     }
   });
   it('does not let a second stop cut a running drain short', async  () => {
@@ -677,8 +677,8 @@ describe('shutdown drain',  () => {
     });
     const { store, runner } = await startRunnerWith(agent);
     try {
-      const first = runner().stop();
-      expect(runner().stop({ timeoutMs: 0 })).toBe(first);
+      const first = runner.stop();
+      expect(runner.stop({ timeoutMs: 0 })).toBe(first);
       await vi.advanceTimersByTimeAsync(1_000);
       expect(agent.abort).not.toHaveBeenCalled();
       turn.resolve();
@@ -691,7 +691,7 @@ describe('shutdown drain',  () => {
       );
     } finally {
       turn.resolve();
-      await finishStop(runner());
+      await finishStop(runner);
     }
   });
   it('hands off a run whose entry write fails during the drain, for another instance to retry', async  () => {
@@ -721,7 +721,7 @@ describe('shutdown drain',  () => {
     });
     const { store, runner } = await startRunnerWith(agent, failing);
     try {
-      const stopping = runner().stop();
+      const stopping = runner.stop();
       failWrites = true;
       turn.resolve();
       // Well inside the drain window: the runner aborted nothing itself.
@@ -735,7 +735,7 @@ describe('shutdown drain',  () => {
       expect(store.finishSession).not.toHaveBeenCalled();
     } finally {
       turn.resolve();
-      await finishStop(runner());
+      await finishStop(runner);
     }
   });
   it('attributes a lease lost mid-drain to the lease and reports it in the stop summary', async  () => {
@@ -747,11 +747,11 @@ describe('shutdown drain',  () => {
         emitPendingToolCall(emit);
         await aborted.promise;
       },
-      onAbort:  () => aborted.resolve,
+      onAbort: () => aborted.resolve(),
     });
     const { store, runner } = await startRunnerWith(agent);
     try {
-      const stopping = runner().stop({ timeoutMs: 30_000 });
+      const stopping = runner.stop({ timeoutMs: 30_000 });
       store.heartbeat.mockResolvedValue(false);
       // The next heartbeat (every 2s) finds the lease taken.
       await vi.advanceTimersByTimeAsync(2_000);
@@ -773,7 +773,7 @@ describe('shutdown drain',  () => {
     } finally {
       log.mockRestore();
       aborted.resolve();
-      await finishStop(runner());
+      await finishStop(runner);
     }
   });
   it('counts each session once in the stop summary, even when its park cannot release the lease', async  () => {
@@ -786,13 +786,13 @@ describe('shutdown drain',  () => {
         emitPendingToolCall(emit);
         await aborted.promise;
       },
-      onAbort:  () => aborted.resolve,
+      onAbort: () => aborted.resolve(),
     });
     const { store, runner } = await startRunnerWith(agent);
     // Each park retry emits its interruption again before it fails.
     store.releaseLease.mockRejectedValue(new Error('database unavailable'));
     try {
-      const stopping = runner().stop();
+      const stopping = runner.stop();
       await vi.advanceTimersByTimeAsync(5_400);
       await stopping;
       const interrupted = runEvents(store).filter((event) => event.type === 'session_interrupted');
@@ -807,7 +807,7 @@ describe('shutdown drain',  () => {
       log.mockRestore();
       error.mockRestore();
       aborted.resolve();
-      await finishStop(runner());
+      await finishStop(runner);
     }
   });
   it('does not abort or count a verdict that is already settling when the window closes', async  () => {
@@ -876,7 +876,7 @@ describe('shutdown drain',  () => {
     const { store, runner } = await startRunnerWith(agent, writes.storage);
     try {
       await writes.flushing;
-      const stopping = runner().stop();
+      const stopping = runner.stop();
       await vi.advanceTimersByTimeAsync(5_200);
       // The window closed while the completed turn was still being written.
       expect(agent.abort).not.toHaveBeenCalled();
@@ -898,7 +898,7 @@ describe('shutdown drain',  () => {
     } finally {
       log.mockRestore();
       writes.release();
-      await finishStop(runner());
+      await finishStop(runner);
     }
   });
   it('hands off a turn that completed alone when the process monitor refuses the schema during its final flush', async  () => {
@@ -915,7 +915,7 @@ describe('shutdown drain',  () => {
       await writes.flushing;
       // Let the finished turn reach its final flush, where it only settles.
       await vi.advanceTimersByTimeAsync(200);
-      runner().handOff();
+      runner.handOff();
       writes.release();
       await vi.advanceTimersByTimeAsync(400);
       // It must not settle against the refused schema: it parks instead.
@@ -927,7 +927,7 @@ describe('shutdown drain',  () => {
       expect(store.finishSession).not.toHaveBeenCalled();
     } finally {
       writes.release();
-      await finishStop(runner());
+      await finishStop(runner);
     }
   });
   it('hands off a turn that completed alone when another session meets a schema refusal', async  () => {
@@ -982,7 +982,7 @@ describe('shutdown drain',  () => {
     const meta = makeMeta();
     const store = claimingStore(meta);
     mocks.getAgentSessionStore.mockResolvedValue(store);
-    mocks.openEntryStorage.mockResolvedValue((await makeEntryTree()).getStorage);
+    mocks.openEntryStorage.mockResolvedValue((await makeEntryTree()).getStorage());
     const agent = makeFakeAgent({ onPrompt: emitTextTurn });
     const prompt = vi.spyOn(agent, 'prompt');
     mocks.buildAgent.mockReturnValue(agent);
@@ -1086,7 +1086,7 @@ describe('shutdown drain',  () => {
     const { store, runner } = await startRunnerWith(agentRef);
     try {
       // Trigger shutdown while the step is in flight.
-      const stopping = runner().stop();
+      const stopping = runner.stop();
       // Release the step: shouldStopAfterTurn fires with ctx.shuttingDown=true.
       afterStep.resolve();
       await vi.advanceTimersByTimeAsync(200);
@@ -1107,7 +1107,7 @@ describe('shutdown drain',  () => {
     } finally {
       log.mockRestore();
       afterStep.resolve();
-      await finishStop(runner());
+      await finishStop(runner);
     }
   });
   it('settles normally when shutdown begins during the step that ended the answer', async  () => {
@@ -1150,7 +1150,7 @@ describe('shutdown drain',  () => {
     });
     const { store, runner } = await startRunnerWith(agentRef);
     try {
-      const stopping = runner().stop();
+      const stopping = runner.stop();
       afterStep.resolve();
       await vi.advanceTimersByTimeAsync(200);
       await stopping;
@@ -1170,7 +1170,7 @@ describe('shutdown drain',  () => {
       expect(agentRef.clearSteeringQueue).toHaveBeenCalled();
     } finally {
       afterStep.resolve();
-      await finishStop(runner());
+      await finishStop(runner);
     }
   });
   it('keeps a step-boundary park clean when the drain deadline lands while it settles', async  () => {
@@ -1213,7 +1213,7 @@ describe('shutdown drain',  () => {
     });
     const { store, runner } = await startRunnerWith(agentRef, writes.storage);
     try {
-      const stopping = runner().stop();
+      const stopping = runner.stop();
       // Finish the step INSIDE the drain window, then hold its transcript
       // write so the run is still settling when the window closes.
       await vi.advanceTimersByTimeAsync(4_800);
@@ -1235,7 +1235,7 @@ describe('shutdown drain',  () => {
       log.mockRestore();
       writes.release();
       afterStep.resolve();
-      await finishStop(runner());
+      await finishStop(runner);
     }
   });
   it('still force-aborts and retires on a schema refusal that arrives mid-drain', async  () => {
@@ -1247,7 +1247,7 @@ describe('shutdown drain',  () => {
     const setup = Promise.withResolvers<never>();
     mocks.getAgentSessionStore.mockResolvedValue(store);
     mocks.openEntryStorage.mockImplementation(({ sessionId }: { sessionId: string }) =>
-      sessionId === settingUp.id ? setup.promise : Promise.resolve(tree.getStorage),
+      sessionId === settingUp.id ? setup.promise : Promise.resolve(tree.getStorage()),
     );
     const aborted = Promise.withResolvers<void>();
     const agent = makeFakeAgent({
@@ -1255,7 +1255,7 @@ describe('shutdown drain',  () => {
         emitPendingToolCall(emit);
         await aborted.promise;
       },
-      onAbort:  () => aborted.resolve,
+      onAbort: () => aborted.resolve(),
     });
     mocks.buildAgent.mockReturnValue(agent);
     const onSchemaRefusal = vi.fn(async  () => {});
@@ -1321,7 +1321,7 @@ describe('runtime schema incompatibility',  () => {
     try {
       await vi.advanceTimersByTimeAsync(29_999);
       const claims = claimNextSession.mock.calls.length;
-      const error = refusal;
+      const error = refusal();
       mocks.checkSchema.mockRejectedValueOnce(error);
       await vi.advanceTimersByTimeAsync(1);
       expect(onSchemaRefusal).toHaveBeenCalledWith(error);
@@ -1358,7 +1358,7 @@ describe('runtime schema incompatibility',  () => {
     const claimNextSession = vi.fn(async  () => null);
     mocks.getAgentSessionStore.mockResolvedValue({ claimNextSession });
     const onSchemaRefusal = vi.fn(async  () => {});
-    mocks.checkSchema.mockRejectedValueOnce(refusal);
+    mocks.checkSchema.mockRejectedValueOnce(refusal());
     const runner = startAgentRunner({ onSchemaRefusal });
     try {
       await vi.advanceTimersByTimeAsync(5000);
@@ -1388,7 +1388,7 @@ describe('runtime schema incompatibility',  () => {
     const meta = makeMeta();
     const store = makeStore(meta);
     mocks.getAgentSessionStore.mockResolvedValue(store);
-    const error = refusal;
+    const error = refusal();
     mocks.openEntryStorage.mockRejectedValueOnce(error);
     const onSchemaRefusal = vi.fn(async  () => {});
     const other = new AbortController();
@@ -1416,7 +1416,7 @@ describe('runtime schema incompatibility',  () => {
     const second = makeMeta({ id: 'session-2' });
     const store = makeStore(first);
     mocks.getAgentSessionStore.mockResolvedValue(store);
-    const error = refusal;
+    const error = refusal();
     mocks.openEntryStorage.mockRejectedValueOnce(error).mockRejectedValueOnce(error);
     const onSchemaRefusal = vi.fn(async  () => {});
     const ctx = { running: new Map(), shuttingDown: false, onSchemaRefusal };
@@ -1447,7 +1447,7 @@ describe('write-time settlement of interrupted tool calls',  () => {
     const meta = makeMeta();
     const session = await makeEntryTree();
     const store = makeStore(meta);
-    mocks.openEntryStorage.mockResolvedValue(session.getStorage);
+    mocks.openEntryStorage.mockResolvedValue(session.getStorage());
     mocks.getAgentSessionStore.mockResolvedValue(store);
     mocks.buildAgent.mockImplementation( () =>
       makeFakeAgent({
@@ -1490,12 +1490,12 @@ describe('write-time settlement of interrupted tool calls',  () => {
         emitPendingToolCall(emit);
         await aborted.promise;
       },
-      onAbort:  () => aborted.resolve,
+      onAbort: () => aborted.resolve(),
     });
     const { store, session, runner } = await startRunnerWith(agent);
     try {
       // A zero budget has no drain window: the session is handed off at once.
-      await runner().stop({ timeoutMs: 0 });
+      await runner.stop({ timeoutMs: 0 });
       await vi.advanceTimersByTimeAsync(0);
       expect(agent.abort).toHaveBeenCalledOnce();
       expectInterruptedReceipt((await session.buildContext()).messages);
@@ -1506,7 +1506,7 @@ describe('write-time settlement of interrupted tool calls',  () => {
       expect(store.finishSession).not.toHaveBeenCalled();
     } finally {
       aborted.resolve();
-      await finishStop(runner());
+      await finishStop(runner);
     }
   });
   it('settles a run whose own code throws while a shutdown drains, instead of parking it', async  () => {
@@ -1514,7 +1514,7 @@ describe('write-time settlement of interrupted tool calls',  () => {
     const session = await makeEntryTree();
     const store = makeStore(meta);
     const ctx = { running: new Map(), shuttingDown: false };
-    mocks.openEntryStorage.mockResolvedValue(session.getStorage);
+    mocks.openEntryStorage.mockResolvedValue(session.getStorage());
     mocks.getAgentSessionStore.mockResolvedValue(store);
     mocks.buildAgent.mockImplementation( () =>
       makeFakeAgent({
@@ -1541,7 +1541,7 @@ describe('write-time settlement of interrupted tool calls',  () => {
   it('settles a setup failure during the drain as a failure instead of parking it', async  () => {
     const meta = makeMeta();
     const store = makeStore(meta);
-    mocks.openEntryStorage.mockResolvedValue((await makeEntryTree()).getStorage);
+    mocks.openEntryStorage.mockResolvedValue((await makeEntryTree()).getStorage());
     mocks.getAgentSessionStore.mockResolvedValue(store);
     mocks.resolveAgentDriverModel.mockRejectedValueOnce(new Error('driver unavailable'));
     // Draining from the start: the setup failure did not abort the run.
@@ -1557,7 +1557,7 @@ describe('write-time settlement of interrupted tool calls',  () => {
     const meta = makeMeta();
     const session = await makeEntryTree();
     const store = makeStore(meta);
-    mocks.openEntryStorage.mockResolvedValue(session.getStorage);
+    mocks.openEntryStorage.mockResolvedValue(session.getStorage());
     mocks.getAgentSessionStore.mockResolvedValue(store);
     mocks.buildAgent.mockImplementation( () =>
       makeFakeAgent({
@@ -1584,7 +1584,7 @@ describe('read-time repair of an orphaned durable tool call',  () => {
     const seedAssistant = assistantCallMessage(2);
     const session = await makeEntryTree([seedUser, seedAssistant]);
     const store = makeStore(meta);
-    mocks.openEntryStorage.mockResolvedValue(session.getStorage);
+    mocks.openEntryStorage.mockResolvedValue(session.getStorage());
     mocks.getAgentSessionStore.mockResolvedValue(store);
     let history: AgentMessage[] | undefined;
     mocks.buildAgent.mockImplementation((options: { history?: AgentMessage[] }) => {
@@ -1623,7 +1623,7 @@ describe('resume marker in the settle log',  () => {
       assistantCallMessage(2),
     ]);
     const store = makeStore(meta);
-    mocks.openEntryStorage.mockResolvedValue(session.getStorage);
+    mocks.openEntryStorage.mockResolvedValue(session.getStorage());
     mocks.getAgentSessionStore.mockResolvedValue(store);
     mocks.buildAgent.mockImplementation((options: { history?: AgentMessage[] }) =>
       makeFakeAgent({ messages: options.history ?? [] }),
@@ -1669,7 +1669,7 @@ describe('resume marker in the settle log',  () => {
       { id: 1, ts: 1, attempt: 1, type: 'session_start', data: { prompt: 'Build a lesson' } },
       { id: 2, ts: 2, attempt: 1, type: 'session_interrupted', data: { reason: 'clean handoff' } },
     ] as never);
-    mocks.openEntryStorage.mockResolvedValue(session.getStorage);
+    mocks.openEntryStorage.mockResolvedValue(session.getStorage());
     mocks.getAgentSessionStore.mockResolvedValue(store);
     mocks.buildAgent.mockImplementation((options: { history?: AgentMessage[] }) =>
       makeFakeAgent({ messages: options.history ?? [] }),
@@ -1695,7 +1695,7 @@ describe('resume marker in the settle log',  () => {
       { id: 2, ts: 2, attempt: 2, type: 'session_resumed', data: { reason: 'clean_handoff' } },
       { id: 3, ts: 3, attempt: 2, type: 'user_message', data: { text: 'another turn' } },
     ] as never);
-    mocks.openEntryStorage.mockResolvedValue(session.getStorage);
+    mocks.openEntryStorage.mockResolvedValue(session.getStorage());
     mocks.getAgentSessionStore.mockResolvedValue(store);
     mocks.buildAgent.mockImplementation((options: { history?: AgentMessage[] }) =>
       makeFakeAgent({ messages: options.history ?? [] }),

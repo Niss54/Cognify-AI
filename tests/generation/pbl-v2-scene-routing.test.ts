@@ -103,12 +103,12 @@ describe('generateSceneContent — PBL v2 planner routing', () => {
     expectPersistablePBLContent(content);
   });
   it('runs the injected app loop after classified single-call validation failure', async  () => {
-    const fallback = vi.fn().mockResolvedValue(fallbackProject);
+    const fallback = vi.fn().mockResolvedValue(fallbackProject());
     const content = (await generateSceneContent(pblOutline(), async  () => '{}', {
       pblLoopFallback: fallback,
     })) as GeneratedPBLContent | null;
     expect(fallback).toHaveBeenCalledTimes(1);
-    expect(content).toEqual({ projectV2: fallbackProject });
+    expect(content).toEqual({ projectV2: fallbackProject() });
     expectPersistablePBLContent(content);
   });
   it('preserves the loop planner failure as the terminal cause', async  () => {

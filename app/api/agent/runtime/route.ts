@@ -26,8 +26,8 @@ export async function GET (){
   // Intentionally no materials flag: isAgentMaterialsEnabled does not exist in
   // this repo (the materials routes gate on the runtime itself).
   return Response.json({
-    enabled: isAgentRuntimeConfigured,
-    runtimeEnabled: isAgentRuntimeEnabled,
-    persistence: isServerPersistenceConfigured,
+    enabled: isAgentRuntimeConfigured(),
+    runtimeEnabled: isAgentRuntimeEnabled(),
+    persistence: isServerPersistenceConfigured(),
   });
 }

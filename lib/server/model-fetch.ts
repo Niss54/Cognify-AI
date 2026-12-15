@@ -181,7 +181,7 @@ async function fetchModelsCandidate(
   timeoutMs: number,
 ): Promise<ModelsApiResponse | null> {
   const controller = new AbortController();
-  const timer = setTimeout( () => controller.abort(discoveryTimeout), timeoutMs);
+  const timer = setTimeout( () => controller.abort(discoveryTimeout()), timeoutMs);
   try {
     let res: Response;
     try {

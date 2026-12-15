@@ -93,7 +93,7 @@ describe('server-backed narration storage',  () => {
   });
   it('returns the pool-allocated id rather than the request key', async  () => {
     const { generateAndStoreTTS } = await import('@/lib/audio/narration-tts');
-    mockFetch.mockResolvedValueOnce(ttsResponse);
+    mockFetch.mockResolvedValueOnce(ttsResponse());
     await expect(generateAndStoreTTS('tts_s2_action_1', 'Hello class')).resolves.toBe(
       'ast_audio_allocated',
     );
@@ -108,7 +108,7 @@ describe('server-backed narration storage',  () => {
   });
   it('keeps a cache write failure from losing narration the pool already holds', async  () => {
     const { generateAndStoreTTS } = await import('@/lib/audio/narration-tts');
-    mockFetch.mockResolvedValueOnce(ttsResponse);
+    mockFetch.mockResolvedValueOnce(ttsResponse());
     mocks.audioPut.mockRejectedValue(new Error('quota exceeded'));
     await expect(generateAndStoreTTS('tts_s2_action_1', 'Hello class')).resolves.toBe(
       'ast_audio_allocated',
@@ -123,7 +123,7 @@ describe('server-backed narration storage',  () => {
   // server's job from there.
   it('allocates a fresh id for every clip and removes nothing', async  () => {
     const { generateAndStoreTTS } = await import('@/lib/audio/narration-tts');
-    mockFetch.mockResolvedValueOnce(ttsResponse);
+    mockFetch.mockResolvedValueOnce(ttsResponse());
     await expect(
       generateAndStoreTTS(
         'tts_request_s2_action_1',
@@ -141,7 +141,7 @@ describe('server-backed narration storage',  () => {
   // and retryable, as an image that cannot be stored leaves its slide.
   it('leaves the line unvoiced rather than failing when the pool refuses', async  () => {
     const { generateAndStoreTTS } = await import('@/lib/audio/narration-tts');
-    mockFetch.mockResolvedValueOnce(ttsResponse);
+    mockFetch.mockResolvedValueOnce(ttsResponse());
     mocks.poolPut.mockRejectedValue(new Error('asset store unavailable'));
     await expect(generateAndStoreTTS('tts_s2_action_1', 'Hello class')).resolves.toBeNull();
     expect(mocks.audioPut).not.toHaveBeenCalled();

@@ -191,7 +191,7 @@ describe('voice clone agent tools',  () => {
   describe('provider duration contract from clip to registration',  () => {
     function setup(providerId = 'qwen-tts', outputSeconds = 5) {
       clearQwenVoiceRegistrationMemoForTests();
-      const adapter = providerId === 'qwen-tts' ? qwenVoiceCloneRegistrationAdapter : fakeAdapter;
+      const adapter = providerId === 'qwen-tts' ? qwenVoiceCloneRegistrationAdapter : fakeAdapter();
       mocks.getVoiceRegistrationAdapter.mockReturnValue(adapter);
       const enroll = vi
         .spyOn(qwenVoiceClone, 'registerQwenVoice')
@@ -397,7 +397,7 @@ describe('voice clone agent tools',  () => {
   });
   it('registers register_voice when an adapter supports registration for a served provider',  () => {
     mocks.enabledServerTTSProviderIds.mockReturnValue(['fake-tts']);
-    mocks.getVoiceRegistrationAdapter.mockReturnValue(fakeAdapter);
+    mocks.getVoiceRegistrationAdapter.mockReturnValue(fakeAdapter());
     const tools = buildVoiceCloneTools({
       ttsConnection: ttsFromMocks(),
       sessionId: 'ses_1',
@@ -413,10 +413,10 @@ describe('voice clone agent tools',  () => {
       buildVoiceCloneTools({
         ttsConnection: ttsFromMocks(),
         sessionId: 'ses_1',
-        getMaterial: vi.fn().mockResolvedValue(material),
+        getMaterial: vi.fn().mockResolvedValue(material()),
         readRawAsset: vi
           .fn()
-          .mockResolvedValue({ bytes: synthesizeVoiceCloneWav, mime: 'audio/wav' }),
+          .mockResolvedValue({ bytes: synthesizeVoiceCloneWav(), mime: 'audio/wav' }),
       }),
       'register_voice',
     );
@@ -503,10 +503,10 @@ describe('voice clone agent tools',  () => {
           buildVoiceCloneTools({
             ttsConnection: ttsFromMocks(),
             sessionId: 'ses_1',
-            getMaterial: vi.fn().mockResolvedValue(material),
+            getMaterial: vi.fn().mockResolvedValue(material()),
             readRawAsset: vi
               .fn()
-              .mockResolvedValue({ bytes: synthesizeVoiceCloneWav, mime: 'audio/wav' }),
+              .mockResolvedValue({ bytes: synthesizeVoiceCloneWav(), mime: 'audio/wav' }),
           }),
           'register_voice',
         );
@@ -538,7 +538,7 @@ describe('voice clone agent tools',  () => {
         buildVoiceCloneTools({
           ttsConnection: connection,
           sessionId: 'ses_1',
-          getMaterial: vi.fn().mockResolvedValue(material),
+          getMaterial: vi.fn().mockResolvedValue(material()),
           readRawAsset,
         }),
         'register_voice',
@@ -572,10 +572,10 @@ describe('voice clone agent tools',  () => {
       buildVoiceCloneTools({
         ttsConnection: ttsFromMocks(),
         sessionId: 'ses_1',
-        getMaterial: vi.fn().mockResolvedValue(material),
+        getMaterial: vi.fn().mockResolvedValue(material()),
         readRawAsset: vi
           .fn()
-          .mockResolvedValue({ bytes: synthesizeVoiceCloneWav, mime: 'audio/wav' }),
+          .mockResolvedValue({ bytes: synthesizeVoiceCloneWav(), mime: 'audio/wav' }),
       }),
       'register_voice',
     );
@@ -598,10 +598,10 @@ describe('voice clone agent tools',  () => {
       buildVoiceCloneTools({
         ttsConnection: ttsFromMocks(),
         sessionId: 'ses_1',
-        getMaterial: vi.fn().mockResolvedValue(material),
+        getMaterial: vi.fn().mockResolvedValue(material()),
         readRawAsset: vi
           .fn()
-          .mockResolvedValue({ bytes: synthesizeVoiceCloneWav, mime: 'audio/wav' }),
+          .mockResolvedValue({ bytes: synthesizeVoiceCloneWav(), mime: 'audio/wav' }),
         registeredVoices,
       }),
       'register_voice',
@@ -635,7 +635,7 @@ describe('voice clone agent tools',  () => {
       buildVoiceCloneTools({
         ttsConnection: ttsFromMocks(),
         sessionId: 'ses_1',
-        getMaterial: vi.fn().mockResolvedValue(material),
+        getMaterial: vi.fn().mockResolvedValue(material()),
         readRawAsset: vi.fn().mockResolvedValue({ bytes: wav, mime: 'audio/wav' }),
         registeredVoices: registeredVoices as never,
       }),
@@ -651,7 +651,7 @@ describe('voice clone agent tools',  () => {
   });
   it('rejects registration when the clip belongs to another session', async  () => {
     mocks.enabledServerTTSProviderIds.mockReturnValue(['fake-tts']);
-    mocks.getVoiceRegistrationAdapter.mockReturnValue(fakeAdapter);
+    mocks.getVoiceRegistrationAdapter.mockReturnValue(fakeAdapter());
     const register = tool(
       buildVoiceCloneTools({
         ttsConnection: ttsFromMocks(),
@@ -670,7 +670,7 @@ describe('voice clone agent tools',  () => {
   });
   it('rejects registration when the clipId is not a voice-cloning reference clip', async  () => {
     mocks.enabledServerTTSProviderIds.mockReturnValue(['fake-tts']);
-    mocks.getVoiceRegistrationAdapter.mockReturnValue(fakeAdapter);
+    mocks.getVoiceRegistrationAdapter.mockReturnValue(fakeAdapter());
     const register = tool(
       buildVoiceCloneTools({
         ttsConnection: ttsFromMocks(),
@@ -689,12 +689,12 @@ describe('voice clone agent tools',  () => {
   });
   it('rejects registration when the clip bytes are unavailable or corrupt', async  () => {
     mocks.enabledServerTTSProviderIds.mockReturnValue(['fake-tts']);
-    mocks.getVoiceRegistrationAdapter.mockReturnValue(fakeAdapter);
+    mocks.getVoiceRegistrationAdapter.mockReturnValue(fakeAdapter());
     const register = tool(
       buildVoiceCloneTools({
         ttsConnection: ttsFromMocks(),
         sessionId: 'ses_1',
-        getMaterial: vi.fn().mockResolvedValue(material),
+        getMaterial: vi.fn().mockResolvedValue(material()),
         readRawAsset: vi.fn().mockResolvedValue(null),
       }),
       'register_voice',
@@ -709,12 +709,12 @@ describe('voice clone agent tools',  () => {
   });
   it('rejects registration when the clip is not a 24 kHz mono WAV', async  () => {
     mocks.enabledServerTTSProviderIds.mockReturnValue(['fake-tts']);
-    mocks.getVoiceRegistrationAdapter.mockReturnValue(fakeAdapter);
+    mocks.getVoiceRegistrationAdapter.mockReturnValue(fakeAdapter());
     const register = tool(
       buildVoiceCloneTools({
         ttsConnection: ttsFromMocks(),
         sessionId: 'ses_1',
-        getMaterial: vi.fn().mockResolvedValue(material),
+        getMaterial: vi.fn().mockResolvedValue(material()),
         readRawAsset: vi
           .fn()
           .mockResolvedValue({ bytes: synthesizeStereoWav(2), mime: 'audio/wav' }),

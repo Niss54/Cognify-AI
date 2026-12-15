@@ -75,7 +75,7 @@ describe('commitToPool',  () => {
   // A refusal is an answer, not an exception: each caller has a different thing
   // to do with it, and one of them (adoption) treats it as an ordinary step.
   it('reports a full store as refused-retained rather than throwing', async  () => {
-    const error = quotaRefusal;
+    const error = quotaRefusal();
     mocks.poolPut.mockRejectedValue(error);
     const retain = vi.fn().mockResolvedValue(undefined);
     const current = plan({ retain });
@@ -95,7 +95,7 @@ describe('commitToPool',  () => {
   // The bytes leave with the outcome whether or not a sink was supplied: the
   // media path carries them out to the failure record it writes around them.
   it('hands the refused bytes back even with no retain sink', async  () => {
-    mocks.poolPut.mockRejectedValue(quotaRefusal);
+    mocks.poolPut.mockRejectedValue(quotaRefusal());
     const outcome = await commitToPool(plan());
     expect(outcome.status).toBe('refused-retained');
     if (outcome.status !== 'refused-retained') return;
@@ -105,7 +105,7 @@ describe('commitToPool',  () => {
   // something durable. A sink that could not keep the bytes leaves nothing to
   // read back, so the outcome must not claim otherwise.
   it('demotes a refusal to failed when the bytes could not be kept', async  () => {
-    mocks.poolPut.mockRejectedValue(quotaRefusal);
+    mocks.poolPut.mockRejectedValue(quotaRefusal());
     const retentionError = new Error('local quota exceeded');
     const current = plan({ retain: vi.fn().mockRejectedValue(retentionError) });
     await expect(commitToPool(current)).resolves.toEqual({

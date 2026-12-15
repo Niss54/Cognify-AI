@@ -56,7 +56,7 @@ const mocks = vi.hoisted( () => ({
 }));
 vi.mock('node:crypto', async (importActual) => {
   const actual = await importActual<typeof import('node:crypto')>();
-  return { ...actual, randomUUID: mocks.randomUUID() };
+  return { ...actual, randomUUID: mocks.randomUUID };
 });
 vi.mock('@/lib/server/agent-runtime/store',  () => ({
   getAgentSessionStore: mocks.getAgentSessionStore,
@@ -250,7 +250,7 @@ async function runToBuildAgent(
   const session = await makeEntryTree();
   for (const message of history) await session.appendMessage(message);
   const store = makeStore(meta, events);
-  mocks.openEntryStorage.mockResolvedValue(session.getStorage);
+  mocks.openEntryStorage.mockResolvedValue(session.getStorage());
   mocks.getAgentSessionStore.mockResolvedValue(store);
   let options: BuildAgentOptions | undefined;
   const promptedWith: unknown[] = [];
@@ -391,7 +391,7 @@ describe('skills runner registration',  () => {
     const meta = makeMeta({ skillId: 'no-such-skill' });
     const session = await makeEntryTree();
     const store = makeStore(meta);
-    mocks.openEntryStorage.mockResolvedValue(session.getStorage);
+    mocks.openEntryStorage.mockResolvedValue(session.getStorage());
     mocks.getAgentSessionStore.mockResolvedValue(store);
     mocks.buildAgent.mockImplementation( () => makeFakeAgent( () => undefined));
     await runSession({ running: new Map(), shuttingDown: false }, meta);
@@ -712,7 +712,7 @@ describe('skills runner registration',  () => {
       const meta = makeMeta({ skillId: 'usk_deleted' });
       const session = await makeEntryTree();
       const store = makeStore(meta);
-      mocks.openEntryStorage.mockResolvedValue(session.getStorage);
+      mocks.openEntryStorage.mockResolvedValue(session.getStorage());
       mocks.getAgentSessionStore.mockResolvedValue(store);
       if (failure === 'database')
         mocks.findDeletedUserSkill.mockRejectedValue(new Error('database unavailable'));

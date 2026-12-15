@@ -132,7 +132,7 @@ describe('media adapter provider calls refuse redirects',  () => {
     fetchMock.mockReset();
   });
   it.each(cases)('$name', async ({ prepare, run }) => {
-    fetchMock.mockResolvedValue(redirectResponse);
+    fetchMock.mockResolvedValue(redirectResponse());
     prepare?.();
     await expect(run()).rejects.toThrow(/Redirects are not allowed/);
     // Every request that carried an init object — i.e. every provider call, as

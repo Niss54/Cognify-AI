@@ -24,7 +24,7 @@ describe('Lemonade TTS',  () => {
     mockFetch.mockReset();
   });
   it('posts to /audio/speech with kokoro-v1 + wav and bubble-up audio bytes', async  () => {
-    const buffer = wavBytes;
+    const buffer = wavBytes();
     mockFetch.mockResolvedValueOnce({
       ok: true,
       arrayBuffer: async  () => buffer,
@@ -57,7 +57,7 @@ describe('Lemonade TTS',  () => {
   it('falls back to af_heart when no voice is provided', async  () => {
     mockFetch.mockResolvedValueOnce({
       ok: true,
-      arrayBuffer: async  () => wavBytes,
+      arrayBuffer: async  () => wavBytes(),
       headers: { get:  () => 'audio/wav' },
     });
     await generateTTS({ providerId: 'lemonade-tts', voice: '' }, 'hi');
@@ -67,7 +67,7 @@ describe('Lemonade TTS',  () => {
   it('uses the selected voice consistently regardless of text language', async  () => {
     mockFetch.mockResolvedValueOnce({
       ok: true,
-      arrayBuffer: async  () => wavBytes,
+      arrayBuffer: async  () => wavBytes(),
       headers: { get:  () => 'audio/wav' },
     });
     await generateTTS({ providerId: 'lemonade-tts', voice: 'af_heart' }, '给我讲讲 Python');
@@ -77,7 +77,7 @@ describe('Lemonade TTS',  () => {
   it('does not require an API key (keyless provider)', async  () => {
     mockFetch.mockResolvedValueOnce({
       ok: true,
-      arrayBuffer: async  () => wavBytes,
+      arrayBuffer: async  () => wavBytes(),
       headers: { get:  () => 'audio/wav' },
     });
     await generateTTS({ providerId: 'lemonade-tts', voice: 'af_heart' }, 'hi');
@@ -86,7 +86,7 @@ describe('Lemonade TTS',  () => {
   it('attaches Bearer auth when apiKey is provided', async  () => {
     mockFetch.mockResolvedValueOnce({
       ok: true,
-      arrayBuffer: async  () => wavBytes,
+      arrayBuffer: async  () => wavBytes(),
       headers: { get:  () => 'audio/wav' },
     });
     await generateTTS({ providerId: 'lemonade-tts', apiKey: 'sk-lm', voice: 'af_heart' }, 'hi');

@@ -57,7 +57,7 @@ vi.mock('@/lib/server/agent-runtime/extraction-watcher', async (importActual) =>
 });
 vi.mock('node:crypto', async (importActual) => {
   const actual = await importActual<typeof import('node:crypto')>();
-  return { ...actual, randomUUID: mocks.randomUUID() };
+  return { ...actual, randomUUID: mocks.randomUUID };
 });
 vi.mock('@/lib/server/agent-runtime/store',  () => ({
   getAgentSessionStore: mocks.getAgentSessionStore,
@@ -81,7 +81,7 @@ vi.mock('@/lib/server/agent-runtime/material-resolver', async (importActual) => 
   return {
     ...actual,
     listSessionScopeMaterials: async (sessionId: string) => {
-      const resolved = await mocks.resolvedMaterials;
+      const resolved = await mocks.resolvedMaterials();
       if (resolved) return resolved;
       return (await mocks.listSessionMaterials(sessionId)).map((record) => ({
         origin: 'session' as const,
@@ -241,7 +241,7 @@ beforeEach( () => {
     reservedOutputTokens: 8192,
   });
   mocks.createCallLlmStreamFn.mockReturnValue(( () => {}) as never);
-  mocks.buildAgent.mockReturnValue(makeFakeAgent as never);
+  mocks.buildAgent.mockReturnValue(makeFakeAgent() as never);
   // The owner-bound document store is never touched in these registration
   // pins (buildAgent is mocked), so a bare forOwner facade is enough.
   mocks.getServerPersistenceProvider.mockResolvedValue({
@@ -252,12 +252,12 @@ async function runToBuildAgent(): Promise<BuildAgentOptions> {
   const meta = makeMeta();
   const session = await makeEntryTree();
   const store = makeStore(meta);
-  mocks.openEntryStorage.mockResolvedValue(session.getStorage);
+  mocks.openEntryStorage.mockResolvedValue(session.getStorage());
   mocks.getAgentSessionStore.mockResolvedValue(store);
   let options: BuildAgentOptions | undefined;
   mocks.buildAgent.mockImplementation((agentOptions: BuildAgentOptions) => {
     options = agentOptions;
-    return makeFakeAgent;
+    return makeFakeAgent();
   });
   await runSession({ running: new Map(), shuttingDown: false }, meta);
   expect(options, 'buildAgent must be called with the run options').toBeDefined();
@@ -315,7 +315,7 @@ describe('web_search runner registration',  () => {
         if (expectedRegistered) {
           expect(names).toContain('render_scene_preview');
           expect(options.allowedToolNames?.has('render_scene_preview')).toBe(true);
-          expect(options.systemPrompt).toContain(renderScenePreviewPromptBlock);
+          expect(options.systemPrompt).toContain(renderScenePreviewPromptBlock());
         } else {
           expect(names).not.toContain('render_scene_preview');
           expect(options.allowedToolNames?.has('render_scene_preview')).toBe(false);
@@ -533,12 +533,12 @@ describe('web_search runner registration',  () => {
     const meta = makeMeta();
     const session = await makeEntryTree();
     const store = makeStore(meta);
-    mocks.openEntryStorage.mockResolvedValue(session.getStorage);
+    mocks.openEntryStorage.mockResolvedValue(session.getStorage());
     mocks.getAgentSessionStore.mockResolvedValue(store);
     let options: BuildAgentOptions | undefined;
     mocks.buildAgent.mockImplementation((agentOptions: BuildAgentOptions) => {
       options = agentOptions;
-      return makeFakeAgent;
+      return makeFakeAgent();
     });
     await runSession({ running: new Map(), shuttingDown: false }, meta);
     const tool = options!.tools.find(
@@ -648,7 +648,7 @@ describe('extraction watcher at run termination',  () => {
       const meta = makeMeta();
       const session = await makeEntryTree();
       const store = makeStore(meta);
-      mocks.openEntryStorage.mockResolvedValue(session.getStorage);
+      mocks.openEntryStorage.mockResolvedValue(session.getStorage());
       mocks.getAgentSessionStore.mockResolvedValue(store);
       mocks.resolveWebSearchCapability.mockReturnValue(null);
       const ctx = { running: new Map(), shuttingDown: false };

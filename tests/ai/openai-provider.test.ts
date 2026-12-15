@@ -882,7 +882,7 @@ describe('OpenAI provider defaults',  () => {
           body: JSON.stringify({
             model: target.modelId,
             stream: true,
-            messages: skillPreloadMessages,
+            messages: skillPreloadMessages(),
           }),
         });
         return { bodies, response };

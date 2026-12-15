@@ -98,7 +98,7 @@ function canonicalizeIp(value: string): string | null {
   } catch {
     return null;
   }
-  if (address.kind() === 'ipv6' && (address as ipaddr.IPv6).isIPv4MappedAddress) {
+  if (address.kind() === 'ipv6' && (address as ipaddr.IPv6).isIPv4MappedAddress()) {
     address = (address as ipaddr.IPv6).toIPv4Address();
   }
   return address.toString().toLowerCase();

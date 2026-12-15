@@ -408,7 +408,7 @@ export function LearningWorkbenchPanel({
                 className={button}
                 aria-label={t('pblV3.ide.hideFiles')}
                 title={t('pblV3.ide.hideFiles')}
-                onClick={ () => explorer.current?.collapse}
+                onClick={() => explorer.current?.collapse()}
               >
                 <ChevronLeft size={15} />
               </button>
@@ -437,7 +437,7 @@ export function LearningWorkbenchPanel({
                   className={button}
                   aria-label={t('pblV3.ide.toggleFiles')}
                   title={t('pblV3.ide.toggleFiles')}
-                  onClick={ () => explorer.current?.expand}
+                  onClick={() => explorer.current?.expand()}
                 >
                   <PanelLeftOpen size={14} />
                 </button>

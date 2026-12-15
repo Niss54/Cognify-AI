@@ -1184,7 +1184,7 @@ async function mineruLikeArtifact(noisy = false) {
  * derivative's own id, and a source that reuses the result sees its own.
  */
 export async function documentImagesScenario(h: ExtractionHarness): Promise<void> {
-  h.documentExtract.mockImplementation((async  () => mineruLikeArtifact) as never);
+  h.documentExtract.mockImplementation((async () => mineruLikeArtifact()) as never);
   await seedSource(h, 'src-doc', { folderId: 'fold-1' });
   await ensure(h, 'src-doc');
   expect(await runNextOwnerExtraction(h.deps())).toBe(true);
@@ -1735,7 +1735,7 @@ export async function deleteChainScenario(h: ExtractionHarness): Promise<void> {
   const original = Buffer.from('12345');
   await seedPoolSource(h, 'delete-chain', original, 'application/pdf');
   h.sources.set('delete-chain', original);
-  h.documentExtract.mockImplementation((async  () => mineruLikeArtifact) as never);
+  h.documentExtract.mockImplementation((async () => mineruLikeArtifact()) as never);
   await ensure(h, 'delete-chain');
   await runNextOwnerExtraction(h.deps());
   const before = await stateOf(h, 'delete-chain');
@@ -1783,7 +1783,7 @@ export async function deleteChainScenario(h: ExtractionHarness): Promise<void> {
 }
 /** Cache roots belong to each recipient; deletion works in either direction. */
 export async function deleteSharedScenario(h: ExtractionHarness): Promise<void> {
-  h.documentExtract.mockImplementation((async  () => mineruLikeArtifact) as never);
+  h.documentExtract.mockImplementation((async () => mineruLikeArtifact()) as never);
   for (const first of ['donor', 'recipient']) {
     const donor = `donor-${first}`;
     const recipient = `recipient-${first}`;

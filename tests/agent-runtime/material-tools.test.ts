@@ -348,7 +348,7 @@ describe('material agent tools',  () => {
     const list = tool(
       buildMaterialTools({
         sessionId: 'ses_1',
-        listMaterials: vi.fn().mockResolvedValue([material]),
+        listMaterials: vi.fn().mockResolvedValue([material()]),
       }),
       'list_materials',
     );
@@ -451,7 +451,7 @@ describe('material agent tools',  () => {
     const read = tool(
       buildMaterialTools({
         sessionId: 'ses_1',
-        getMaterial: vi.fn().mockResolvedValue(material),
+        getMaterial: vi.fn().mockResolvedValue(material()),
         readTextAsset: singleAsset(Buffer.from('short')),
       }),
       'read_material',
@@ -469,7 +469,7 @@ describe('material agent tools',  () => {
     const read = tool(
       buildMaterialTools({
         sessionId: 'ses_1',
-        getMaterial: vi.fn().mockResolvedValue(material),
+        getMaterial: vi.fn().mockResolvedValue(material()),
         readTextAsset: singleAsset(Buffer.from('a'.repeat(9000))),
       }),
       'read_material',
@@ -977,7 +977,7 @@ describe('material agent tools',  () => {
     const search = tool(
       buildMaterialTools({
         sessionId: 'ses_1',
-        listMaterials: vi.fn().mockResolvedValue([material]),
+        listMaterials: vi.fn().mockResolvedValue([material()]),
         readTextAsset: singleAsset(Buffer.from(text)),
       }),
       'search_material',
@@ -1005,7 +1005,7 @@ describe('material agent tools',  () => {
     const search = tool(
       buildMaterialTools({
         sessionId: 'ses_1',
-        listMaterials: vi.fn().mockResolvedValue([material]),
+        listMaterials: vi.fn().mockResolvedValue([material()]),
         readTextAsset: singleAsset(Buffer.from('aİbẞc')),
       }),
       'search_material',
@@ -1028,7 +1028,7 @@ describe('material agent tools',  () => {
     const search = tool(
       buildMaterialTools({
         sessionId: 'ses_1',
-        listMaterials: vi.fn().mockResolvedValue([material]),
+        listMaterials: vi.fn().mockResolvedValue([material()]),
         readTextAsset: singleAsset(Buffer.from('before [literal after')),
       }),
       'search_material',
@@ -1044,7 +1044,7 @@ describe('material agent tools',  () => {
       const search = tool(
         buildMaterialTools({
           sessionId: 'ses_1',
-          listMaterials: vi.fn().mockResolvedValue([material]),
+          listMaterials: vi.fn().mockResolvedValue([material()]),
           readTextAsset: singleAsset(Buffer.from('a'.repeat(250_000))),
         }),
         'search_material',
@@ -1060,7 +1060,7 @@ describe('material agent tools',  () => {
     const search = tool(
       buildMaterialTools({
         sessionId: 'ses_1',
-        listMaterials: vi.fn().mockResolvedValue([material]),
+        listMaterials: vi.fn().mockResolvedValue([material()]),
         readTextAsset: singleAsset(Buffer.from('start ^ end')),
       }),
       'search_material',
@@ -1075,7 +1075,7 @@ describe('material agent tools',  () => {
     const search = tool(
       buildMaterialTools({
         sessionId: 'ses_1',
-        listMaterials: vi.fn().mockResolvedValue([material]),
+        listMaterials: vi.fn().mockResolvedValue([material()]),
         readTextAsset: singleAsset(Buffer.from(`${'a'.repeat(250)}${query}${'b'.repeat(250)}`)),
       }),
       'search_material',
@@ -1089,7 +1089,7 @@ describe('material agent tools',  () => {
     const search = tool(
       buildMaterialTools({
         sessionId: 'ses_1',
-        listMaterials: vi.fn().mockResolvedValue([material]),
+        listMaterials: vi.fn().mockResolvedValue([material()]),
         readTextAsset: singleAsset(Buffer.from('a'.repeat(1_100_000))),
         // Frozen clock: only the character budget can stop the scan, so the
         // assertion does not depend on how fast the test machine is.
@@ -1135,7 +1135,7 @@ describe('material agent tools',  () => {
     const search = tool(
       buildMaterialTools({
         sessionId: 'ses_1',
-        listMaterials: vi.fn().mockResolvedValue([material]),
+        listMaterials: vi.fn().mockResolvedValue([material()]),
         readTextAsset: singleAsset(Buffer.from('a'.repeat(1_100_000))),
         // Time passes when the first scanned chunk yields, independent of
         // how many deadline checks the implementation performs.
@@ -1260,7 +1260,7 @@ describe('material agent tools',  () => {
     const search = tool(
       buildMaterialTools({
         sessionId: 'ses_1',
-        listMaterials: vi.fn().mockResolvedValue([material]),
+        listMaterials: vi.fn().mockResolvedValue([material()]),
         readTextAsset: singleAsset(Buffer.from('nothing here')),
       }),
       'search_material',
@@ -1287,7 +1287,7 @@ describe('material agent tools',  () => {
     const search = tool(
       buildMaterialTools({
         sessionId: 'ses_1',
-        listMaterials: vi.fn().mockResolvedValue([material]),
+        listMaterials: vi.fn().mockResolvedValue([material()]),
         readTextAsset: singleAsset(Buffer.from('text')),
       }),
       'search_material',

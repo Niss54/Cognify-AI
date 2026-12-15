@@ -69,7 +69,7 @@ export function playBrowserTTSPreview(options: PlayBrowserTTSPreviewOptions): {
       settle(started ? undefined : new Error('Browser TTS preview ended before playback started'));
     });
     player.onError(({ code }) => {
-      settle(code === 'canceled' || code === 'interrupted' ? createAbortError : new Error(code));
+      settle(code === 'canceled' || code === 'interrupted' ? createAbortError() : new Error(code));
     });
     timeoutId = setTimeout( () => {
       settle(new Error('Browser TTS preview timed out'));
@@ -82,6 +82,6 @@ export function playBrowserTTSPreview(options: PlayBrowserTTSPreviewOptions): {
     if (!playing) settle(new Error('Browser TTS preview ended before playback started'));
   };
   startPlayback().catch((error: unknown) => settle(error));
-  const cancel =  () => settle(createAbortError);
+  const cancel = () => settle(createAbortError());
   return { promise, cancel };
 }

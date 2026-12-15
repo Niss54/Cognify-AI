@@ -59,7 +59,7 @@ export function WhiteboardFrame({
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.8 }}
                 transition={{ duration: 0.15 }}
-                onClick={ () => canvasRef.current?.resetView}
+                onClick={() => canvasRef.current?.resetView()}
                 whileTap={{ scale: 0.9 }}
                 className="p-2 text-gray-400 dark:text-neutral-500 hover:text-purple-500 dark:hover:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-900/20 rounded-lg transition-colors"
                 title={t('whiteboard.resetView')}

@@ -37,7 +37,7 @@ describe('OpenAI-compatible transcription response format',  () => {
           { status: 400, headers: { 'Content-Type': 'application/json' } },
         );
       }
-      return success;
+      return success();
     });
     const result = await transcribeAudio({ ...baseConfig, modelId, language: 'zh' }, audio);
     expect(result).toEqual({ text: '你好，这是语音测试。' });
@@ -68,7 +68,7 @@ describe('OpenAI-compatible transcription response format',  () => {
             if (file.type !== 'audio/wav') {
               return new Response('WAV content type required', { status: 415 });
             }
-            return success;
+            return success();
           });
           const result = await transcribeAudio(
             { ...baseConfig, providerId, modelId: 'whisper-1' },
@@ -83,7 +83,7 @@ describe('OpenAI-compatible transcription response format',  () => {
         },
       );
       it('keeps WebM buffer uploads labeled as WebM', async  () => {
-        mockFetch.mockResolvedValueOnce(success);
+        mockFetch.mockResolvedValueOnce(success());
         await transcribeAudio({ ...baseConfig, providerId, modelId: 'whisper-1' }, audio);
         const file = mockFetch.mock.calls[0][1].body.get('file') as File;
         expect(file.type).toBe('audio/webm');
@@ -92,7 +92,7 @@ describe('OpenAI-compatible transcription response format',  () => {
       });
       it.each(['audio/wav', 'audio/x-wav'])('preserves an existing %s Blob', async (type) => {
         const input = new Blob([new Uint8Array([1, 2, 3])], { type });
-        mockFetch.mockResolvedValueOnce(success);
+        mockFetch.mockResolvedValueOnce(success());
         await transcribeAudio({ ...baseConfig, providerId, modelId: 'whisper-1' }, input);
         const file = mockFetch.mock.calls[0][1].body.get('file') as File;
         expect(file.type).toBe(type);
@@ -110,7 +110,7 @@ describe('OpenAI-compatible transcription response format',  () => {
         ['gpt-4o-transcribe', 'gpt-4o-transcribe', 'json'],
         ['gpt-4o-mini-transcribe', 'gpt-4o-mini-transcribe', 'json'],
       ])('preserves SDK behavior for model %s', async (modelId, expectedModel, format) => {
-        mockFetch.mockResolvedValueOnce(success);
+        mockFetch.mockResolvedValueOnce(success());
         await transcribeAudio({ ...baseConfig, baseUrl, modelId, language: 'en' }, audio);
         expect(mockFetch).toHaveBeenCalledTimes(1);
         const [url, init] = mockFetch.mock.calls[0];

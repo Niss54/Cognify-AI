@@ -53,7 +53,7 @@ const button = (key: string) =>
   [...host.querySelectorAll('button')].find((b) => b.textContent === `sandbox.settings.${key}`)!;
 it('saves edited fields without reading or submitting the inherited key', async  () => {
   mocked.request
-    .mockResolvedValueOnce(view)
+    .mockResolvedValueOnce(view())
     .mockResolvedValueOnce({ ...view(), source: 'settings', revision: 1 });
   await act(async  () => root.render(createElement(SandboxSettings)));
   expect(host.querySelector<HTMLInputElement>('#sandbox-key')!.value).toBe('');

@@ -303,7 +303,7 @@ describe('Pi Director completion and request cancellation',  () => {
     async (toolName) => {
       let calls = 0;
       mocks.streamLLM.mockImplementation((_p, source) => {
-        if (source !== 'pi-chat-director') return speech;
+        if (source !== 'pi-chat-director') return speech();
         calls++;
         if (calls > 3) return speech('Safety stop');
         return result([
@@ -687,7 +687,7 @@ describe('Pi Director completion and request cancellation',  () => {
   it('links the Native child run to the Director attempt with lifecycle observation alone', async  () => {
     mocks.streamLLM
       .mockReturnValueOnce(result([invoke('delegate'), finish('tool-calls')]))
-      .mockReturnValueOnce(speech)
+      .mockReturnValueOnce(speech())
       .mockReturnValueOnce(speech('Director complete'));
     const onLifecycleEvent = vi.fn<AgentLifecycleObserver>();
     const createRunId = vi
@@ -836,7 +836,7 @@ describe('Pi Director completion and request cancellation',  () => {
       new Request('http://localhost/api/chat/pi', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
+        body: JSON.stringify(body()),
         signal: controller.signal,
       }) as NextRequest,
     );

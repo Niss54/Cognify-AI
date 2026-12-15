@@ -46,7 +46,7 @@ function currentUtteranceConstructor(): typeof SpeechSynthesisUtterance | undefi
 /** A port over whatever synth `getSynth` returns at the time of each call. */
 function createSynthPort(getSynth:  () => SpeechSynthesis | undefined): SpeechSynthesisPort {
   return {
-    isAvailable:  () => !!getSynth && !!currentUtteranceConstructor,
+    isAvailable: () => !!getSynth() && !!currentUtteranceConstructor(),
     isBusy:  () => {
       const synth = getSynth();
       return !!synth && (!!synth.speaking || !!synth.pending);

@@ -125,7 +125,7 @@ describe('Director shared Pi transport consumer',  () => {
         new Request('http://localhost/api/chat/pi', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(makeBody),
+          body: JSON.stringify(makeBody()),
         }) as NextRequest,
       );
       const events = (await response.text())

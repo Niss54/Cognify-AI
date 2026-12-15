@@ -111,7 +111,7 @@ describe('Native Child web_search',  () => {
     const onEvidence = vi.fn();
     const tool = buildNativeWebSearchTool({
       config: registeredConfig,
-      search: vi.fn(async  () => successResult),
+      search: vi.fn(async () => successResult()),
       onSearchStart,
       onEvidence,
     } as unknown as Parameters<typeof buildNativeWebSearchTool>[0]);

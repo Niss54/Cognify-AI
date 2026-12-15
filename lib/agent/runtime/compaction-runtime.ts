@@ -544,7 +544,7 @@ export function createCompactionRuntime(opts: CreateCompactionRuntimeOptions): C
       bridgeModel: Model<Api>,
       context: Context,
       streamOptions?: SimpleStreamOptions,
-    ) => (await bridge(bridgeModel, context, streamOptions)).result,
+    ) => (await bridge(bridgeModel, context, streamOptions)).result(),
   } as unknown as Models;
   let disposed = false;
   const trace: CompactionTrace = {

@@ -245,7 +245,7 @@ export function VideoExportDialog({
           <div className="border-t border-gray-200 dark:border-neutral-700 pt-3 flex flex-col gap-1.5">
             {serviceEnabled && (
               <button
-                onClick={ () => renderVideo}
+                onClick={() => renderVideo()}
                 disabled={busy || checking || accepting === false}
                 className="w-full px-2 py-2 text-sm rounded-md bg-primary text-primary-foreground hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-1.5"
               >

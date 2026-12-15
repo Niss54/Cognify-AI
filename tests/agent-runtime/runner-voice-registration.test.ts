@@ -259,12 +259,12 @@ async function runToBuildAgent(): Promise<BuildAgentOptions> {
   const meta = makeMeta();
   const session = await makeEntryTree();
   const store = makeStore(meta);
-  mocks.openEntryStorage.mockResolvedValue(session.getStorage);
+  mocks.openEntryStorage.mockResolvedValue(session.getStorage());
   mocks.getAgentSessionStore.mockResolvedValue(store);
   let options: BuildAgentOptions | undefined;
   mocks.buildAgent.mockImplementation((agentOptions: BuildAgentOptions) => {
     options = agentOptions;
-    return makeFakeAgent;
+    return makeFakeAgent();
   });
   await runSession({ running: new Map(), shuttingDown: false }, meta);
   expect(options, 'buildAgent must be called with the run options').toBeDefined();

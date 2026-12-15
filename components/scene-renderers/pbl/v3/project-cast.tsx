@@ -145,7 +145,7 @@ export function ProjectCast({
               <motion.button
                 type="button"
                 data-testid="pbl-cast-start"
-                onClick={ () => (started ? onContinue : onStart)}
+                onClick={() => (started ? onContinue() : onStart())}
                 disabled={launching}
                 // The one authored moment ends here: when the company has spoken, the way in answers.
                 animate={

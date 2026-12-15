@@ -69,7 +69,7 @@ beforeEach( () => {
   mocks.runtimeConfigured = true;
   mocks.resolveRequestOwnerId.mockReturnValue('owner-1');
   mocks.resolveOwnedSession.mockResolvedValue({ id: SESSION_ID, ownerId: 'owner-1' });
-  mocks.getSessionMaterial.mockResolvedValue(material);
+  mocks.getSessionMaterial.mockResolvedValue(material());
   mocks.getLinkedOwnerMaterial.mockResolvedValue(null);
 });
 describe('GET /api/materials/[id]',  () => {

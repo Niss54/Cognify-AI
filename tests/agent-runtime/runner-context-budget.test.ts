@@ -29,7 +29,7 @@ const mocks = vi.hoisted( () => ({
 }));
 vi.mock('node:crypto', async (importActual) => {
   const actual = await importActual<typeof import('node:crypto')>();
-  return { ...actual, randomUUID: mocks.randomUUID() };
+  return { ...actual, randomUUID: mocks.randomUUID };
 });
 vi.mock('@/lib/server/agent-runtime/store',  () => ({
   getAgentSessionStore: mocks.getAgentSessionStore,
@@ -241,7 +241,7 @@ async function seedTree(messages: AgentMessage[]): Promise<Session> {
 async function runOnce(tree: Session, store: FakeStore, meta: ClaimedAgentSession) {
   const seen = { views: [] as AgentMessage[][], options: [] as BuildAgentOptions[] };
   mocks.getAgentSessionStore.mockResolvedValue(store);
-  mocks.openEntryStorage.mockResolvedValue(tree.getStorage);
+  mocks.openEntryStorage.mockResolvedValue(tree.getStorage());
   mocks.buildAgent.mockImplementation((options: BuildAgentOptions) => {
     seen.options.push(options);
     return makePiLikeAgent(options, seen);
@@ -518,7 +518,7 @@ describe('runner context budget block',  () => {
       lease: { workerId: WORKER_ID },
     });
     mocks.getAgentSessionStore.mockResolvedValue(store);
-    mocks.openEntryStorage.mockResolvedValue(tree.getStorage);
+    mocks.openEntryStorage.mockResolvedValue(tree.getStorage());
     const error = vi.spyOn(console, 'error').mockImplementation( () => {});
     try {
       await runSession({ running: new Map(), shuttingDown: false }, meta);

@@ -187,7 +187,7 @@ describe('agent driver model',  () => {
     expect(resolved.reservedOutputTokens).toBe(8_192);
   });
   it('omits the unknown-model output limit even when compaction supplies its reservation', async  () => {
-    mocks.streamLLM.mockReturnValue(finishedStream);
+    mocks.streamLLM.mockReturnValue(finishedStream());
     const { createCallLlmStreamFn } = await import('@/lib/agent/runtime/stream-fn');
     const streamFn = createCallLlmStreamFn({
       languageModel: {} as never,
@@ -205,7 +205,7 @@ describe('agent driver model',  () => {
   it('sends the per-call summary cap for an unknown model when the stream is not uncapped', async  () => {
     // The runner's compaction summary stream: same connection, no catalog
     // output window, but it must honor pi's explicit summary maxTokens.
-    mocks.streamLLM.mockReturnValue(finishedStream);
+    mocks.streamLLM.mockReturnValue(finishedStream());
     const { createCallLlmStreamFn } = await import('@/lib/agent/runtime/stream-fn');
     const streamFn = createCallLlmStreamFn({
       languageModel: {} as never,
@@ -220,7 +220,7 @@ describe('agent driver model',  () => {
     expect(mocks.streamLLM.mock.calls[0]?.[0]?.maxOutputTokens).toBe(2_560);
   });
   it('keeps the catalog output limit on the wire for a known model', async  () => {
-    mocks.streamLLM.mockReturnValue(finishedStream);
+    mocks.streamLLM.mockReturnValue(finishedStream());
     const { createCallLlmStreamFn } = await import('@/lib/agent/runtime/stream-fn');
     const streamFn = createCallLlmStreamFn({
       languageModel: {} as never,

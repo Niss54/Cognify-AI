@@ -116,7 +116,7 @@ describe('video export queue preflight',  () => {
     expect(mocks.fetch.mock.calls[0][1].signal.aborted).toBe(true);
   });
   it('allows older services without admission state', async  () => {
-    mocks.fetch.mockResolvedValue(response);
+    mocks.fetch.mockResolvedValue(response());
     await show(true);
     expect(button('export.videoRenderMp4').disabled).toBe(false);
   });
