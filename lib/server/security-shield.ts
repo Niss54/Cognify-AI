@@ -165,7 +165,14 @@ export function resolveTrustedClientIp(
   headers: Headers,
   env: NodeJS.ProcessEnv = process.env,
 ): string | null {
-  if (env.TRUST_PROXY_HEADERS !== 'true') return null;
+  const isTrustedProxy =
+    env.TRUST_PROXY_HEADERS === 'true' ||
+    Boolean(env.RAILWAY_PUBLIC_DOMAIN?.trim()) ||
+    Boolean(env.RAILWAY_ENVIRONMENT?.trim()) ||
+    env.VERCEL === '1';
+  if (!isTrustedProxy) return null;
+  const cf = headers.get('cf-connecting-ip')?.trim();
+  if (cf && cf.length <= 64) return cf;
   const xff = headers.get('x-forwarded-for');
   if (xff) {
     const first = xff.split(',')[0]?.trim();

@@ -16,7 +16,7 @@ import { ModelSettingsInit } from '@/components/model-settings-init';
 import { StorageHealthNotice } from '@/components/storage-health-notice';
 import { PwaRegister } from '@/components/pwa-register';
 import { AccessCodeGuard } from '@/components/access-code-guard';
-import { WorkbenchShellExtensionsProvider } from '@/lib/workbench/shell-extensions';
+import { CognifyHostShellProvider } from '@/components/auth/CognifyHostShellProvider';
 import { loadLocaleResource } from '@/lib/i18n/load-resource';
 import { LOCALE_COOKIE, resolveRequestLocale } from '@/lib/i18n/resolve-locale';
 import { isExporterSdkEnabled } from '@/lib/config/feature-flags';
@@ -107,11 +107,11 @@ export default async function RootLayout({
                   deployment that adds rail entries, account menu items or an
                   account summary provides them here (see
                   `lib/workbench/shell-extensions.tsx`). */}
-              <WorkbenchShellExtensionsProvider>
+              <CognifyHostShellProvider>
                 <ExporterSdkProvider enabled={isExporterSdkEnabled()}>
                   <AccessCodeGuard>{children}</AccessCodeGuard>
                 </ExporterSdkProvider>
-              </WorkbenchShellExtensionsProvider>
+              </CognifyHostShellProvider>
               <Toaster position="top-center" />
               <PwaRegister />
               {/* After the Toaster: this one raises a toast on mount when

@@ -25,7 +25,7 @@ import type { UIMessage } from 'ai';
 import { useStageStore } from '@/lib/store';
 import { useCanvasStore } from '@/lib/store/canvas';
 import { useSettingsStore } from '@/lib/store/settings';
-import { useUserProfileStore } from '@/lib/store/user-profile';
+import { useUserProfileStore, effectiveUserBio } from '@/lib/store/user-profile';
 import { useAgentRegistry } from '@/lib/orchestration/registry/store';
 import { useI18n } from '@/lib/hooks/use-i18n';
 import { classroomChatUsable, loadModelCapabilities } from '@/lib/model-settings/capabilities';
@@ -1626,7 +1626,7 @@ export function useChatSessions(options: UseChatSessionsOptions = {}) {
             },
             userProfile: {
               nickname: userProfileState.nickname || undefined,
-              bio: userProfileState.bio || undefined,
+              bio: effectiveUserBio(userProfileState),
             },
             directorState: session.directorState,
           },
@@ -1804,7 +1804,7 @@ export function useChatSessions(options: UseChatSessionsOptions = {}) {
             },
             userProfile: {
               nickname: userProfileState.nickname || undefined,
-              bio: userProfileState.bio || undefined,
+              bio: effectiveUserBio(userProfileState),
             },
             directorState: existingSession?.directorState,
             ...(options.elementReference ? { elementReference: options.elementReference } : {}),
@@ -1917,7 +1917,7 @@ export function useChatSessions(options: UseChatSessionsOptions = {}) {
             },
             userProfile: {
               nickname: userProfileState.nickname || undefined,
-              bio: userProfileState.bio || undefined,
+              bio: effectiveUserBio(userProfileState),
             },
           },
           controller,

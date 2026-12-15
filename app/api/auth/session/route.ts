@@ -48,16 +48,37 @@ export async function GET(request: NextRequest) {
     }
   }
 
+  const { githubConfig, readGitHubSession } = await import('@/lib/server/identity/host/github');
+  const { judgeConfig, readJudgeSession } = await import('@/lib/server/identity/host/judge');
+  let github = null;
+  try {
+    github = githubConfig();
+  } catch {
+    github = null;
+  }
+  const judge = judgeConfig();
+  const githubSession = github
+    ? await readGitHubSession(github, request.cookies.get(github.cookie)?.value)
+    : null;
+  const judgeSession = judge
+    ? await readJudgeSession(judge, request.cookies.get(judge.cookie)?.value)
+    : null;
+
   return NextResponse.json(
     {
       googleEnabled: Boolean(google),
       googleLoginUrl: google ? `${google.origin}/api/auth/google` : null,
+      githubEnabled: Boolean(github),
+      githubLoginUrl: github ? `${github.origin}/api/auth/github` : null,
+      judgeEnabled: Boolean(judge),
       emailAuthEnabled,
       resendEnabled,
-      authenticated,
-      provider,
-      email,
-      ownerId,
+      authenticated: authenticated || Boolean(githubSession) || Boolean(judgeSession),
+      provider: githubSession ? 'github' : judgeSession ? 'judge' : provider,
+      email: githubSession?.email ?? judgeSession?.email ?? email,
+      name: githubSession?.name ?? judgeSession?.name ?? null,
+      avatarUrl: githubSession?.avatarUrl ?? null,
+      ownerId: githubSession?.ownerId ?? judgeSession?.ownerId ?? ownerId,
     },
     { headers },
   );

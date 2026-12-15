@@ -40,7 +40,7 @@ Next, a quiz removes the graph and tests transfer with water tanks. **Motion Lab
 
 - **Avoiding over-diagnosis:** A single wrong choice can come from misreading an axis or guessing. Motion Lab flags the higher-line pattern only when the stated rule and both predictions align, presenting evidence for teacher discussion rather than labeling a student.
 - **Cross-surface continuity:** Keeping one lesson consistent across playback, inline editing, PowerPoint export, and classroom archives exposed bundling and state-sync edge cases.
-- **Zero-friction judge access:** The full AI classroom runs on Railway/Neon with optional Google or email sign-in, while Motion Lab and `Rover-Race.html` run immediately without login or network calls.
+- **Zero-friction judge access:** The full AI classroom runs on Railway/Neon with optional Google, GitHub, Email OTP/Password, or saved Hackathon Judge Demo login (`judge@cognifier.in` / `CognifyJudge#2026`), while Motion Lab and `Rover-Race.html` run immediately without login or network calls.
 
 ## How we will evaluate learning
 

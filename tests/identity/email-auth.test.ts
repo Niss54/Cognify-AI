@@ -246,11 +246,16 @@ describe('/api/auth/email and /api/auth/session routes', () => {
     expect(json).toEqual({
       googleEnabled: false,
       googleLoginUrl: null,
+      githubEnabled: false,
+      githubLoginUrl: null,
+      judgeEnabled: false,
       emailAuthEnabled: true,
       resendEnabled: false,
       authenticated: false,
       provider: null,
       email: null,
+      name: null,
+      avatarUrl: null,
       ownerId: null,
     });
     expect(JSON.stringify(json)).not.toContain(SECRET);

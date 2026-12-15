@@ -1,24 +1,47 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
+import { createLogger } from '@/lib/logger';
 import {
   callNeonAuth,
   clearEmailAuthCookies,
   isNeonEmailAuthEnabled,
   readUpstreamNeonCookie,
+  signAccountEmailCookie,
 } from '@/lib/server/identity/host/neon-auth-client';
+import { googleConfig } from '@/lib/server/identity/host/google';
+import { githubConfig } from '@/lib/server/identity/host/github';
+import {
+  isJudgeDemoEmail,
+  judgeConfig,
+  JUDGE_SESSION_AGE,
+  signJudgeSession,
+  verifyJudgeDemoCredentials,
+} from '@/lib/server/identity/host/judge';
 import { sendTemplateEmail } from '@/lib/server/email/client';
 import { enrollUserForEmailAutomations } from '@/lib/server/email/automations';
 import { isResendConfigured } from '@/lib/server/email/config';
 import {
+  issueLinearAuthChallenge,
+  verifyLinearAuthChallenge,
+} from '@/lib/server/security-challenge';
+import {
   checkAccountLockout,
   clearAccountAuthFailures,
+  maskAccountForLog,
   recordAccountAuthFailure,
+  resolveTrustedClientIp,
 } from '@/lib/server/security-shield';
 
 export const runtime = 'nodejs';
 
+const log = createLogger('AuthEmail');
+
 const emailField = z.string().trim().email().max(254);
 const passwordField = z.string().min(8).max(128);
+const challengeFields = {
+  challengeToken: z.string().max(600).optional(),
+  challengeAnswer: z.union([z.string().max(32), z.number()]).optional(),
+};
 
 const actionSchema = z.discriminatedUnion('action', [
   z.object({
@@ -31,6 +54,7 @@ const actionSchema = z.discriminatedUnion('action', [
     action: z.literal('signin'),
     email: emailField,
     password: z.string().min(1).max(128),
+    ...challengeFields,
   }),
   z.object({ action: z.literal('signout') }),
   z.object({
@@ -42,6 +66,8 @@ const actionSchema = z.discriminatedUnion('action', [
     action: z.literal('verify-otp'),
     email: emailField,
     otp: z.string().trim().regex(/^\d{4,10}$/, 'Enter the numeric verification code.'),
+    type: z.enum(['sign-in', 'email-verification']).optional(),
+    ...challengeFields,
   }),
   z.object({
     action: z.literal('magic-link'),
@@ -66,6 +92,52 @@ const actionSchema = z.discriminatedUnion('action', [
 const rateBuckets = new Map<string, number[]>();
 const WINDOW_MS = 60_000;
 const MAX_ATTEMPTS = 15;
+
+// Per-email OTP throttling (25s resend cooldown + max 5 OTP sends per 15 min).
+const otpSendHistory = new Map<string, number[]>();
+const OTP_COOLDOWN_MS = 25_000;
+const OTP_BURST_WINDOW_MS = 15 * 60_000;
+const OTP_BURST_LIMIT = 5;
+
+// Track consecutive failures before requiring mathematical challenge verification.
+const challengeFailures = new Map<string, number>();
+const CHALLENGE_THRESHOLD = 3;
+
+function checkOtpSendThrottle(
+  emailKey: string,
+  now = Date.now(),
+): { allowed: true } | { allowed: false; retryAfterSeconds: number } {
+  const recent = (otpSendHistory.get(emailKey) ?? []).filter(
+    (ts) => now - ts < OTP_BURST_WINDOW_MS,
+  );
+  const latest = recent[recent.length - 1];
+  if (latest !== undefined && now - latest < OTP_COOLDOWN_MS) {
+    return {
+      allowed: false,
+      retryAfterSeconds: Math.max(1, Math.ceil((OTP_COOLDOWN_MS - (now - latest)) / 1000)),
+    };
+  }
+  if (recent.length >= OTP_BURST_LIMIT) {
+    const oldest = recent[0]!;
+    return {
+      allowed: false,
+      retryAfterSeconds: Math.max(1, Math.ceil((OTP_BURST_WINDOW_MS - (now - oldest)) / 1000)),
+    };
+  }
+  recent.push(now);
+  otpSendHistory.set(emailKey, recent);
+  return { allowed: true };
+}
+
+function recordChallengeFailure(key: string): number {
+  const next = (challengeFailures.get(key) ?? 0) + 1;
+  challengeFailures.set(key, next);
+  return next;
+}
+
+function clearChallengeFailure(key: string): void {
+  challengeFailures.delete(key);
+}
 
 function allowRequest(key: string): boolean {
   const now = Date.now();
@@ -105,18 +177,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: false, error: 'Cross-origin request rejected.' }, { status: 403, headers });
   }
 
-  if (!isNeonEmailAuthEnabled()) {
-    return NextResponse.json(
-      { ok: false, error: 'Email authentication is not configured yet.' },
-      { status: 503, headers },
-    );
-  }
-
-  const clientKey =
-    (process.env.TRUST_PROXY_HEADERS === 'true'
-      ? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
-        request.headers.get('x-real-ip')?.trim()
-      : null) || 'local';
+  const trustedIp = resolveTrustedClientIp(request.headers);
+  const clientKey = trustedIp || 'local';
 
   if (!allowRequest(clientKey)) {
     return NextResponse.json(
@@ -134,12 +196,40 @@ export async function POST(request: NextRequest) {
   const payload = parsed.data;
   const upstreamCookie = readUpstreamNeonCookie(request.headers.get('cookie'));
 
+  let google = null;
+  try {
+    google = googleConfig();
+  } catch {
+    google = null;
+  }
+  let github = null;
+  try {
+    github = githubConfig();
+  } catch {
+    github = null;
+  }
+  const judge = judgeConfig();
+
   if (payload.action === 'signout') {
-    await callNeonAuth('/sign-out', {
-      method: 'POST',
-      origin,
-      upstreamCookie,
-    }).catch(() => undefined);
+    const hasProviderSession = Boolean(
+      (google && request.cookies.has(google.cookie)) ||
+        (github && request.cookies.has(github.cookie)) ||
+        (judge && request.cookies.has(judge.cookie)) ||
+        upstreamCookie,
+    );
+    if (!isNeonEmailAuthEnabled() && !hasProviderSession) {
+      return NextResponse.json(
+        { ok: false, error: 'Email authentication is not configured yet.' },
+        { status: 503, headers },
+      );
+    }
+    if (isNeonEmailAuthEnabled()) {
+      await callNeonAuth('/sign-out', {
+        method: 'POST',
+        origin,
+        upstreamCookie,
+      }).catch(() => undefined);
+    }
     const response = NextResponse.json({ ok: true }, { headers });
     for (const c of clearEmailAuthCookies(origin)) {
       response.cookies.set(c.name, c.value, {
@@ -150,10 +240,37 @@ export async function POST(request: NextRequest) {
         maxAge: c.maxAge,
       });
     }
+    if (google) {
+      for (const name of [google.cookie, google.flow]) {
+        response.cookies.set(name, '', { ...google.options, maxAge: 0 });
+      }
+    }
+    if (github) {
+      for (const name of [github.cookie, github.flow]) {
+        response.cookies.set(name, '', { ...github.options, maxAge: 0 });
+      }
+    }
+    if (judge) {
+      response.cookies.set(judge.cookie, '', { ...judge.options, maxAge: 0 });
+    }
     return response;
   }
 
+  const allowJudgeSignin = payload.action === 'signin' && isJudgeDemoEmail(payload.email);
+  if (!isNeonEmailAuthEnabled() && !allowJudgeSignin) {
+    return NextResponse.json(
+      { ok: false, error: 'Email authentication is not configured yet.' },
+      { status: 503, headers },
+    );
+  }
+
   if (payload.action === 'signup') {
+    if (isJudgeDemoEmail(payload.email)) {
+      return NextResponse.json(
+        { ok: false, error: 'That email is reserved for hackathon judge demo sign-in.' },
+        { status: 400, headers },
+      );
+    }
     const result = await callNeonAuth('/sign-up/email', {
       method: 'POST',
       origin,
@@ -173,15 +290,45 @@ export async function POST(request: NextRequest) {
       name: payload.name,
       appUrl: origin,
     });
+    let welcomeSent = false;
     if (isResendConfigured()) {
-      void sendTemplateEmail('welcome', payload.email, {
+      const welcomeRes = await sendTemplateEmail('welcome', payload.email, {
         name: payload.name,
         method: 'Email & Password',
         appUrl: origin,
-      }).catch(() => undefined);
+      }).catch((err) => ({
+        ok: false as const,
+        reason: 'provider-error' as const,
+        message: err instanceof Error ? err.message : String(err),
+      }));
+      welcomeSent = welcomeRes.ok;
+      if (!welcomeRes.ok) {
+        log.warn('Welcome email failed after signup', {
+          reason: welcomeRes.reason,
+          message: welcomeRes.message,
+          recipient: maskAccountForLog(payload.email),
+        });
+      }
+    }
+    const requiresVerification = result.cookiesToSet.length === 0;
+    let verificationCodeSent = false;
+    if (requiresVerification) {
+      const otpRes = await callNeonAuth('/email-otp/send-verification-otp', {
+        method: 'POST',
+        origin,
+        body: { email: payload.email, type: 'email-verification' },
+      });
+      verificationCodeSent = otpRes.ok;
+      if (!otpRes.ok) {
+        log.warn('Verification OTP trigger after signup failed', {
+          status: otpRes.status,
+          error: otpRes.error,
+          recipient: maskAccountForLog(payload.email),
+        });
+      }
     }
     const response = NextResponse.json(
-      { ok: true, requiresVerification: result.cookiesToSet.length === 0 },
+      { ok: true, requiresVerification, welcomeSent, verificationCodeSent },
       { headers },
     );
     for (const c of result.cookiesToSet) {
@@ -197,7 +344,8 @@ export async function POST(request: NextRequest) {
   }
 
   if (payload.action === 'signin') {
-    const lockout = checkAccountLockout(payload.email);
+    const emailKey = payload.email.trim().toLowerCase();
+    const lockout = checkAccountLockout(emailKey);
     if (lockout.locked) {
       return NextResponse.json(
         {
@@ -207,6 +355,67 @@ export async function POST(request: NextRequest) {
         { status: 429, headers: { ...headers, 'Retry-After': String(lockout.retryAfterSeconds) } },
       );
     }
+
+    const challengeSubject = `${clientKey}:${emailKey}`;
+    if ((challengeFailures.get(challengeSubject) ?? 0) >= CHALLENGE_THRESHOLD) {
+      const okChallenge =
+        payload.challengeToken &&
+        payload.challengeAnswer !== undefined &&
+        verifyLinearAuthChallenge(payload.challengeToken, payload.challengeAnswer, challengeSubject);
+      if (!okChallenge) {
+        const challenge = issueLinearAuthChallenge(challengeSubject);
+        return NextResponse.json(
+          {
+            ok: false,
+            error: 'Complete the security verification equation to continue.',
+            challenge: { question: challenge.question, token: challenge.token },
+          },
+          { status: 403, headers },
+        );
+      }
+    }
+
+    if (isJudgeDemoEmail(emailKey)) {
+      if (!judge || !verifyJudgeDemoCredentials(emailKey, payload.password)) {
+        const fail = recordAccountAuthFailure(emailKey);
+        const failCount = recordChallengeFailure(challengeSubject);
+        const challenge =
+          failCount >= CHALLENGE_THRESHOLD ? issueLinearAuthChallenge(challengeSubject) : undefined;
+        return NextResponse.json(
+          {
+            ok: false,
+            error: 'Invalid judge credentials.',
+            ...(challenge ? { challenge: { question: challenge.question, token: challenge.token } } : {}),
+          },
+          {
+            status: fail.locked ? 429 : 401,
+            headers: fail.locked
+              ? { ...headers, 'Retry-After': String(fail.retryAfterSeconds) }
+              : headers,
+          },
+        );
+      }
+      clearAccountAuthFailures(emailKey);
+      clearChallengeFailure(challengeSubject);
+      const token = await signJudgeSession(judge);
+      const response = NextResponse.json({ ok: true, provider: 'judge' }, { headers });
+      response.cookies.set(judge.cookie, token, {
+        ...judge.options,
+        maxAge: JUDGE_SESSION_AGE,
+      });
+      const emailCookie = await signAccountEmailCookie(judge.email, origin);
+      if (emailCookie) {
+        response.cookies.set(emailCookie.name, emailCookie.value, {
+          httpOnly: emailCookie.httpOnly,
+          sameSite: emailCookie.sameSite,
+          secure: emailCookie.secure,
+          path: emailCookie.path,
+          maxAge: emailCookie.maxAge,
+        });
+      }
+      return response;
+    }
+
     const result = await callNeonAuth('/sign-in/email', {
       method: 'POST',
       origin,
@@ -218,16 +427,28 @@ export async function POST(request: NextRequest) {
       mintSessionCookies: true,
     });
     if (!result.ok) {
-      const fail = recordAccountAuthFailure(payload.email);
+      const fail = recordAccountAuthFailure(emailKey);
+      const failCount = recordChallengeFailure(challengeSubject);
+      const challenge =
+        !fail.locked && failCount >= CHALLENGE_THRESHOLD
+          ? issueLinearAuthChallenge(challengeSubject)
+          : undefined;
       if (fail.shouldNotifyOwner && isResendConfigured()) {
-        void sendTemplateEmail('signInAlert', payload.email, {
+        const alertRes = await sendTemplateEmail('signInAlert', payload.email, {
           method: 'Blocked repeated failed sign-in attempts',
           deviceSummary: request.headers.get('user-agent')?.slice(0, 120) || 'Unknown client',
           appUrl: origin,
-        }).catch(() => undefined);
+        }).catch(() => null);
+        if (alertRes && !alertRes.ok) {
+          log.warn('Sign-in alert email failed', { reason: alertRes.reason });
+        }
       }
       return NextResponse.json(
-        { ok: false, error: result.error },
+        {
+          ok: false,
+          error: result.error,
+          ...(challenge ? { challenge: { question: challenge.question, token: challenge.token } } : {}),
+        },
         {
           status: fail.locked ? 429 : result.status,
           headers: fail.locked
@@ -236,14 +457,21 @@ export async function POST(request: NextRequest) {
         },
       );
     }
-    clearAccountAuthFailures(payload.email);
+    clearAccountAuthFailures(emailKey);
+    clearChallengeFailure(challengeSubject);
     if (isResendConfigured()) {
       const ua = request.headers.get('user-agent')?.slice(0, 120) || 'Web browser';
-      void sendTemplateEmail('signInAlert', payload.email, {
+      const alertRes = await sendTemplateEmail('signInAlert', payload.email, {
         method: 'Email & Password',
         deviceSummary: ua,
         appUrl: origin,
-      }).catch(() => undefined);
+      }).catch(() => null);
+      if (alertRes && !alertRes.ok) {
+        log.warn('Sign-in notification email failed', {
+          reason: alertRes.reason,
+          recipient: maskAccountForLog(payload.email),
+        });
+      }
     }
     const response = NextResponse.json({ ok: true }, { headers });
     for (const c of result.cookiesToSet) {
@@ -259,6 +487,20 @@ export async function POST(request: NextRequest) {
   }
 
   if (payload.action === 'send-otp') {
+    const emailKey = payload.email.trim().toLowerCase();
+    const cooldown = checkOtpSendThrottle(emailKey);
+    if (!cooldown.allowed) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: `Please wait ${cooldown.retryAfterSeconds}s before requesting another code.`,
+        },
+        {
+          status: 429,
+          headers: { ...headers, 'Retry-After': String(cooldown.retryAfterSeconds) },
+        },
+      );
+    }
     const result = await callNeonAuth('/email-otp/send-verification-otp', {
       method: 'POST',
       origin,
@@ -271,7 +513,8 @@ export async function POST(request: NextRequest) {
   }
 
   if (payload.action === 'verify-otp') {
-    const lockout = checkAccountLockout(payload.email);
+    const emailKey = payload.email.trim().toLowerCase();
+    const lockout = checkAccountLockout(emailKey);
     if (lockout.locked) {
       return NextResponse.json(
         {
@@ -281,16 +524,55 @@ export async function POST(request: NextRequest) {
         { status: 429, headers: { ...headers, 'Retry-After': String(lockout.retryAfterSeconds) } },
       );
     }
-    const result = await callNeonAuth('/sign-in/email-otp', {
+    const challengeSubject = `${clientKey}:${emailKey}`;
+    if ((challengeFailures.get(challengeSubject) ?? 0) >= CHALLENGE_THRESHOLD) {
+      const okChallenge =
+        payload.challengeToken &&
+        payload.challengeAnswer !== undefined &&
+        verifyLinearAuthChallenge(payload.challengeToken, payload.challengeAnswer, challengeSubject);
+      if (!okChallenge) {
+        const challenge = issueLinearAuthChallenge(challengeSubject);
+        return NextResponse.json(
+          {
+            ok: false,
+            error: 'Complete the security verification equation to continue.',
+            challenge: { question: challenge.question, token: challenge.token },
+          },
+          { status: 403, headers },
+        );
+      }
+    }
+
+    const endpoint =
+      payload.type === 'email-verification' ? '/email-otp/verify-email' : '/sign-in/email-otp';
+    let result = await callNeonAuth(endpoint, {
       method: 'POST',
       origin,
       body: { email: payload.email, otp: payload.otp },
       mintSessionCookies: true,
     });
+    if (!result.ok && payload.type === undefined) {
+      const fallbackVerify = await callNeonAuth('/email-otp/verify-email', {
+        method: 'POST',
+        origin,
+        body: { email: payload.email, otp: payload.otp },
+        mintSessionCookies: true,
+      });
+      if (fallbackVerify.ok) result = fallbackVerify;
+    }
     if (!result.ok) {
-      const fail = recordAccountAuthFailure(payload.email);
+      const fail = recordAccountAuthFailure(emailKey);
+      const failCount = recordChallengeFailure(challengeSubject);
+      const challenge =
+        !fail.locked && failCount >= CHALLENGE_THRESHOLD
+          ? issueLinearAuthChallenge(challengeSubject)
+          : undefined;
       return NextResponse.json(
-        { ok: false, error: result.error },
+        {
+          ok: false,
+          error: result.error,
+          ...(challenge ? { challenge: { question: challenge.question, token: challenge.token } } : {}),
+        },
         {
           status: fail.locked ? 429 : result.status,
           headers: fail.locked
@@ -299,8 +581,23 @@ export async function POST(request: NextRequest) {
         },
       );
     }
-    clearAccountAuthFailures(payload.email);
-    const response = NextResponse.json({ ok: true }, { headers });
+    clearAccountAuthFailures(emailKey);
+    clearChallengeFailure(challengeSubject);
+    if (isResendConfigured()) {
+      const ua = request.headers.get('user-agent')?.slice(0, 120) || 'Web browser';
+      const alertRes = await sendTemplateEmail('signInAlert', payload.email, {
+        method: 'One-Time Code (OTP)',
+        deviceSummary: ua,
+        appUrl: origin,
+      }).catch(() => null);
+      if (alertRes && !alertRes.ok) {
+        log.warn('OTP sign-in notification email failed', { reason: alertRes.reason });
+      }
+    }
+    const response = NextResponse.json(
+      { ok: true, requiresSignIn: result.cookiesToSet.length === 0 },
+      { headers },
+    );
     for (const c of result.cookiesToSet) {
       response.cookies.set(c.name, c.value, {
         httpOnly: c.httpOnly,

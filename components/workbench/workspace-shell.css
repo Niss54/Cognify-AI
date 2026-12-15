@@ -1797,11 +1797,11 @@
 }
 .ws-account:hover,
 .ws-account[data-state='open'] {
-  background: rgba(124, 58, 237, 0.07);
+  background: rgba(15, 23, 42, 0.06);
 }
 .dark .ws-account:hover,
 .dark .ws-account[data-state='open'] {
-  background: rgba(167, 139, 250, 0.1);
+  background: rgba(255, 255, 255, 0.08);
 }
 .ws-account:focus-visible,
 .ws-account-mini:focus-visible {
@@ -1830,7 +1830,7 @@
   border-radius: 9999px;
 }
 .ws-account-mini[data-state='open'] {
-  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
 }
 .ws-account-signin {
   display: inline-flex;
@@ -1839,17 +1839,24 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 34px;
+  height: 36px;
   padding: 0 14px;
-  border-radius: 10px;
-  background: #7c3aed;
+  border-radius: 9999px;
+  background: #171717;
   color: #fff;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
-  box-shadow: 0 4px 12px -4px rgba(124, 58, 237, 0.6);
+  transition: background-color 150ms ease;
+}
+.dark .ws-account-signin {
+  background: #ffffff;
+  color: #171717;
 }
 .ws-account-signin:hover {
-  background: #6d28d9;
+  background: #2f2f2f;
+}
+.dark .ws-account-signin:hover {
+  background: #e5e5e5;
 }
 .ws-account-more {
   display: inline-flex;

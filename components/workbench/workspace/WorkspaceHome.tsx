@@ -1,39 +1,14 @@
 'use client';
-import { GoogleAccount } from '@/components/GoogleAccount';
-/**
- * The workspace's resting surface: the product lockup, the composer, and the
- * featured feed under it.
- *
- * The surface is one continuous column with a hinge in it. Lockup and composer
- * are centred in the first viewport with nothing beside them; the discover feed
- * follows, lifted just far enough that its section head and the top of its
- * first card row cross the fold. Packing the whole feed into the first screen
- * was an earlier round, and it made the front door of the product read as a
- * page with a search box at the top rather than as an invitation to type;
- * banishing it a full screen down was the round after that, and it made the
- * feed read as an unrelated second page. The overlap is the middle answer.
- *
- * It fills the main column only when nothing is open — a conversation or a
- * course takes its place, because a home page behind a working session is a
- * page nobody reads. Discovery runs in `discover-only` mode: folders, courses
- * and sessions are managed in the navigation tree, never twice on one screen.
- *
- * The hero is the CLASSIC home's hero, not a composed one: the horizontal
- * logo, the tagline and the GitHub link, sized for a column that is narrower
- * than a full page but not shrunk out of the page's weight class.
- *
- * Under the composer, a host may add a section of its own (a featured-course
- * strip, say) through `WorkbenchShellExtensions.homeSection`. Upstream has no
- * feed of other people's courses, so by default nothing follows the composer.
- */
 import { useEffect, useState } from 'react';
-import { FlaskConical, Github, Star } from 'lucide-react';
+import { FlaskConical, Github, GraduationCap, LogIn, SlidersHorizontal, Star } from 'lucide-react';
 import { useI18n } from '@/lib/hooks/use-i18n';
 import { useWorkbenchShellExtensions } from '@/lib/workbench/shell-extensions';
 import { COGNIFY_AI_GITHUB_URL } from '@/lib/workbench/shell-links';
 import { GITHUB_STARS_ENDPOINT, formatStarCount } from '@/lib/workbench/github-stars';
 import { useBrand, useIsDesktop } from '@/lib/brand/brand-context';
 import { ProLaunchPanel, type PromptSeed } from '@/components/workbench/ProLaunchPanel';
+import { useCognifyHostAuth } from '@/components/auth/CognifyHostShellProvider';
+import { roleLabelFor, useUserProfileStore } from '@/lib/store/user-profile';
 import type { CourseMentionSource } from '@/lib/workbench/course-mention';
 import type { MaterialSeed } from '@/components/workbench/compose-extras';
 export function WorkspaceHome({
@@ -69,6 +44,8 @@ export function WorkspaceHome({
   const brand = useBrand();
   const isDesktop = useIsDesktop();
   const { homeSection } = useWorkbenchShellExtensions();
+  const hostAuth = useCognifyHostAuth();
+  const classroomRole = useUserProfileStore((s) => s.classroomRole);
   const resolvedGithubUrl = githubUrl ?? COGNIFY_AI_GITHUB_URL;
   return (
     <main
@@ -76,6 +53,56 @@ export function WorkspaceHome({
       aria-label={t('workspace.homeAria')}
       className="ws-canvas relative flex min-w-0 flex-1 flex-col overflow-y-auto"
     >
+      {/* Top-right ChatGPT-style Auth & Classroom Role controls */}
+      {hostAuth ? (
+        <div
+          data-testid="pro-workspace-top-auth"
+          className="sticky top-0 z-20 flex items-center justify-end gap-2 px-4 pt-3 sm:px-6"
+        >
+          <button
+            type="button"
+            data-testid="home-role-pill"
+            onClick={hostAuth.openPersonalization}
+            className="hidden cursor-pointer items-center gap-1.5 rounded-full border border-black/10 bg-white/80 px-3 py-1.5 text-xs font-medium text-neutral-700 backdrop-blur transition hover:bg-neutral-100 dark:border-white/12 dark:bg-[#2a2a2a]/90 dark:text-neutral-200 dark:hover:bg-[#353535] sm:inline-flex"
+          >
+            <GraduationCap className="size-3.5" aria-hidden="true" />
+            <span>{roleLabelFor(classroomRole)} mode</span>
+          </button>
+
+          {hostAuth.session?.authenticated ? (
+            <button
+              type="button"
+              data-testid="home-profile-pill"
+              onClick={hostAuth.openProfileModal}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-black/10 bg-white/90 px-3.5 py-1.5 text-xs font-medium text-neutral-900 shadow-xs backdrop-blur transition hover:bg-neutral-100 dark:border-white/15 dark:bg-[#2f2f2f] dark:text-white dark:hover:bg-[#3a3a3a]"
+            >
+              <span className="max-w-[160px] truncate">
+                {hostAuth.session.name || hostAuth.session.email || 'Account'}
+              </span>
+            </button>
+          ) : (
+            <>
+              <button
+                type="button"
+                data-testid="home-login-pill"
+                onClick={() => hostAuth.openAuthModal('signin')}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-neutral-900 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-neutral-800 dark:bg-white dark:text-[#171717] dark:hover:bg-neutral-200"
+              >
+                <LogIn className="size-3.5 sm:hidden" aria-hidden="true" />
+                <span>Log in</span>
+              </button>
+              <button
+                type="button"
+                data-testid="home-signup-pill"
+                onClick={() => hostAuth.openAuthModal('signup')}
+                className="inline-flex cursor-pointer items-center rounded-full border border-black/15 bg-transparent px-4 py-1.5 text-xs font-medium text-neutral-800 transition hover:bg-black/5 dark:border-white/20 dark:text-white dark:hover:bg-white/10"
+              >
+                Sign up for free
+              </button>
+            </>
+          )}
+        </div>
+      ) : null}
       {/* One column, not two. The discover feed used to run to 1180px under a
           720px composer — 230px of extra card on each side, which is what made
           the page bottom-heavy however the hero was sized. The outer column is
@@ -145,6 +172,17 @@ export function WorkspaceHome({
                   <GitHubStarCount />
                 </a>
               ) : null}
+              {hostAuth ? (
+                <button
+                  type="button"
+                  data-testid="pro-workspace-hero-personalize"
+                  onClick={hostAuth.openPersonalization}
+                  className="ws-gh-pill cursor-pointer"
+                >
+                  <SlidersHorizontal className="size-3.5" aria-hidden="true" />
+                  <span>Role: {roleLabelFor(classroomRole)}</span>
+                </button>
+              ) : null}
             </div>
           </div>
 
@@ -183,7 +221,6 @@ export function WorkspaceHome({
           data-testid="pro-workspace-featured"
           className="ws-featured flex w-full flex-col items-center [&>div]:mt-0"
         >
-          <GoogleAccount placement="up" align="center" />
           {homeSection ? (
             <div className="w-full" data-testid="pro-workspace-host-section">
               {homeSection}

@@ -1,6 +1,8 @@
-name: Android verification
+name: Android verification & release
 on:
   push:
+    branches:
+      - main
     paths:
       - 'android/**'
       - '.github/workflows/android.yml'
@@ -10,7 +12,7 @@ on:
       - '.github/workflows/android.yml'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   debug:
     runs-on: ubuntu-latest
@@ -31,3 +33,38 @@ jobs:
           "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0"
       - run: bash gradlew --no-daemon :app:testDebugUnitTest :app:assembleDebug :app:lintDebug
         working-directory: android
+      - name: Prepare APK release metadata
+        id: meta
+        run: |
+          VERSION=$(grep -oP 'versionName\s*=\s*"\K[^"]+' android/app/build.gradle.kts)
+          APK_SRC="android/app/build/outputs/apk/debug/app-debug.apk"
+          APK_OUT="android/CognifyAI-v${VERSION}-debug.apk"
+          cp "$APK_SRC" "$APK_OUT"
+          SHA256=$(sha256sum "$APK_OUT" | awk '{print $1}')
+          BYTES=$(wc -c < "$APK_OUT")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "apk=$APK_OUT" >> "$GITHUB_OUTPUT"
+          echo "sha256=$SHA256" >> "$GITHUB_OUTPUT"
+          echo "bytes=$BYTES" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CognifyAI-v${{ steps.meta.outputs.version }}-debug-apk
+          path: ${{ steps.meta.outputs.apk }}
+      - name: Publish Android GitHub Release
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.meta.outputs.version }}-android
+          name: Cognify AI Android v${{ steps.meta.outputs.version }} (Built by NISS)
+          files: ${{ steps.meta.outputs.apk }}
+          body: |
+            ## Cognify AI — Android v${{ steps.meta.outputs.version }} (Debug Build)
+
+            Updated with ChatGPT-style light-black dark mode (`#212121`), unified pink-lavender hexagon launcher icon across all densities, strict TLS & offline Motion Lab / Rover Race bundled inside.
+
+            - **File:** `CognifyAI-v${{ steps.meta.outputs.version }}-debug.apk` (${{ steps.meta.outputs.bytes }} bytes)
+            - **SHA-256:** `${{ steps.meta.outputs.sha256 }}`
+            - **Target:** Android 16 (API 36) · **Min:** Android 8.0 (API 26)
+            - *Note for iOS / macOS users: iOS requires an Apple `.ipa` build signed via Xcode on macOS (`ios/` folder), not `.apk`.*
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

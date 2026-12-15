@@ -404,8 +404,12 @@ async function validateBootConfiguration(): Promise<void> {
   const { isNeonAuthConfigured, neonAuthMethod, resolveNeonAuthSettings } =
     await import('@/lib/server/identity/host/neon-auth');
   const { googleConfig, googleAuthMethod } = await import('@/lib/server/identity/host/google');
+  const { githubConfig, githubAuthMethod } = await import('@/lib/server/identity/host/github');
+  const { judgeConfig, judgeAuthMethod } = await import('@/lib/server/identity/host/judge');
   const google = googleConfig();
-  if (google || isNeonAuthConfigured()) {
+  const github = githubConfig();
+  const judge = judgeConfig();
+  if (google || github || judge || isNeonAuthConfigured()) {
     const {
       configureOwnerAuthentication,
       hasHostOwnerAuthentication,
@@ -425,11 +429,16 @@ async function validateBootConfiguration(): Promise<void> {
         singleRaw !== 'false' &&
         singleRaw !== '0';
       if (!(sharedSet && singleSet) && !singleInvalid) {
-        const methods = google ? [googleAuthMethod(google)] : [];
+        const methods = [];
+        if (google) methods.push(googleAuthMethod(google));
+        if (github) methods.push(githubAuthMethod(github));
+        if (judge) methods.push(judgeAuthMethod(judge));
         if (isNeonAuthConfigured()) methods.push(neonAuthMethod());
         if (sharedSet) methods.push(sharedTeamAuthMethod());
         else if (singleSet) methods.push(singleUserAuthMethod());
-        configureOwnerAuthentication({ methods });
+        if (methods.length > 0) {
+          configureOwnerAuthentication({ methods });
+        }
       }
     }
   }
