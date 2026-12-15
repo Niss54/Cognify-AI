@@ -220,7 +220,7 @@ export function OutlinesEditor({
       className={cn(
         'relative overflow-hidden rounded-3xl border border-border/40',
         'bg-white/85 shadow-[0_30px_80px_-30px_rgba(15,23,42,0.25)] backdrop-blur-xl',
-        'dark:border-white/5 dark:bg-slate-950/70 dark:shadow-[0_30px_80px_-30px_rgba(0,0,0,0.6)]',
+        'dark:border-white/5 dark:bg-[#171717]/70 dark:shadow-[0_30px_80px_-30px_rgba(0,0,0,0.6)]',
       )}
     >
       {/* Soft gradient wash */}
@@ -499,8 +499,8 @@ function SceneRow({
       }}
       className={cn(
         'group/scene relative rounded-2xl px-3 py-3.5 transition-colors md:px-4',
-        'hover:bg-slate-50/60 dark:hover:bg-slate-800/30',
-        'focus-within:bg-slate-50/80 dark:focus-within:bg-slate-800/40',
+        'hover:bg-slate-50/60 dark:hover:bg-[#2f2f2f]/30',
+        'focus-within:bg-slate-50/80 dark:focus-within:bg-[#2f2f2f]/40',
         isDragging && 'opacity-40',
         isDragTarget && 'bg-blue-500/[0.04] ring-1 ring-blue-400/40',
       )}

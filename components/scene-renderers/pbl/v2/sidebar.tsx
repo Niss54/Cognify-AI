@@ -135,7 +135,7 @@ export function PBLV2Sidebar({
   );
   return (
     <aside className="flex h-full flex-col overflow-hidden">
-      <header className="border-b border-cyan-100/[0.12] bg-[#1a2746]/86 px-4 py-3 shadow-[inset_0_-1px_0_rgba(125,211,252,0.05)]">
+      <header className="border-b border-white/10 bg-[#171717]/95 px-4 py-3 shadow-[inset_0_-1px_0_rgba(255,255,255,0.04)]">
         <h2 className="line-clamp-1 text-sm font-semibold tracking-tight text-white">
           {t('pbl.v2.sidebar.title')}
         </h2>

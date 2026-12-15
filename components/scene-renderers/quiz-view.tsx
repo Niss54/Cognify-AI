@@ -163,8 +163,8 @@ function QuizCover({
         transition={{ delay: 0.1 }}
         className="text-center z-10"
       >
-        <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100">{t('quiz.title')}</h3>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{t('quiz.subtitle')}</p>
+        <h3 className="text-xl font-bold text-gray-800 dark:text-neutral-100">{t('quiz.title')}</h3>
+        <p className="text-sm text-gray-500 dark:text-neutral-400 mt-1">{t('quiz.subtitle')}</p>
       </motion.div>
 
       <motion.div
@@ -173,7 +173,7 @@ function QuizCover({
         transition={{ delay: 0.2 }}
         className="flex gap-5 text-sm z-10"
       >
-        <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
+        <div className="flex items-center gap-2 text-gray-500 dark:text-neutral-400">
           <div className="w-7 h-7 rounded-lg bg-violet-50 dark:bg-violet-900/30 flex items-center justify-center">
             <BookOpenText className="w-3.5 h-3.5 text-violet-500" />
           </div>
@@ -181,7 +181,7 @@ function QuizCover({
             {questionCount} {t('quiz.questionsCount')}
           </span>
         </div>
-        <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
+        <div className="flex items-center gap-2 text-gray-500 dark:text-neutral-400">
           <div className="w-7 h-7 rounded-lg bg-violet-50 dark:bg-violet-900/30 flex items-center justify-center">
             <PieChart className="w-3.5 h-3.5 text-violet-500" />
           </div>
@@ -239,7 +239,7 @@ function SingleChoiceQuestion({
                 // Default state
                 !isReview &&
                   !selected &&
-                  'border-gray-200 dark:border-gray-600 hover:border-violet-200 dark:hover:border-violet-700 hover:bg-violet-50/50 dark:hover:bg-violet-900/30',
+                  'border-gray-200 dark:border-neutral-600 hover:border-violet-200 dark:hover:border-violet-700 hover:bg-violet-50/50 dark:hover:bg-violet-900/30',
                 !isReview &&
                   selected &&
                   'border-violet-400 bg-violet-50 dark:bg-violet-900/30 ring-1 ring-violet-200 dark:ring-violet-700',
@@ -254,7 +254,7 @@ function SingleChoiceQuestion({
                 isReview &&
                   !isCorrectOpt &&
                   !selected &&
-                  'border-gray-100 dark:border-gray-700 opacity-60',
+                  'border-gray-100 dark:border-neutral-700 opacity-60',
                 disabled && !isReview && 'cursor-default',
               )}
             >
@@ -263,14 +263,14 @@ function SingleChoiceQuestion({
                   'w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-colors',
                   !isReview &&
                     !selected &&
-                    'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400',
+                    'bg-gray-100 dark:bg-[#3a3a3a] text-gray-500 dark:text-neutral-400',
                   !isReview && selected && 'bg-violet-500 text-white',
                   isReview && isCorrectOpt && 'bg-emerald-500 text-white',
                   isReview && isWrong && !isCorrectOpt && 'bg-red-400 text-white',
                   isReview &&
                     !isCorrectOpt &&
                     !selected &&
-                    'bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500',
+                    'bg-gray-100 dark:bg-[#3a3a3a] text-gray-400 dark:text-neutral-500',
                 )}
               >
                 {opt.value}
@@ -278,7 +278,7 @@ function SingleChoiceQuestion({
               <span
                 className={cn(
                   'flex-1',
-                  isReview && !isCorrectOpt && !selected && 'text-gray-400 dark:text-gray-500',
+                  isReview && !isCorrectOpt && !selected && 'text-gray-400 dark:text-neutral-500',
                 )}
               >
                 <QuizMathText text={opt.label} />
@@ -325,7 +325,7 @@ function MultipleChoiceQuestion({
   return (
     <QuestionCard question={question} index={index} result={result}>
       {!isReview && (
-        <p className="text-xs text-gray-400 dark:text-gray-500 mb-2">
+        <p className="text-xs text-gray-400 dark:text-neutral-500 mb-2">
           {t('quiz.multipleChoiceHint')}
         </p>
       )}
@@ -343,7 +343,7 @@ function MultipleChoiceQuestion({
                 'flex items-center gap-3 px-4 py-3 rounded-xl border text-left transition-all text-sm',
                 !isReview &&
                   !isSelected &&
-                  'border-gray-200 dark:border-gray-600 hover:border-violet-200 dark:hover:border-violet-700 hover:bg-violet-50/50 dark:hover:bg-violet-900/30',
+                  'border-gray-200 dark:border-neutral-600 hover:border-violet-200 dark:hover:border-violet-700 hover:bg-violet-50/50 dark:hover:bg-violet-900/30',
                 !isReview &&
                   isSelected &&
                   'border-violet-400 bg-violet-50 dark:bg-violet-900/30 ring-1 ring-violet-200 dark:ring-violet-700',
@@ -354,7 +354,7 @@ function MultipleChoiceQuestion({
                 isReview &&
                   !isCorrectOpt &&
                   !isSelected &&
-                  'border-gray-100 dark:border-gray-700 opacity-60',
+                  'border-gray-100 dark:border-neutral-700 opacity-60',
                 disabled && !isReview && 'cursor-default',
               )}
             >
@@ -363,14 +363,14 @@ function MultipleChoiceQuestion({
                   'w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 transition-colors',
                   !isReview &&
                     !isSelected &&
-                    'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400',
+                    'bg-gray-100 dark:bg-[#3a3a3a] text-gray-500 dark:text-neutral-400',
                   !isReview && isSelected && 'bg-violet-500 text-white',
                   isReview && isCorrectOpt && 'bg-emerald-500 text-white',
                   isReview && isWrong && 'bg-red-400 text-white',
                   isReview &&
                     !isCorrectOpt &&
                     !isSelected &&
-                    'bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500',
+                    'bg-gray-100 dark:bg-[#3a3a3a] text-gray-400 dark:text-neutral-500',
                 )}
               >
                 {!isReview && isSelected ? <Check className="w-3.5 h-3.5" /> : opt.value}
@@ -378,7 +378,7 @@ function MultipleChoiceQuestion({
               <span
                 className={cn(
                   'flex-1',
-                  isReview && !isCorrectOpt && !isSelected && 'text-gray-400 dark:text-gray-500',
+                  isReview && !isCorrectOpt && !isSelected && 'text-gray-400 dark:text-neutral-500',
                 )}
               >
                 <QuizMathText text={opt.label} />
@@ -425,7 +425,7 @@ function ShortAnswerQuestion({
             onChange={(e) => onChange(e.target.value)}
             disabled={disabled}
             placeholder={t('quiz.inputPlaceholder')}
-            className="w-full min-h-[100px] p-3 pb-10 rounded-xl border border-gray-200 dark:border-gray-600 text-sm resize-none focus:outline-none focus:border-violet-300 dark:focus:border-violet-600 focus:ring-2 focus:ring-violet-100 dark:focus:ring-violet-900/50 transition-all disabled:bg-gray-50 dark:disabled:bg-gray-800 disabled:text-gray-500 dark:bg-gray-800/50 dark:text-gray-200 dark:placeholder:text-gray-500"
+            className="w-full min-h-[100px] p-3 pb-10 rounded-xl border border-gray-200 dark:border-neutral-600 text-sm resize-none focus:outline-none focus:border-violet-300 dark:focus:border-violet-600 focus:ring-2 focus:ring-violet-100 dark:focus:ring-violet-900/50 transition-all disabled:bg-gray-50 dark:disabled:bg-[#2f2f2f] disabled:text-gray-500 dark:bg-[#2f2f2f]/50 dark:text-neutral-200 dark:placeholder:text-neutral-500"
           />
           <SpeechButton
             size="sm"
@@ -436,18 +436,18 @@ function ShortAnswerQuestion({
               onChange(cur + (cur ? ' ' : '') + text);
             }}
           />
-          <span className="absolute bottom-3 right-3 text-xs text-gray-300 dark:text-gray-600">
+          <span className="absolute bottom-3 right-3 text-xs text-gray-300 dark:text-neutral-600">
             {(value ?? '').length} {t('quiz.charCount')}
           </span>
         </div>
       ) : (
         <div className="space-y-3">
-          <div className="p-3 rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-700 text-sm text-gray-700 dark:text-gray-300">
-            <p className="text-xs text-gray-400 dark:text-gray-500 mb-1">{t('quiz.yourAnswer')}</p>
+          <div className="p-3 rounded-xl bg-gray-50 dark:bg-[#2f2f2f]/50 border border-gray-100 dark:border-neutral-700 text-sm text-gray-700 dark:text-neutral-300">
+            <p className="text-xs text-gray-400 dark:text-neutral-500 mb-1">{t('quiz.yourAnswer')}</p>
             {value ? (
               <QuizMathText text={value} />
             ) : (
-              <span className="text-gray-400 dark:text-gray-500 italic">
+              <span className="text-gray-400 dark:text-neutral-500 italic">
                 {t('quiz.notAnswered')}
               </span>
             )}
@@ -494,8 +494,8 @@ function QuestionCard({
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.05 }}
       className={cn(
-        'bg-white dark:bg-gray-800 rounded-2xl border p-5 relative overflow-hidden',
-        !isReview && 'border-gray-150 dark:border-gray-700 shadow-sm',
+        'bg-white dark:bg-[#2f2f2f] rounded-2xl border p-5 relative overflow-hidden',
+        !isReview && 'border-gray-150 dark:border-neutral-700 shadow-sm',
         isReview &&
           result.status === 'correct' &&
           'border-emerald-200 dark:border-emerald-800 shadow-sm shadow-emerald-50 dark:shadow-emerald-900/20',
@@ -533,7 +533,7 @@ function QuestionCard({
             {index + 1}
           </span>
           <div>
-            <div className="text-sm font-medium text-gray-800 dark:text-gray-100 leading-relaxed">
+            <div className="text-sm font-medium text-gray-800 dark:text-neutral-100 leading-relaxed">
               <QuizMathText text={question.question} allowDisplayMode />
             </div>
             <p className="text-xs text-gray-400 mt-0.5">
@@ -826,7 +826,7 @@ export function QuizView({ questions, sceneId, stageId }: QuizViewProps) {
   }, [results]);
   if (runtimeGate.status === 'error') {
     return (
-      <div className="flex h-full w-full items-center justify-center bg-gray-50 dark:bg-gray-900">
+      <div className="flex h-full w-full items-center justify-center bg-gray-50 dark:bg-[#212121]">
         <button
           type="button"
           onClick={ () => setHydrationVersion((version) => version + 1)}
@@ -840,13 +840,13 @@ export function QuizView({ questions, sceneId, stageId }: QuizViewProps) {
   }
   if (!isQuizRuntimeReady(runtimeGate)) {
     return (
-      <div className="flex h-full w-full items-center justify-center bg-gray-50 dark:bg-gray-900">
+      <div className="flex h-full w-full items-center justify-center bg-gray-50 dark:bg-[#212121]">
         <Loader2 className="h-6 w-6 animate-spin text-gray-400" />
       </div>
     );
   }
   return (
-    <div className="w-full h-full bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-900 overflow-hidden flex flex-col">
+    <div className="w-full h-full bg-gradient-to-b from-gray-50 to-white dark:from-[#212121] dark:to-[#212121] overflow-hidden flex flex-col">
       <AnimatePresence mode="wait">
         {phase === 'not_started' && (
           <motion.div
@@ -873,10 +873,10 @@ export function QuizView({ questions, sceneId, stageId }: QuizViewProps) {
             className="flex-1 flex flex-col min-h-0"
           >
             {/* Header bar */}
-            <div className="flex items-center justify-between px-6 py-3 border-b border-gray-100 dark:border-gray-700 bg-white/80 dark:bg-gray-900/80 backdrop-blur shrink-0">
+            <div className="flex items-center justify-between px-6 py-3 border-b border-gray-100 dark:border-neutral-700 bg-white/80 dark:bg-[#212121]/80 backdrop-blur shrink-0">
               <div className="flex items-center gap-2">
                 <PieChart className="w-4 h-4 text-violet-500" />
-                <span className="text-sm font-semibold text-gray-700 dark:text-gray-200">
+                <span className="text-sm font-semibold text-gray-700 dark:text-neutral-200">
                   {t('quiz.answering')}
                 </span>
                 <span className="text-xs text-gray-400 ml-1">
@@ -898,7 +898,7 @@ export function QuizView({ questions, sceneId, stageId }: QuizViewProps) {
                   'px-4 py-1.5 rounded-lg text-xs font-medium transition-all',
                   allAnswered
                     ? 'bg-gradient-to-r from-violet-500 to-purple-500 text-white shadow-sm hover:shadow-md hover:shadow-violet-200/50 dark:hover:shadow-violet-900/50 active:scale-[0.97]'
-                    : 'bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500 cursor-not-allowed',
+                    : 'bg-gray-100 dark:bg-[#3a3a3a] text-gray-400 dark:text-neutral-500 cursor-not-allowed',
                 )}
               >
                 {t('quiz.submitAnswers')}
@@ -959,7 +959,7 @@ export function QuizView({ questions, sceneId, stageId }: QuizViewProps) {
               <Loader2 className="w-10 h-10 text-violet-500" />
             </motion.div>
             <div className="text-center">
-              <p className="text-base font-semibold text-gray-700 dark:text-gray-200">
+              <p className="text-base font-semibold text-gray-700 dark:text-neutral-200">
                 {t('quiz.aiGrading')}
               </p>
               <p className="text-sm text-gray-400 mt-1">{t('quiz.aiGradingWait')}</p>
@@ -989,10 +989,10 @@ export function QuizView({ questions, sceneId, stageId }: QuizViewProps) {
             className="flex-1 flex flex-col min-h-0"
           >
             {/* Header bar */}
-            <div className="flex items-center justify-between px-6 py-3 border-b border-gray-100 dark:border-gray-700 bg-white/80 dark:bg-gray-900/80 backdrop-blur shrink-0">
+            <div className="flex items-center justify-between px-6 py-3 border-b border-gray-100 dark:border-neutral-700 bg-white/80 dark:bg-[#212121]/80 backdrop-blur shrink-0">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                <span className="text-sm font-semibold text-gray-700 dark:text-gray-200">
+                <span className="text-sm font-semibold text-gray-700 dark:text-neutral-200">
                   {t('quiz.quizReport')}
                 </span>
               </div>
@@ -1000,7 +1000,7 @@ export function QuizView({ questions, sceneId, stageId }: QuizViewProps) {
                 type="button"
                 onClick={ () => void handleRetry()}
                 disabled={retrying}
-                className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400 hover:text-violet-600 dark:hover:text-violet-400 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-neutral-400 hover:text-violet-600 dark:hover:text-violet-400 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 {t('quiz.retry')}

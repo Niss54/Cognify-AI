@@ -187,7 +187,7 @@ export function ScenarioStage({ project }: Props) {
           onClick={ () => setExpanded((v) => !v)}
           className={cn(
             'flex w-full items-center gap-2.5 px-3 py-2 text-left transition-colors',
-            'bg-[#101b32]/90 hover:bg-[#16233f]/90',
+            'bg-[#212121]/90 hover:bg-[#2f2f2f]/95',
           )}
         >
           <span

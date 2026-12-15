@@ -143,7 +143,7 @@ function CollapsedBubblePill({
             ? 'bg-violet-50/80 dark:bg-violet-950/70 border-violet-200/70 dark:border-violet-800/60'
             : bubble.role === 'agent'
               ? 'bg-blue-50/80 dark:bg-blue-950/70 border-blue-200/70 dark:border-blue-800/60'
-              : 'bg-white/80 dark:bg-gray-900/85 border-gray-200/70 dark:border-gray-700/70',
+              : 'bg-white/80 dark:bg-[#212121]/85 border-gray-200/70 dark:border-neutral-700/70',
         )}
       >
         <div
@@ -158,10 +158,10 @@ function CollapsedBubblePill({
         >
           <AvatarDisplay src={bubble.avatar} alt={bubble.name} />
         </div>
-        <span className="text-xs font-medium text-gray-700 dark:text-gray-200 truncate max-w-[120px]">
+        <span className="text-xs font-medium text-gray-700 dark:text-neutral-200 truncate max-w-[120px]">
           {bubble.name}
         </span>
-        <ChevronUp className="w-3 h-3 text-gray-400 dark:text-gray-500 shrink-0" />
+        <ChevronUp className="w-3 h-3 text-gray-400 dark:text-neutral-500 shrink-0" />
       </div>
       {onPlayPause && (
         <div
@@ -176,13 +176,13 @@ function CollapsedBubblePill({
               ? 'bg-violet-50/80 dark:bg-violet-950/70 border-violet-200/70 dark:border-violet-800/60 hover:bg-violet-100 dark:hover:bg-violet-900/70'
               : bubble.role === 'agent'
                 ? 'bg-blue-50/80 dark:bg-blue-950/70 border-blue-200/70 dark:border-blue-800/60 hover:bg-blue-100 dark:hover:bg-blue-900/70'
-                : 'bg-white/80 dark:bg-gray-900/85 border-gray-200/70 dark:border-gray-700/70 hover:bg-gray-100 dark:hover:bg-gray-800/70',
+                : 'bg-white/80 dark:bg-[#212121]/85 border-gray-200/70 dark:border-neutral-700/70 hover:bg-gray-100 dark:hover:bg-[#2f2f2f]/70',
           )}
         >
           {isPaused ? (
-            <Play className="w-3.5 h-3.5 text-gray-500 dark:text-gray-400 ml-0.5" />
+            <Play className="w-3.5 h-3.5 text-gray-500 dark:text-neutral-400 ml-0.5" />
           ) : (
-            <Pause className="w-3.5 h-3.5 text-gray-500 dark:text-gray-400" />
+            <Pause className="w-3.5 h-3.5 text-gray-500 dark:text-neutral-400" />
           )}
         </div>
       )}
@@ -251,7 +251,7 @@ export function PresentationBubbleCard({
           ? 'bg-violet-50/60 dark:bg-violet-950/55 border-violet-200/70 dark:border-violet-800/60'
           : bubble.role === 'agent'
             ? 'bg-blue-50/60 dark:bg-blue-950/55 border-blue-200/70 dark:border-blue-800/60'
-            : 'bg-white/62 dark:bg-gray-900/82 border-gray-200/70 dark:border-gray-700/70',
+            : 'bg-white/62 dark:bg-[#212121]/82 border-gray-200/70 dark:border-neutral-700/70',
       )}
     >
       <div className="flex items-center gap-3 px-4 pt-3 pb-2">
@@ -287,14 +287,14 @@ export function PresentationBubbleCard({
                   : t('settings.agentRoles.teacher')}
           </div>
           <div className="flex items-center gap-1.5">
-            <div className="text-sm font-medium text-gray-900 dark:text-gray-100 truncate">
+            <div className="text-sm font-medium text-gray-900 dark:text-neutral-100 truncate">
               {bubble.name}
             </div>
             {audioIndicatorState === 'generating' && (
               <Loader2 className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400 animate-spin" />
             )}
             {audioIndicatorState === 'playing' && (
-              <Volume2 className="w-3.5 h-3.5 text-gray-500 dark:text-gray-400" />
+              <Volume2 className="w-3.5 h-3.5 text-gray-500 dark:text-neutral-400" />
             )}
           </div>
         </div>
@@ -309,7 +309,7 @@ export function PresentationBubbleCard({
               onDock();
             }}
             className={cn(
-              'absolute top-2 p-1.5 rounded-full text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100/80 dark:hover:bg-gray-800/80 transition-colors duration-200 cursor-pointer z-10',
+              'absolute top-2 p-1.5 rounded-full text-gray-400 dark:text-neutral-500 hover:text-gray-600 dark:hover:text-neutral-300 hover:bg-gray-100/80 dark:hover:bg-[#2f2f2f]/80 transition-colors duration-200 cursor-pointer z-10',
               onCollapse
                 ? onExpand
                   ? 'right-[4.75rem]'
@@ -331,7 +331,7 @@ export function PresentationBubbleCard({
               onExpand();
             }}
             className={cn(
-              'absolute top-2 p-1.5 rounded-full text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100/80 dark:hover:bg-gray-800/80 transition-colors duration-200 cursor-pointer z-10',
+              'absolute top-2 p-1.5 rounded-full text-gray-400 dark:text-neutral-500 hover:text-gray-600 dark:hover:text-neutral-300 hover:bg-gray-100/80 dark:hover:bg-[#2f2f2f]/80 transition-colors duration-200 cursor-pointer z-10',
               onCollapse ? 'right-9' : 'right-2',
             )}
           >
@@ -346,7 +346,7 @@ export function PresentationBubbleCard({
               e.stopPropagation();
               onCollapse();
             }}
-            className="absolute top-2 right-2 p-1.5 rounded-full text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100/80 dark:hover:bg-gray-800/80 transition-colors duration-200 cursor-pointer z-10"
+            className="absolute top-2 right-2 p-1.5 rounded-full text-gray-400 dark:text-neutral-500 hover:text-gray-600 dark:hover:text-neutral-300 hover:bg-gray-100/80 dark:hover:bg-[#2f2f2f]/80 transition-colors duration-200 cursor-pointer z-10"
           >
             <ChevronDown className="w-4 h-4" />
           </div>
@@ -403,7 +403,7 @@ export function PresentationBubbleCard({
         ) : content ? (
           content
         ) : (
-          <p className="text-[15px] leading-relaxed whitespace-pre-wrap break-words text-gray-800 dark:text-gray-100">
+          <p className="text-[15px] leading-relaxed whitespace-pre-wrap break-words text-gray-800 dark:text-neutral-100">
             {bubble.text}
             {bubble.isTopicPending && (
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-red-500 ml-1 align-middle" />
@@ -427,9 +427,9 @@ export function PresentationBubbleCard({
                   e.stopPropagation();
                   onClick?.();
                 }}
-                className="absolute right-2.5 bottom-2.5 z-20 p-1.5 rounded-full bg-white/40 dark:bg-gray-800/40 backdrop-blur-sm group-hover/bubble:bg-purple-100 dark:group-hover/bubble:bg-purple-900/50 transition-all duration-300 cursor-pointer"
+                className="absolute right-2.5 bottom-2.5 z-20 p-1.5 rounded-full bg-white/40 dark:bg-[#2f2f2f]/40 backdrop-blur-sm group-hover/bubble:bg-purple-100 dark:group-hover/bubble:bg-purple-900/50 transition-all duration-300 cursor-pointer"
               >
-                <Play className="w-3.5 h-3.5 text-gray-400 dark:text-gray-500 group-hover/bubble:text-purple-600 dark:group-hover/bubble:text-purple-400 ml-0.5" />
+                <Play className="w-3.5 h-3.5 text-gray-400 dark:text-neutral-500 group-hover/bubble:text-purple-600 dark:group-hover/bubble:text-purple-400 ml-0.5" />
               </div>
             );
           }
@@ -440,9 +440,9 @@ export function PresentationBubbleCard({
                   e.stopPropagation();
                   onClick?.();
                 }}
-                className="absolute right-2.5 bottom-2.5 z-20 p-1.5 rounded-full bg-white/40 dark:bg-gray-800/40 backdrop-blur-sm group-hover/bubble:bg-purple-100 dark:group-hover/bubble:bg-purple-900/50 transition-all duration-300 cursor-pointer"
+                className="absolute right-2.5 bottom-2.5 z-20 p-1.5 rounded-full bg-white/40 dark:bg-[#2f2f2f]/40 backdrop-blur-sm group-hover/bubble:bg-purple-100 dark:group-hover/bubble:bg-purple-900/50 transition-all duration-300 cursor-pointer"
               >
-                <Repeat className="w-3.5 h-3.5 text-gray-400 dark:text-gray-500 group-hover/bubble:text-purple-600 dark:group-hover/bubble:text-purple-400" />
+                <Repeat className="w-3.5 h-3.5 text-gray-400 dark:text-neutral-500 group-hover/bubble:text-purple-600 dark:group-hover/bubble:text-purple-400" />
               </div>
             );
           }
@@ -453,7 +453,7 @@ export function PresentationBubbleCard({
                 e.stopPropagation();
                 onClick?.();
               }}
-              className="absolute right-2.5 bottom-2.5 z-20 p-1.5 rounded-full bg-white/40 dark:bg-gray-800/40 backdrop-blur-sm group-hover/bubble:bg-purple-100 dark:group-hover/bubble:bg-purple-900/50 transition-all duration-300 cursor-pointer"
+              className="absolute right-2.5 bottom-2.5 z-20 p-1.5 rounded-full bg-white/40 dark:bg-[#2f2f2f]/40 backdrop-blur-sm group-hover/bubble:bg-purple-100 dark:group-hover/bubble:bg-purple-900/50 transition-all duration-300 cursor-pointer"
             >
               {isPaused ? (
                 <Play className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400 group-hover/bubble:text-purple-600 dark:group-hover/bubble:text-purple-400 ml-0.5" />

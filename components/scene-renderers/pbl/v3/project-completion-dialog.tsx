@@ -98,7 +98,7 @@ export function ProjectCompletionDialog({
       <Dialog.Portal container={root.current}>
         <Dialog.Overlay
           ref={overlay}
-          className="pbl-completion-overlay absolute inset-0 z-[60] bg-slate-950/45 backdrop-blur-[3px] motion-safe:animate-in motion-safe:fade-in"
+          className="pbl-completion-overlay absolute inset-0 z-[60] bg-black/55 backdrop-blur-[3px] motion-safe:animate-in motion-safe:fade-in"
         />
         <Dialog.Content
           key={fullscreen ? 'native' : 'page'}

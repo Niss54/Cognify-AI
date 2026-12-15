@@ -88,7 +88,7 @@ export function SceneSidebar({
                 'group relative rounded-lg transition-all duration-200 cursor-pointer flex flex-col gap-1 p-1.5',
                 isActive
                   ? 'bg-purple-50 dark:bg-purple-900/20 ring-1 ring-purple-200 dark:ring-purple-700'
-                  : 'hover:bg-gray-50/80 dark:hover:bg-gray-800/50',
+                  : 'hover:bg-gray-50/80 dark:hover:bg-[#2f2f2f]/50',
               )}
             >
               {/* Scene Header */}
@@ -99,7 +99,7 @@ export function SceneSidebar({
                       'text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center shrink-0',
                       isActive
                         ? 'bg-purple-600 dark:bg-purple-500 text-white shadow-sm shadow-purple-500/30'
-                        : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400',
+                        : 'bg-gray-100 dark:bg-[#3a3a3a] text-gray-500 dark:text-neutral-400',
                     )}
                   >
                     {index + 1}
@@ -110,7 +110,7 @@ export function SceneSidebar({
                       'text-xs font-bold truncate transition-colors',
                       isActive
                         ? 'text-purple-700 dark:text-purple-300'
-                        : 'text-gray-600 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-gray-100',
+                        : 'text-gray-600 dark:text-neutral-300 group-hover:text-gray-900 dark:group-hover:text-neutral-100',
                     )}
                   >
                     {scene.title}
@@ -119,7 +119,7 @@ export function SceneSidebar({
               </div>
 
               {/* Thumbnail */}
-              <div className="relative aspect-video w-full rounded overflow-hidden bg-gray-100 dark:bg-gray-800 ring-1 ring-black/5 dark:ring-white/5">
+              <div className="relative aspect-video w-full rounded overflow-hidden bg-gray-100 dark:bg-[#2f2f2f] ring-1 ring-black/5 dark:ring-white/5">
                 <div className="absolute inset-0 flex items-center justify-center">
                   {isSlide && slideContent ? (
                     <LazySlideThumbnail
@@ -231,7 +231,7 @@ export function SceneSidebar({
                     </div>
                   ) : (
                     /* Fallback */
-                    <div className="w-full h-full flex flex-col items-center justify-center gap-1 bg-gray-50 dark:bg-gray-800 text-gray-300 dark:text-gray-500">
+                    <div className="w-full h-full flex flex-col items-center justify-center gap-1 bg-gray-50 dark:bg-[#2f2f2f] text-gray-300 dark:text-neutral-500">
                       <Icon className="w-4 h-4" />
                       <span className="text-[9px] font-bold uppercase tracking-wider opacity-80">
                         {scene.type}
@@ -279,7 +279,7 @@ export function SceneSidebar({
                   'group relative rounded-lg flex flex-col gap-1 p-1.5 transition-all duration-200',
                   isFailed
                     ? 'opacity-100 cursor-default'
-                    : 'cursor-pointer hover:bg-gray-50/80 dark:hover:bg-gray-800/50',
+                    : 'cursor-pointer hover:bg-gray-50/80 dark:hover:bg-[#2f2f2f]/50',
                   !isFailed && !isActive && 'opacity-60',
                   isActive &&
                     !isFailed &&
@@ -294,7 +294,7 @@ export function SceneSidebar({
                         'text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center shrink-0',
                         isActive && !isFailed
                           ? 'bg-purple-600 dark:bg-purple-500 text-white shadow-sm shadow-purple-500/30'
-                          : 'bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500',
+                          : 'bg-gray-100 dark:bg-[#3a3a3a] text-gray-400 dark:text-neutral-500',
                       )}
                     >
                       {scenes.length + 1}
@@ -305,8 +305,8 @@ export function SceneSidebar({
                         isActive && !isFailed
                           ? 'text-purple-700 dark:text-purple-300'
                           : isFailed
-                            ? 'text-gray-700 dark:text-gray-200'
-                            : 'text-gray-400 dark:text-gray-500',
+                            ? 'text-gray-700 dark:text-neutral-200'
+                            : 'text-gray-400 dark:text-neutral-500',
                       )}
                     >
                       {outline.title}
@@ -320,7 +320,7 @@ export function SceneSidebar({
                     'relative aspect-video w-full rounded overflow-hidden ring-1',
                     isFailed
                       ? 'bg-red-50/30 dark:bg-red-950/10 ring-red-100 dark:ring-red-900/20'
-                      : 'bg-gray-100 dark:bg-gray-800 ring-black/5 dark:ring-white/5',
+                      : 'bg-gray-100 dark:bg-[#2f2f2f] ring-black/5 dark:ring-white/5',
                   )}
                 >
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5">
@@ -355,17 +355,17 @@ export function SceneSidebar({
                       <>
                         <div
                           className={cn(
-                            'h-2 w-3/5 bg-gray-200 dark:bg-gray-700 rounded',
+                            'h-2 w-3/5 bg-gray-200 dark:bg-[#3a3a3a] rounded',
                             !isPaused && 'animate-pulse',
                           )}
                         />
                         <div
                           className={cn(
-                            'h-1.5 w-2/5 bg-gray-200 dark:bg-gray-700 rounded',
+                            'h-1.5 w-2/5 bg-gray-200 dark:bg-[#3a3a3a] rounded',
                             !isPaused && 'animate-pulse',
                           )}
                         />
-                        <span className="text-[9px] font-medium text-gray-400 dark:text-gray-500 mt-0.5">
+                        <span className="text-[9px] font-medium text-gray-400 dark:text-neutral-500 mt-0.5">
                           {isPaused ? t('stage.paused') : t('stage.generating')}
                         </span>
                       </>

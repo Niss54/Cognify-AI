@@ -704,7 +704,7 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
     <div
       data-testid="home-page"
       data-mobile={mobile}
-      className="home-page min-h-[100dvh] w-full bg-gradient-to-b from-slate-50 to-slate-100 dark:from-slate-950 dark:to-slate-900 flex flex-col items-center p-4 pt-16 md:p-8 md:pt-16 overflow-x-hidden"
+      className="home-page min-h-[100dvh] w-full bg-gradient-to-b from-slate-50 to-slate-100 dark:from-[#212121] dark:to-[#212121] flex flex-col items-center p-4 pt-16 md:p-8 md:pt-16 overflow-x-hidden"
     >
       <input
         ref={fileInputRef}
@@ -737,13 +737,13 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
       {/* Shared language, theme and desktop settings controls. */}
       <div
         ref={toolbarRef}
-        className="home-top-tools fixed top-4 right-4 z-50 flex items-center gap-1 bg-white/60 dark:bg-gray-800/60 backdrop-blur-md px-2 py-1.5 rounded-full border border-gray-100/50 dark:border-gray-700/50 shadow-sm"
+        className="home-top-tools fixed top-4 right-4 z-50 flex items-center gap-1 bg-white/60 dark:bg-[#2f2f2f]/90 backdrop-blur-md px-2 py-1.5 rounded-full border border-gray-100/50 dark:border-white/10 shadow-sm"
       >
         <GoogleAccount />
         {/* Language Selector */}
         <LanguageSwitcher onOpen={ () => setThemeOpen(false)} />
 
-        <div className="w-[1px] h-4 bg-gray-200 dark:bg-gray-700" />
+        <div className="w-[1px] h-4 bg-gray-200 dark:bg-white/10" />
 
         {/* Theme Selector */}
         <div className="relative">
@@ -752,21 +752,21 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
             onClick={ () => {
               setThemeOpen(!themeOpen);
             }}
-            className="p-2 rounded-full text-gray-400 dark:text-gray-500 hover:bg-white dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-gray-200 hover:shadow-sm transition-all"
+            className="p-2 rounded-full text-gray-400 dark:text-[#b4b4b4] hover:bg-white dark:hover:bg-[#3a3a3a] hover:text-gray-800 dark:hover:text-[#ececec] hover:shadow-sm transition-all"
           >
             {theme === 'light' && <Sun className="w-4 h-4" />}
             {theme === 'dark' && <Moon className="w-4 h-4" />}
             {theme === 'system' && <Monitor className="w-4 h-4" />}
           </button>
           {themeOpen && (
-            <div className="absolute top-full mt-2 right-0 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg overflow-hidden z-50 min-w-[140px]">
+            <div className="absolute top-full mt-2 right-0 bg-white dark:bg-[#2f2f2f] border border-gray-200 dark:border-white/10 rounded-lg shadow-lg overflow-hidden z-50 min-w-[140px]">
               <button
                 onClick={ () => {
                   setTheme('light');
                   setThemeOpen(false);
                 }}
                 className={cn(
-                  'w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center gap-2',
+                  'w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-[#3a3a3a] transition-colors flex items-center gap-2',
                   theme === 'light' &&
                     'bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400',
                 )}
@@ -780,7 +780,7 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
                   setThemeOpen(false);
                 }}
                 className={cn(
-                  'w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center gap-2',
+                  'w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-[#3a3a3a] transition-colors flex items-center gap-2',
                   theme === 'dark' &&
                     'bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400',
                 )}
@@ -794,7 +794,7 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
                   setThemeOpen(false);
                 }}
                 className={cn(
-                  'w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center gap-2',
+                  'w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-[#3a3a3a] transition-colors flex items-center gap-2',
                   theme === 'system' &&
                     'bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400',
                 )}
@@ -806,14 +806,14 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
           )}
         </div>
 
-        <div className="w-[1px] h-4 bg-gray-200 dark:bg-gray-700" />
+        <div className="w-[1px] h-4 bg-gray-200 dark:bg-white/10" />
 
         {/* Settings Button */}
         <div className="home-desktop-settings relative">
           <button
             aria-label={t('settings.title')}
             onClick={ () => setSettingsOpen(true)}
-            className="p-2 rounded-full text-gray-400 dark:text-gray-500 hover:bg-white dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-gray-200 hover:shadow-sm transition-all group"
+            className="p-2 rounded-full text-gray-400 dark:text-[#b4b4b4] hover:bg-white dark:hover:bg-[#3a3a3a] hover:text-gray-800 dark:hover:text-[#ececec] hover:shadow-sm transition-all group"
           >
             <Settings className="w-4 h-4 group-hover:rotate-90 transition-transform duration-500" />
           </button>
@@ -829,7 +829,7 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
       />
 
       {/* ═══ Background Decor ═══ */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none dark:hidden">
         <div
           className="absolute top-0 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-pulse"
           style={{ animationDuration: '4s' }}
@@ -853,7 +853,7 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
             src="/logo-horizontal.png"
             alt="Cognify AI"
             className={cn(
-              'h-12 md:h-16 mb-2 -ml-2 md:-ml-3',
+              'h-12 md:h-16 mb-2 -ml-2 md:-ml-3 dark:[filter:invert(1)_hue-rotate(180deg)_brightness(1.08)]',
               heroEnter('fade-in zoom-in-90 duration-500 delay-100'),
             )}
           />
@@ -883,7 +883,7 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
             heroEnter('fade-in zoom-in-97 duration-300 delay-350'),
           )}
         >
-          <div className="home-composer w-full rounded-2xl border border-border/60 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-xl shadow-black/[0.03] dark:shadow-black/20 transition-shadow focus-within:shadow-2xl focus-within:shadow-violet-500/[0.06]">
+          <div className="home-composer w-full rounded-2xl border border-border/60 bg-white/80 dark:bg-[#2f2f2f] dark:border-white/10 backdrop-blur-xl shadow-xl shadow-black/[0.03] dark:shadow-black/30 transition-shadow focus-within:shadow-2xl focus-within:shadow-black/20">
             {/* ── Greeting + Profile + Agents ── */}
             {!mobile && (
               <div className="home-profile relative z-20 flex items-start justify-between">
@@ -1148,7 +1148,7 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
               ) : (
                 <span
                   aria-hidden
-                  className="h-3 w-4 rounded-sm bg-slate-200/70 dark:bg-slate-700/50 animate-pulse"
+                  className="h-3 w-4 rounded-sm bg-slate-200/70 dark:bg-white/10 animate-pulse"
                 />
               )}
               <motion.div
@@ -1709,7 +1709,7 @@ function GreetingBar({ reserveSpace = false }: { reserveSpace?: boolean }) {
             <div className="size-8 rounded-full overflow-hidden ring-[1.5px] ring-border/30 group-hover:ring-violet-400/60 dark:group-hover:ring-violet-400/40 transition-all duration-300">
               <img src={avatar} alt="" className="size-full object-cover" />
             </div>
-            <div className="absolute -bottom-0.5 -right-0.5 size-3.5 rounded-full bg-white dark:bg-slate-800 border border-border/40 flex items-center justify-center opacity-60 group-hover:opacity-100 transition-opacity">
+            <div className="absolute -bottom-0.5 -right-0.5 size-3.5 rounded-full bg-white dark:bg-[#2f2f2f] border border-border/40 flex items-center justify-center opacity-60 group-hover:opacity-100 transition-opacity">
               <Pencil className="size-[7px] text-muted-foreground/70" />
             </div>
           </div>
@@ -1741,7 +1741,7 @@ function GreetingBar({ reserveSpace = false }: { reserveSpace?: boolean }) {
             transition={{ duration: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
             className="absolute left-4 top-3.5 z-50 w-64"
           >
-            <div className="rounded-2xl bg-white/95 dark:bg-slate-800/95 backdrop-blur-sm ring-1 ring-black/[0.04] dark:ring-white/[0.06] shadow-[0_1px_8px_-2px_rgba(0,0,0,0.06)] dark:shadow-[0_1px_8px_-2px_rgba(0,0,0,0.3)] px-2.5 py-2">
+            <div className="rounded-2xl bg-white/95 dark:bg-[#2f2f2f] backdrop-blur-sm ring-1 ring-black/[0.04] dark:ring-white/[0.1] shadow-[0_1px_8px_-2px_rgba(0,0,0,0.06)] dark:shadow-[0_1px_8px_-2px_rgba(0,0,0,0.3)] px-2.5 py-2">
               {/* ── Row: avatar + name ── */}
               <div
                 className="flex items-center gap-2.5 cursor-pointer transition-all duration-200"
@@ -1765,7 +1765,7 @@ function GreetingBar({ reserveSpace = false }: { reserveSpace?: boolean }) {
                   <motion.div
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
-                    className="absolute -bottom-0.5 -right-0.5 size-3.5 rounded-full bg-white dark:bg-slate-800 border border-border/60 flex items-center justify-center"
+                    className="absolute -bottom-0.5 -right-0.5 size-3.5 rounded-full bg-white dark:bg-[#2f2f2f] border border-border/60 flex items-center justify-center"
                   >
                     <ChevronDown
                       className={cn(
@@ -1846,7 +1846,7 @@ function GreetingBar({ reserveSpace = false }: { reserveSpace?: boolean }) {
                             key={url}
                             onClick={ () => setAvatar(url)}
                             className={cn(
-                              'size-7 rounded-full overflow-hidden bg-gray-50 dark:bg-gray-800 cursor-pointer transition-all duration-150',
+                              'size-7 rounded-full overflow-hidden bg-gray-50 dark:bg-[#3a3a3a] cursor-pointer transition-all duration-150',
                               'hover:scale-110 active:scale-95',
                               avatar === url
                                 ? 'ring-2 ring-violet-400 dark:ring-violet-500 ring-offset-0'
@@ -2018,7 +2018,7 @@ function ClassroomCard({
       {/* Thumbnail — large radius, no border, subtle bg */}
       <div
         ref={thumbRef}
-        className="home-course-thumbnail relative w-full aspect-[16/9] rounded-2xl bg-slate-100 dark:bg-slate-800/80 overflow-hidden transition-transform duration-200 group-hover:scale-[1.02]"
+        className="home-course-thumbnail relative w-full aspect-[16/9] rounded-2xl bg-slate-100 dark:bg-[#2a2a2a] overflow-hidden transition-transform duration-200 group-hover:scale-[1.02]"
       >
         {cover && (cover.kind === 'interactive' || thumbWidth > 0) ? (
           cover.kind === 'slide' ? (
@@ -2053,7 +2053,7 @@ function ClassroomCard({
                 aria-label={modeBadgeLabel}
                 onClick={(e) => e.stopPropagation()}
                 className={cn(
-                  'absolute bottom-2 left-2 inline-flex items-center justify-center size-5 rounded-full bg-white/70 dark:bg-slate-900/60 backdrop-blur-sm shadow-sm z-10',
+                  'absolute bottom-2 left-2 inline-flex items-center justify-center size-5 rounded-full bg-white/70 dark:bg-[#212121]/80 backdrop-blur-sm shadow-sm z-10',
                   isTaskEngineMode
                     ? 'text-amber-600 dark:text-amber-300 ring-1 ring-amber-500/35'
                     : 'text-cyan-600 dark:text-cyan-300 ring-1 ring-cyan-500/30',

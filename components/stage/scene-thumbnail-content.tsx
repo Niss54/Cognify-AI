@@ -160,7 +160,7 @@ export function SceneThumbnailContent({
   // scene type is loaded by an older client.
   const unknownType = (scene as { type: string }).type;
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center gap-1 bg-gray-50 text-gray-300 dark:bg-gray-800 dark:text-gray-500">
+    <div className="flex h-full w-full flex-col items-center justify-center gap-1 bg-gray-50 text-gray-300 dark:bg-[#2f2f2f] dark:text-neutral-500">
       <BookOpen className="h-4 w-4" />
       <span className="text-[9px] font-bold uppercase tracking-wider opacity-80">
         {unknownType}

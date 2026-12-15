@@ -481,7 +481,7 @@ export function Companion({
   }, [shortcuts]);
   const controlsOpen = showControls;
   const round =
-    'flex size-9 items-center justify-center rounded-full border bg-background shadow-md hover:bg-muted active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/15 dark:bg-slate-700 dark:hover:bg-slate-600';
+    'flex size-9 items-center justify-center rounded-full border bg-background shadow-md hover:bg-muted active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/15 dark:bg-[#3a3a3a] dark:hover:bg-[#4a4a4a]';
   // Controls rest folded into the avatar and swing out to their place on its near side.
   const orbit =
     'pointer-events-auto absolute transition-[opacity,visibility,translate,scale] duration-200 ease-out';
@@ -728,7 +728,7 @@ export function Companion({
           onPointerDown={placement.onPointerDown}
           // The picture inside is not something to drag out of the page.
           onDragStart={(event) => event.preventDefault()}
-          className="pointer-events-auto relative size-[76px] cursor-grab touch-none select-none rounded-full bg-background shadow-lg transition-transform dark:bg-slate-700 dark:ring-1 dark:ring-white/15 hover:scale-105 data-[dragging]:scale-110 data-[dragging]:cursor-grabbing data-[dragging]:shadow-2xl"
+          className="pointer-events-auto relative size-[76px] cursor-grab touch-none select-none rounded-full bg-background shadow-lg transition-transform dark:bg-[#3a3a3a] dark:ring-1 dark:ring-white/15 hover:scale-105 data-[dragging]:scale-110 data-[dragging]:cursor-grabbing data-[dragging]:shadow-2xl"
           aria-label={t(historyOpen ? 'pblV3.board.collapse' : 'pblV3.board.dock')}
           aria-pressed={historyOpen}
           title={`${t(`pblV3.personas.${role}`)} · ${t(`pblV3.roles.${role}`)}`}

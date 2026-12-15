@@ -103,8 +103,8 @@ export function UnsubscribeClient({ token }: { token?: string }) {
   }
 
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-[#f6f7fb] px-4 py-12 text-[#141625] dark:bg-[#0b0d14] dark:text-[#eef0f8]">
-      <div className="w-full max-w-md rounded-2xl border border-[#e2e6f0] bg-white p-8 shadow-sm dark:border-white/10 dark:bg-[#121622]">
+    <main className="flex min-h-dvh items-center justify-center bg-[#f6f7fb] px-4 py-12 text-[#141625] dark:bg-[#212121] dark:text-[#ececec]">
+      <div className="w-full max-w-md rounded-2xl border border-[#e2e6f0] bg-white p-8 shadow-sm dark:border-white/10 dark:bg-[#2a2a2a]">
         <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#722ed1] dark:text-[#68eacd]">
           Email Preferences
         </p>
@@ -113,18 +113,18 @@ export function UnsubscribeClient({ token }: { token?: string }) {
         </h1>
 
         {!token ? (
-          <p className="mt-4 text-sm leading-relaxed text-[#525870] dark:text-slate-300">
+          <p className="mt-4 text-sm leading-relaxed text-[#525870] dark:text-neutral-300">
             Open the personal <strong>Unsubscribe</strong> link at the bottom of any Cognify AI
             email to update your preferences in one click.
           </p>
         ) : state.loading ? (
-          <p className="mt-4 text-sm text-[#525870] dark:text-slate-300">
+          <p className="mt-4 text-sm text-[#525870] dark:text-neutral-300">
             Checking your email preferences&hellip;
           </p>
         ) : (
           <div className="mt-4 space-y-4">
             {state.emailMasked && (
-              <p className="text-sm text-[#272b3f] dark:text-slate-200">
+              <p className="text-sm text-[#272b3f] dark:text-neutral-200">
                 Account: <strong>{state.emailMasked}</strong>
               </p>
             )}
@@ -161,14 +161,14 @@ export function UnsubscribeClient({ token }: { token?: string }) {
                     : 'Unsubscribe from Learning Emails'}
               </button>
             )}
-            <p className="text-xs leading-relaxed text-[#64708a] dark:text-slate-400">
+            <p className="text-xs leading-relaxed text-[#64708a] dark:text-neutral-400">
               Important security messages (email verification codes, password resets, and sign-in
               alerts) remain enabled to keep your account safe.
             </p>
           </div>
         )}
 
-        <div className="mt-6 flex items-center justify-between border-t border-[#e7eaf3] pt-4 text-xs text-[#64708a] dark:border-white/10 dark:text-slate-400">
+        <div className="mt-6 flex items-center justify-between border-t border-[#e7eaf3] pt-4 text-xs text-[#64708a] dark:border-white/10 dark:text-neutral-400">
           <Link href="/" className="text-[#722ed1] hover:underline dark:text-[#b37feb]">
             &larr; Back to Cognify AI
           </Link>

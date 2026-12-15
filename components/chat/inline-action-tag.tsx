@@ -40,7 +40,7 @@ const LASER_STYLE =
 const DISCUSS_STYLE =
   'bg-amber-50 dark:bg-amber-500/15 border-amber-300/40 dark:border-amber-500/30 text-amber-700 dark:text-amber-300';
 const DEFAULT_STYLE =
-  'bg-gray-50 dark:bg-gray-500/15 border-gray-300/40 dark:border-gray-500/30 text-gray-600 dark:text-gray-300';
+  'bg-gray-50 dark:bg-neutral-500/15 border-gray-300/40 dark:border-neutral-500/30 text-gray-600 dark:text-neutral-300';
 // ── Action config ─────────────────────────────────────────────
 interface ActionCfg {
   label: string;

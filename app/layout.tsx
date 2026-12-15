@@ -53,7 +53,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#f8f9fc' },
-    { media: '(prefers-color-scheme: dark)', color: '#0b0d14' },
+    { media: '(prefers-color-scheme: dark)', color: '#212121' },
   ],
 };
 export const metadata: Metadata = {

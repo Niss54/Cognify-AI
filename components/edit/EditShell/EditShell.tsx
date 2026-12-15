@@ -32,9 +32,9 @@ function usesClassroomAspect(type: SceneType): boolean {
 }
 /** The card, as playback draws it (`CanvasArea`): switching modes must not change it. */
 const STAGE_CARD_CLASS =
-  'overflow-hidden rounded-lg bg-white shadow-2xl shadow-gray-200/50 ring-1 ring-gray-950/5 dark:bg-gray-800 dark:shadow-gray-800/50 dark:ring-white/5';
+  'overflow-hidden rounded-lg bg-white shadow-2xl shadow-gray-200/50 ring-1 ring-gray-950/5 dark:bg-[#2f2f2f] dark:shadow-neutral-800/50 dark:ring-white/5';
 const INTERACTIVE_CARD_CLASS =
-  'overflow-hidden rounded-lg bg-white shadow-2xl shadow-blue-200/50 ring-1 ring-blue-900/5 dark:bg-gray-800 dark:shadow-blue-900/50 dark:ring-blue-500/10';
+  'overflow-hidden rounded-lg bg-white shadow-2xl shadow-blue-200/50 ring-1 ring-blue-900/5 dark:bg-[#2f2f2f] dark:shadow-blue-900/50 dark:ring-blue-500/10';
 interface EditShellProps {
   readonly scene: Scene;
   /**
@@ -309,7 +309,7 @@ function Frame({
   return (
     <StageGrid
       // `pr-px`: playback's collapsed chat column keeps its 1px border there.
-      className="bg-gray-50 pr-px dark:bg-gray-900"
+      className="bg-gray-50 pr-px dark:bg-[#212121]"
       topSlot={
         hideCommandBar ? null : (
           // `data-cognify-ai-edit-chrome`: the workbench's hand-edit signal scope
@@ -356,14 +356,14 @@ function Frame({
         // never overlaps the slide.
         // The ground is playback's stack, an opaque layer in its own group, not just
         // the same two colours: the translucent one rounds differently over the page.
-        <div className="isolate h-full w-full bg-gray-50 dark:bg-gray-900">
+        <div className="isolate h-full w-full bg-gray-50 dark:bg-[#212121]">
           <div
             data-cognify-ai-studio-frame="true"
             className={cn(
               'relative h-full min-h-0 w-full overflow-hidden p-2',
               sceneType === 'interactive'
                 ? 'bg-blue-50/30 dark:bg-blue-900/10'
-                : 'bg-gray-50/30 dark:bg-gray-900/30',
+                : 'bg-gray-50/30 dark:bg-[#212121]/30',
             )}
           >
             {/* `data-cognify-ai-edit-canvas`: the workbench's hand-edit signal scope

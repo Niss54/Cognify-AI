@@ -67,7 +67,7 @@ function OptionRow<T extends string | number>({
 }) {
   return (
     <div>
-      <div className="text-[11px] text-gray-400 dark:text-gray-500 mb-1">{label}</div>
+      <div className="text-[11px] text-gray-400 dark:text-neutral-500 mb-1">{label}</div>
       <div className="flex gap-1.5">
         {options.map((opt) => (
           <button
@@ -78,7 +78,7 @@ function OptionRow<T extends string | number>({
               'flex-1 px-2 py-1.5 text-xs rounded-md border transition-colors disabled:opacity-50',
               opt === value
                 ? 'border-primary bg-primary/10 text-primary'
-                : 'border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700',
+                : 'border-gray-200 dark:border-neutral-700 hover:bg-gray-100 dark:hover:bg-[#3a3a3a]',
             )}
           >
             {format ? format(opt) : String(opt)}
@@ -182,11 +182,11 @@ export function VideoExportDialog({
           )}
 
           {/* Subtitles */}
-          <div className="border-t border-gray-200 dark:border-gray-700 pt-3 flex flex-col gap-2">
+          <div className="border-t border-gray-200 dark:border-neutral-700 pt-3 flex flex-col gap-2">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <div className="text-sm">{t('export.videoBurnSubtitles')}</div>
-                <div className="text-[11px] text-gray-400 dark:text-gray-500">
+                <div className="text-[11px] text-gray-400 dark:text-neutral-500">
                   {t('export.videoBurnSubtitlesDesc')}
                 </div>
               </div>
@@ -199,7 +199,7 @@ export function VideoExportDialog({
             <button
               onClick={ () => downloadSubtitles('srt')}
               disabled={busy || downloading}
-              className="w-full px-2 py-1.5 text-xs rounded-md border border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5"
+              className="w-full px-2 py-1.5 text-xs rounded-md border border-gray-200 dark:border-neutral-700 hover:bg-gray-100 dark:hover:bg-[#3a3a3a] transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5"
             >
               {downloading ? (
                 <Loader2 className="w-3 h-3 animate-spin" />
@@ -214,19 +214,19 @@ export function VideoExportDialog({
           {(rendering || status === 'queued' || status === 'uploading') && (
             <div>
               {status === 'queued' ? (
-                <div className="mt-1 text-[11px] text-gray-400 dark:text-gray-500" role="status">
+                <div className="mt-1 text-[11px] text-gray-400 dark:text-neutral-500" role="status">
                   {queuePosition != null
                     ? t('export.videoQueuePosition', { position: queuePosition + 1 })
                     : t('export.videoQueued')}
                 </div>
               ) : status === 'uploading' || status === 'compiling' ? (
-                <div className="mt-1 text-[11px] text-gray-400 dark:text-gray-500">
+                <div className="mt-1 text-[11px] text-gray-400 dark:text-neutral-500">
                   {t(status === 'uploading' ? 'export.videoUploading' : 'export.videoCompiling')}
                 </div>
               ) : (
                 <>
                   <Progress value={percent} />
-                  <div className="mt-1 text-[11px] text-gray-400 dark:text-gray-500">
+                  <div className="mt-1 text-[11px] text-gray-400 dark:text-neutral-500">
                     {percent === 0
                       ? t('export.videoRendering')
                       : etaMs != null
@@ -242,7 +242,7 @@ export function VideoExportDialog({
           )}
 
           {/* Actions */}
-          <div className="border-t border-gray-200 dark:border-gray-700 pt-3 flex flex-col gap-1.5">
+          <div className="border-t border-gray-200 dark:border-neutral-700 pt-3 flex flex-col gap-1.5">
             {serviceEnabled && (
               <button
                 onClick={ () => renderVideo}
@@ -271,13 +271,13 @@ export function VideoExportDialog({
             <button
               onClick={ () => exportVideo(resolution, burnInSubtitles)}
               disabled={busy}
-              className="w-full px-2 py-2 text-sm rounded-md border border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5"
+              className="w-full px-2 py-2 text-sm rounded-md border border-gray-200 dark:border-neutral-700 hover:bg-gray-100 dark:hover:bg-[#3a3a3a] transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5"
             >
               {isExportingVideo && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
               {t('export.videoDownloadZip')}
             </button>
             {serviceEnabled === false && (
-              <div className="text-[11px] text-gray-400 dark:text-gray-500">
+              <div className="text-[11px] text-gray-400 dark:text-neutral-500">
                 {t('export.videoServiceHint')}
               </div>
             )}

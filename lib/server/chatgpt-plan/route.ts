@@ -139,7 +139,7 @@ export async function callbackPage(
 body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px/1.5 system-ui,sans-serif;color:#1f2328;background:#f6f7f9}
 main{max-width:28rem;padding:2rem;margin:1rem;background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 h1{font-size:1.25rem;margin:0 0.5rem}p{margin:.5rem 0}a{color:#0969da}
-@media (prefers-color-scheme:dark){body{color:#e6edf3;background:#0d1117}main{background:#161b22}a{color:#4493f8}}
+@media (prefers-color-scheme:dark){body{color:#ececec;background:#212121}main{background:#2a2a2a}a{color:#a78bfa}}
 </style>
 </head>
 <body>

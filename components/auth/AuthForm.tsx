@@ -136,8 +136,8 @@ export function AuthForm({
             : 'Sign in to Cognify AI';
 
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-[#f8f9fc] px-4 py-10 text-[#141625] dark:bg-[#0b0d14] dark:text-[#f3f4f8]">
-      <div className="w-full max-w-md rounded-2xl border border-[#e2e6f0] bg-white p-7 shadow-sm dark:border-[#22273b] dark:bg-[#141724]">
+    <main className="flex min-h-dvh items-center justify-center bg-[#f8f9fc] px-4 py-10 text-[#141625] dark:bg-[#212121] dark:text-[#ececec]">
+      <div className="w-full max-w-md rounded-2xl border border-[#e2e6f0] bg-white p-7 shadow-sm dark:border-white/10 dark:bg-[#2a2a2a]">
         <div className="mb-6 flex items-center gap-3">
           <img
             src="/icons/icon-192.png"
@@ -148,12 +148,12 @@ export function AuthForm({
           />
           <div>
             <p className="text-base font-bold tracking-tight">Cognify AI</p>
-            <p className="text-xs text-[#525870] dark:text-[#a0a7c0]">Built by NISS</p>
+            <p className="text-xs text-[#525870] dark:text-[#b4b4b4]">Built by NISS</p>
           </div>
         </div>
 
         <h1 className="text-xl font-semibold tracking-tight">{heading}</h1>
-        <p className="mt-1 text-sm text-[#525870] dark:text-[#a0a7c0]">
+        <p className="mt-1 text-sm text-[#525870] dark:text-[#b4b4b4]">
           {mode === 'signup'
             ? 'Save your classrooms, handouts, and learning progress securely.'
             : mode === 'otp'
@@ -174,15 +174,15 @@ export function AuthForm({
           <div className="mt-5">
             <a
               href={status.googleLoginUrl}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#d6dae6] bg-white px-4 py-2.5 text-sm font-medium transition hover:bg-[#f4f5fa] dark:border-[#2d334c] dark:bg-[#1a1f33] dark:hover:bg-[#232942]"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#d6dae6] bg-white px-4 py-2.5 text-sm font-medium transition hover:bg-[#f4f5fa] dark:border-white/15 dark:bg-[#2f2f2f] dark:hover:bg-[#3a3a3a]"
             >
               <Sparkles className="size-4 text-[#722ed1]" />
               Continue with Google
             </a>
             <div className="my-4 flex items-center gap-3 text-xs text-[#64708a]">
-              <span className="h-px flex-1 bg-[#e7eaf3] dark:bg-[#22273b]" />
+              <span className="h-px flex-1 bg-[#e7eaf3] dark:bg-white/10" />
               OR
-              <span className="h-px flex-1 bg-[#e7eaf3] dark:bg-[#22273b]" />
+              <span className="h-px flex-1 bg-[#e7eaf3] dark:bg-white/10" />
             </div>
           </div>
         )}
@@ -215,7 +215,7 @@ export function AuthForm({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Your name"
-                className="w-full rounded-xl border border-[#d6dae6] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#722ed1] dark:border-[#2d334c] dark:bg-[#0b0d14]"
+                className="w-full rounded-xl border border-[#d6dae6] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#722ed1] dark:border-white/15 dark:bg-[#212121]"
               />
             </div>
           )}
@@ -233,7 +233,7 @@ export function AuthForm({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full rounded-xl border border-[#d6dae6] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#722ed1] dark:border-[#2d334c] dark:bg-[#0b0d14]"
+                className="w-full rounded-xl border border-[#d6dae6] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#722ed1] dark:border-white/15 dark:bg-[#212121]"
               />
             </div>
           )}
@@ -253,7 +253,7 @@ export function AuthForm({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder={mode === 'signin' ? 'Enter password' : 'At least 8 characters'}
-                  className="w-full rounded-xl border border-[#d6dae6] bg-white px-3.5 py-2.5 pr-10 text-sm outline-none focus:border-[#722ed1] dark:border-[#2d334c] dark:bg-[#0b0d14]"
+                  className="w-full rounded-xl border border-[#d6dae6] bg-white px-3.5 py-2.5 pr-10 text-sm outline-none focus:border-[#722ed1] dark:border-white/15 dark:bg-[#212121]"
                 />
                 <button
                   type="button"
@@ -280,7 +280,7 @@ export function AuthForm({
                 value={otp}
                 onChange={(e) => setOtp(e.target.value)}
                 placeholder="123456"
-                className="w-full rounded-xl border border-[#d6dae6] bg-white px-3.5 py-2.5 text-center font-mono text-lg tracking-widest outline-none focus:border-[#722ed1] dark:border-[#2d334c] dark:bg-[#0b0d14]"
+                className="w-full rounded-xl border border-[#d6dae6] bg-white px-3.5 py-2.5 text-center font-mono text-lg tracking-widest outline-none focus:border-[#722ed1] dark:border-white/15 dark:bg-[#212121]"
               />
             </div>
           )}
@@ -310,7 +310,7 @@ export function AuthForm({
               type="button"
               disabled={busy}
               onClick={handleSendOtp}
-              className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#d6dae6] px-3 py-2 text-xs font-medium hover:bg-[#f4f5fa] dark:border-[#2d334c] dark:hover:bg-[#1e2235]"
+              className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#d6dae6] px-3 py-2 text-xs font-medium hover:bg-[#f4f5fa] dark:border-white/15 dark:hover:bg-[#3a3a3a]"
             >
               <KeyRound className="size-3.5" />
               Email OTP
@@ -319,7 +319,7 @@ export function AuthForm({
               type="button"
               disabled={busy}
               onClick={handleMagicLink}
-              className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#d6dae6] px-3 py-2 text-xs font-medium hover:bg-[#f4f5fa] dark:border-[#2d334c] dark:hover:bg-[#1e2235]"
+              className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#d6dae6] px-3 py-2 text-xs font-medium hover:bg-[#f4f5fa] dark:border-white/15 dark:hover:bg-[#3a3a3a]"
             >
               <Mail className="size-3.5" />
               Magic Link
@@ -327,7 +327,7 @@ export function AuthForm({
           </div>
         )}
 
-        <div className="mt-5 flex items-center justify-between text-xs text-[#525870] dark:text-[#a0a7c0]">
+        <div className="mt-5 flex items-center justify-between text-xs text-[#525870] dark:text-[#b4b4b4]">
           {mode === 'signin' ? (
             <>
               <button type="button" onClick={() => setMode('forgot')} className="hover:underline">
@@ -344,7 +344,7 @@ export function AuthForm({
           )}
         </div>
 
-        <p className="mt-6 border-t border-[#e7eaf3] pt-4 text-center text-[11px] leading-relaxed text-[#64708a] dark:border-[#22273b]">
+        <p className="mt-6 border-t border-[#e7eaf3] pt-4 text-center text-[11px] leading-relaxed text-[#64708a] dark:border-white/10">
           By continuing, you agree to our{' '}
           <Link href="/terms" className="text-[#722ed1] hover:underline">
             Terms of Service

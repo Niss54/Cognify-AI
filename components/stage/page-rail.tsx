@@ -127,7 +127,7 @@ export function PageRail({
         width: collapsed ? collapsedWidth : width,
         transition: dragging || prefersReducedMotion ? 'none' : 'width 0.3s ease',
       }}
-      className="relative z-20 flex h-full shrink-0 flex-col border-r border-gray-100 bg-white/80 shadow-[2px_0_24px_rgba(0,0,0,0.02)] backdrop-blur-xl dark:border-gray-800 dark:bg-slate-900/80"
+      className="relative z-20 flex h-full shrink-0 flex-col border-r border-gray-100 bg-white/80 shadow-[2px_0_24px_rgba(0,0,0,0.02)] backdrop-blur-xl dark:border-neutral-800 dark:bg-[#212121]/80"
     >
       {collapsed ? null : (
         <div
@@ -138,7 +138,7 @@ export function PageRail({
           onPointerCancel={handleResizeEnd}
           className="group absolute right-0 top-0 bottom-0 z-50 w-1.5 cursor-col-resize touch-none transition-colors hover:bg-purple-400/30 active:bg-purple-500/40 dark:hover:bg-purple-600/30 dark:active:bg-purple-500/40"
         >
-          <div className="absolute right-0.5 top-1/2 h-8 w-0.5 -translate-y-1/2 rounded-full bg-gray-300 transition-colors group-hover:bg-purple-400 dark:bg-gray-600 dark:group-hover:bg-purple-500" />
+          <div className="absolute right-0.5 top-1/2 h-8 w-0.5 -translate-y-1/2 rounded-full bg-gray-300 transition-colors group-hover:bg-purple-400 dark:bg-[#4a4a4a] dark:group-hover:bg-purple-500" />
         </div>
       )}
 
@@ -149,7 +149,7 @@ export function PageRail({
           onClick={ () => onCollapseChange(false)}
           aria-label={t('edit.nav.expand')}
           title={t('edit.nav.expand')}
-          className="absolute inset-0 z-10 flex items-center justify-center text-gray-400 transition-colors hover:bg-gray-100/80 hover:text-gray-700 focus-visible:bg-gray-100/80 focus-visible:outline-none dark:text-gray-500 dark:hover:bg-gray-800/80 dark:hover:text-gray-200 dark:focus-visible:bg-gray-800/80"
+          className="absolute inset-0 z-10 flex items-center justify-center text-gray-400 transition-colors hover:bg-gray-100/80 hover:text-gray-700 focus-visible:bg-gray-100/80 focus-visible:outline-none dark:text-neutral-500 dark:hover:bg-[#2f2f2f]/80 dark:hover:text-neutral-200 dark:focus-visible:bg-[#2f2f2f]/80"
         >
           <ChevronRight className="h-3 w-3" aria-hidden="true" />
         </button>
@@ -170,7 +170,7 @@ export function PageRail({
               type="button"
               onClick={ () => router.push('/')}
               title={t('generation.backToHome')}
-              className="-mx-1.5 -my-1 flex cursor-pointer items-center gap-2 rounded-lg px-1.5 py-1 transition-all duration-150 hover:bg-gray-100/80 active:scale-[0.97] dark:hover:bg-gray-800/60"
+              className="-mx-1.5 -my-1 flex cursor-pointer items-center gap-2 rounded-lg px-1.5 py-1 transition-all duration-150 hover:bg-gray-100/80 active:scale-[0.97] dark:hover:bg-[#2f2f2f]/60"
             >
               <img src={brand.logoSrc} alt={brand.productName} className="h-6 w-auto" />
             </button>
@@ -181,7 +181,7 @@ export function PageRail({
             onClick={ () => onCollapseChange(true)}
             aria-label={t('edit.nav.collapse')}
             title={t('edit.nav.collapse')}
-            className="ml-auto flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gray-100/80 text-gray-500 ring-1 ring-black/[0.04] transition-all duration-200 hover:bg-gray-200/90 hover:text-gray-700 active:scale-90 dark:bg-gray-800/80 dark:text-gray-400 dark:ring-white/[0.06] dark:hover:bg-gray-700/90 dark:hover:text-gray-200"
+            className="ml-auto flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gray-100/80 text-gray-500 ring-1 ring-black/[0.04] transition-all duration-200 hover:bg-gray-200/90 hover:text-gray-700 active:scale-90 dark:bg-[#2f2f2f]/80 dark:text-neutral-400 dark:ring-white/[0.06] dark:hover:bg-[#3a3a3a]/90 dark:hover:text-neutral-200"
           >
             <PanelLeftClose className="h-4 w-4" aria-hidden="true" />
           </button>

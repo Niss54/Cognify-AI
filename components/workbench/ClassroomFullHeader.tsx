@@ -37,11 +37,11 @@ export function ClassroomFullHeader({
       )}
     >
       <div className="min-w-0 flex-1">
-        <div className="truncate text-[11.5px] tracking-[0.02em] text-slate-500 dark:text-slate-400">
+        <div className="truncate text-[11.5px] tracking-[0.02em] text-slate-500 dark:text-neutral-400">
           {courseName}
         </div>
         <div
-          className="mt-px truncate text-[15.5px] font-[650] text-slate-900 dark:text-slate-50"
+          className="mt-px truncate text-[15.5px] font-[650] text-slate-900 dark:text-neutral-50"
           data-testid="workbench-fullscreen-title"
           suppressHydrationWarning
         >

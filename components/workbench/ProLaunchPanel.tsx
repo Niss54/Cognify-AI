@@ -493,7 +493,7 @@ export function ProLaunchPanel({
               'ws-composer'
             : [
                 'rounded-2xl border backdrop-blur-xl transition-colors',
-                'bg-white/80 shadow-xl shadow-violet-500/[0.07] dark:bg-slate-900/80',
+                'bg-white/80 shadow-xl shadow-violet-500/[0.07] dark:bg-[#212121]/80',
                 'border-violet-300/50 focus-within:border-violet-400/70 dark:border-violet-400/25',
               ],
         )}

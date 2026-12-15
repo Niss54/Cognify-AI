@@ -173,7 +173,7 @@ export function CanvasArea({
   return (
     <div
       data-mobile-canvas={mobile || undefined}
-      className="w-full h-full flex flex-col bg-gray-50 dark:bg-gray-900 group/canvas"
+      className="w-full h-full flex flex-col bg-gray-50 dark:bg-[#212121] group/canvas"
     >
       {mobile && currentScene?.type === 'quiz' && !whiteboardOpen && (
         <div
@@ -197,7 +197,7 @@ export function CanvasArea({
           'flex-1 min-h-0 relative overflow-hidden flex items-center justify-center p-2 transition-colors duration-500',
           currentScene?.type === 'interactive'
             ? 'bg-blue-50/30 dark:bg-blue-900/10'
-            : 'bg-gray-50/30 dark:bg-gray-900/30',
+            : 'bg-gray-50/30 dark:bg-[#212121]/30',
         )}
       >
         <StageViewport
@@ -210,12 +210,12 @@ export function CanvasArea({
           className={cn(
             // Only its colours ease, between scene types. Its size must not: a box
             // measured on mount would otherwise visibly shrink to 16:9 every time.
-            'bg-white dark:bg-gray-800 shadow-2xl rounded-lg overflow-hidden relative transition-[background-color,box-shadow] duration-700',
+            'bg-white dark:bg-[#2f2f2f] shadow-2xl rounded-lg overflow-hidden relative transition-[background-color,box-shadow] duration-700',
             mobile && 'rounded-none shadow-none',
             showControls && !isLiveSession && currentScene?.type === 'slide' && 'cursor-pointer',
             currentScene?.type === 'interactive'
               ? 'shadow-blue-200/50 dark:shadow-blue-900/50 ring-1 ring-blue-900/5 dark:ring-blue-500/10'
-              : 'shadow-gray-200/50 dark:shadow-gray-800/50 ring-1 ring-gray-950/5 dark:ring-white/5',
+              : 'shadow-gray-200/50 dark:shadow-neutral-800/50 ring-1 ring-gray-950/5 dark:ring-white/5',
           )}
           onClick={handleSlideClick}
         >
@@ -251,7 +251,7 @@ export function CanvasArea({
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.4, ease: 'easeOut' }}
-                className="absolute inset-0 z-[105] flex flex-col items-center justify-center bg-white dark:bg-gray-800"
+                className="absolute inset-0 z-[105] flex flex-col items-center justify-center bg-white dark:bg-[#2f2f2f]"
               >
                 {isGenerationFailed || isGenerationInterrupted ? (
                   <div className="flex flex-col items-center gap-3">
@@ -288,7 +288,7 @@ export function CanvasArea({
                   <div className="flex flex-col items-center gap-4">
                     {/* Spinner */}
                     <div className="relative w-12 h-12">
-                      <div className="absolute inset-0 rounded-full border-2 border-gray-100 dark:border-gray-700" />
+                      <div className="absolute inset-0 rounded-full border-2 border-gray-100 dark:border-neutral-700" />
                       <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-purple-500 dark:border-t-purple-400 animate-spin" />
                     </div>
                     {/* Text */}
@@ -296,7 +296,7 @@ export function CanvasArea({
                       initial={{ opacity: 0, y: 4 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.2, duration: 0.3 }}
-                      className="text-sm text-gray-400 dark:text-gray-500 font-medium"
+                      className="text-sm text-gray-400 dark:text-neutral-500 font-medium"
                     >
                       {t('stage.generatingNextPage')}
                     </motion.span>
@@ -310,7 +310,7 @@ export function CanvasArea({
           {currentScene && (
             <div
               data-canvas-page-number
-              className="absolute top-4 right-4 text-gray-200 dark:text-gray-700 font-black text-4xl opacity-50 pointer-events-none select-none mix-blend-multiply dark:mix-blend-screen"
+              className="absolute top-4 right-4 text-gray-200 dark:text-neutral-700 font-black text-4xl opacity-50 pointer-events-none select-none mix-blend-multiply dark:mix-blend-screen"
             >
               {(currentSceneIndex + 1).toString().padStart(2, '0')}
             </div>
@@ -347,7 +347,7 @@ export function CanvasArea({
                         ease: 'easeInOut',
                       },
                     }}
-                    className="w-20 h-20 rounded-full bg-white/95 dark:bg-gray-800/95 flex items-center justify-center shadow-[0_4px_30px_rgba(147,51,234,0.15),inset_0_0_0_1px_rgba(233,213,255,0.5)] dark:shadow-[0_4px_30px_rgba(147,51,234,0.3),inset_0_0_0_1px_rgba(126,34,206,0.3)]"
+                    className="w-20 h-20 rounded-full bg-white/95 dark:bg-[#2f2f2f]/95 flex items-center justify-center shadow-[0_4px_30px_rgba(147,51,234,0.15),inset_0_0_0_1px_rgba(233,213,255,0.5)] dark:shadow-[0_4px_30px_rgba(147,51,234,0.3),inset_0_0_0_1px_rgba(126,34,206,0.3)]"
                     style={{ willChange: 'transform' }}
                   >
                     <Play className="w-7 h-7 text-purple-600 dark:text-purple-400 fill-purple-600/90 dark:fill-purple-400/90 ml-0.5" />
@@ -444,8 +444,8 @@ export function CanvasArea({
         <CanvasToolbar
           className={cn(
             'shrink-0 h-9 px-2',
-            'bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl',
-            'border-t border-gray-200/40 dark:border-gray-700/40',
+            'bg-white/80 dark:bg-[#2f2f2f]/80 backdrop-blur-xl',
+            'border-t border-gray-200/40 dark:border-neutral-700/40',
           )}
           currentSceneIndex={currentSceneIndex}
           scenesCount={scenesCount}

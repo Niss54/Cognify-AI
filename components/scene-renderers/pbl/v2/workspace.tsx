@@ -67,24 +67,24 @@ function streamStatusForEvaluationKind(kind: unknown): StreamStatus {
   return 'instructor';
 }
 const PBL_WORKSPACE_THEME = {
-  '--background': 'oklch(0.205 0.055 264)',
-  '--foreground': 'oklch(0.962 0.016 260)',
-  '--card': 'oklch(0.285 0.055 263)',
-  '--card-foreground': 'oklch(0.97 0.014 260)',
-  '--popover': 'oklch(0.265 0.055 263)',
-  '--popover-foreground': 'oklch(0.97 0.014 260)',
+  '--background': '#212121',
+  '--foreground': '#ececec',
+  '--card': '#2a2a2a',
+  '--card-foreground': '#ececec',
+  '--popover': '#2f2f2f',
+  '--popover-foreground': '#ececec',
   '--primary': '#9d8cff',
-  '--primary-foreground': 'oklch(0.99 0.005 260)',
-  '--secondary': 'oklch(0.32 0.052 260)',
-  '--secondary-foreground': 'oklch(0.95 0.016 260)',
-  '--muted': 'oklch(0.305 0.046 262)',
-  '--muted-foreground': 'oklch(0.78 0.04 258)',
-  '--accent': 'oklch(0.37 0.07 260)',
-  '--accent-foreground': 'oklch(0.965 0.014 260)',
+  '--primary-foreground': '#fafafa',
+  '--secondary': '#2f2f2f',
+  '--secondary-foreground': '#ececec',
+  '--muted': '#2f2f2f',
+  '--muted-foreground': '#b4b4b4',
+  '--accent': '#3a3a3a',
+  '--accent-foreground': '#ececec',
   '--destructive': 'oklch(0.66 0.19 25)',
-  '--border': 'oklch(0.74 0.055 262 / 0.22)',
-  '--input': 'oklch(0.68 0.05 262 / 0.3)',
-  '--ring': 'oklch(0.73 0.12 282)',
+  '--border': 'rgb(255 255 255 / 10%)',
+  '--input': 'rgb(255 255 255 / 14%)',
+  '--ring': '#525252',
 } satisfies CSSVariableProperties;
 interface CompleteTaskPayload {
   project?: PBLProjectV2;
@@ -315,9 +315,8 @@ export function PBLV2Workspace({
     <div
       ref={rootRef}
       className={cn(
-        'grid h-full w-full overflow-hidden bg-background text-foreground ring-1 ring-indigo-100/[0.16]',
-        'shadow-[inset_0_1px_0_rgba(255,255,255,0.10),0_24px_72px_rgba(42,50,95,0.20)]',
-        'bg-[radial-gradient(circle_at_18%_5%,rgba(119,102,255,0.20),transparent_31%),radial-gradient(circle_at_86%_10%,rgba(20,184,166,0.17),transparent_29%),radial-gradient(circle_at_52%_105%,rgba(96,165,250,0.10),transparent_34%),linear-gradient(180deg,#182542_0%,#111c34_48%,#162743_100%)]',
+        'grid h-full w-full overflow-hidden bg-[#212121] text-[#ececec] ring-1 ring-white/10',
+        'shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_24px_72px_rgba(0,0,0,0.4)]',
       )}
       data-pbl-workspace="true"
       style={{
@@ -408,12 +407,12 @@ function WorkspaceTopBar({
   const { t } = useI18n();
   return (
     <header
-      className="relative z-40 col-span-full grid min-w-0 items-center overflow-hidden border-b border-cyan-100/[0.12] bg-[#111d35]/88 px-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.09),0_14px_42px_rgba(5,12,28,0.24)] backdrop-blur-xl"
+      className="relative z-40 col-span-full grid min-w-0 items-center overflow-hidden border-b border-white/10 bg-[#171717]/95 px-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_14px_42px_rgba(0,0,0,0.3)] backdrop-blur-xl"
       style={{
         gridTemplateColumns: `${panelWidths.sidebar}fr 6px ${panelWidths.chat}fr 6px ${panelWidths.submission}fr`,
       }}
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,rgba(157,140,255,0.20),transparent_30%),radial-gradient(circle_at_78%_0%,rgba(34,211,238,0.13),transparent_26%),linear-gradient(90deg,rgba(255,255,255,0.05),transparent_34%,rgba(255,255,255,0.035))]" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.03),transparent_34%,rgba(255,255,255,0.02))]" />
       <div className="relative flex min-w-0 flex-1 items-center gap-3">
         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-violet-200/25 bg-violet-100/[0.08] shadow-[0_0_24px_rgba(157,140,255,0.18)]">
           <Image
@@ -576,12 +575,9 @@ function Panel({ slot, children }: { readonly slot: PanelSlot; readonly children
     <div
       className={cn(
         'relative row-start-2 h-full min-w-0 overflow-hidden backdrop-blur-[2px]',
-        slot === 'sidebar' &&
-          'bg-[linear-gradient(180deg,rgba(28,39,71,0.96)_0%,rgba(22,34,62,0.94)_100%)] shadow-[inset_-18px_0_38px_rgba(5,12,28,0.10)]',
-        slot === 'chat' &&
-          'bg-[radial-gradient(circle_at_50%_0%,rgba(99,102,241,0.10),transparent_34%),linear-gradient(180deg,rgba(15,27,51,0.78)_0%,rgba(11,23,43,0.82)_100%)]',
-        slot === 'submission' &&
-          'bg-[linear-gradient(180deg,rgba(18,43,65,0.94)_0%,rgba(18,32,58,0.94)_100%)] shadow-[inset_18px_0_38px_rgba(5,12,28,0.10)]',
+        slot === 'sidebar' && 'bg-[#171717]',
+        slot === 'chat' && 'bg-[#212121]',
+        slot === 'submission' && 'bg-[#1c1c1c]',
       )}
     >
       <div className="relative z-10 h-full">{children}</div>

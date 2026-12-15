@@ -130,7 +130,7 @@ export function Whiteboard({
   if (mobile) {
     const hasContent = elementCount > 0;
     const mobileIconButton =
-      'w-11 h-11 shrink-0 grid place-items-center rounded-lg text-gray-500 dark:text-gray-400 active:bg-gray-100 dark:active:bg-gray-800 disabled:opacity-35';
+      'w-11 h-11 shrink-0 grid place-items-center rounded-lg text-gray-500 dark:text-neutral-400 active:bg-gray-100 dark:active:bg-[#2f2f2f] disabled:opacity-35';
     return (
       <AnimatePresence>
         {isOpen && (
@@ -139,10 +139,10 @@ export function Whiteboard({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1, transition: { duration: 0.18 } }}
             exit={{ opacity: 0, transition: { duration: 0.15 } }}
-            className="absolute inset-0 z-[120] flex flex-col overflow-hidden pointer-events-auto bg-white dark:bg-gray-900"
+            className="absolute inset-0 z-[120] flex flex-col overflow-hidden pointer-events-auto bg-white dark:bg-[#212121]"
           >
-            <div className="h-12 shrink-0 flex items-center gap-1 pl-3 pr-1 border-b border-gray-100 dark:border-gray-800">
-              <span className="flex-1 min-w-0 truncate text-[13px] font-semibold text-gray-800 dark:text-gray-200">
+            <div className="h-12 shrink-0 flex items-center gap-1 pl-3 pr-1 border-b border-gray-100 dark:border-neutral-800">
+              <span className="flex-1 min-w-0 truncate text-[13px] font-semibold text-gray-800 dark:text-neutral-200">
                 {t('mobileClassroom.whiteboardTitle')}
               </span>
               {hasContent && (
@@ -158,7 +158,7 @@ export function Whiteboard({
                   </button>
                   <output
                     aria-live="polite"
-                    className="min-w-[40px] text-center text-[11px] tabular-nums text-gray-500 dark:text-gray-400"
+                    className="min-w-[40px] text-center text-[11px] tabular-nums text-gray-500 dark:text-neutral-400"
                   >
                     {Math.round(zoom * 100)}%
                   </output>
@@ -205,15 +205,15 @@ export function Whiteboard({
               {!hasContent && !isClearing && (
                 <div
                   data-testid="mobile-whiteboard-empty"
-                  className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-6 text-center bg-white dark:bg-gray-900"
+                  className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-6 text-center bg-white dark:bg-[#212121]"
                 >
-                  <span className="w-11 h-11 grid place-items-center rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-400 mb-1">
+                  <span className="w-11 h-11 grid place-items-center rounded-xl bg-gray-100 dark:bg-[#2f2f2f] text-gray-400 mb-1">
                     <PencilLine className="w-5 h-5" />
                   </span>
-                  <strong className="text-[13px] font-medium text-gray-800 dark:text-gray-200">
+                  <strong className="text-[13px] font-medium text-gray-800 dark:text-neutral-200">
                     {t('whiteboard.mobileEmpty')}
                   </strong>
-                  <p className="max-w-[240px] text-[11px] leading-relaxed text-gray-500 dark:text-gray-400">
+                  <p className="max-w-[240px] text-[11px] leading-relaxed text-gray-500 dark:text-neutral-400">
                     {t('whiteboard.mobileEmptyHint')}
                   </p>
                 </div>
@@ -271,7 +271,7 @@ export function Whiteboard({
                         onClick={handleClear}
                         disabled={isClearing || elementCount === 0}
                         whileTap={{ scale: 0.9 }}
-                        className="p-2 text-gray-400 dark:text-gray-500 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors disabled:opacity-40 disabled:pointer-events-none"
+                        className="p-2 text-gray-400 dark:text-neutral-500 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors disabled:opacity-40 disabled:pointer-events-none"
                         title={t('whiteboard.clear')}
                       >
                         <motion.div
@@ -290,7 +290,7 @@ export function Whiteboard({
                           type="button"
                           onClick={ () => setHistoryOpen(!historyOpen)}
                           whileTap={{ scale: 0.9 }}
-                          className="relative p-2 text-gray-400 dark:text-gray-500 hover:text-purple-500 dark:hover:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-900/20 rounded-lg transition-colors"
+                          className="relative p-2 text-gray-400 dark:text-neutral-500 hover:text-purple-500 dark:hover:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-900/20 rounded-lg transition-colors"
                           title={t('whiteboard.history')}
                         >
                           <History className="w-4 h-4" />

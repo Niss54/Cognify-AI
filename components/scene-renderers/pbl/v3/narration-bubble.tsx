@@ -83,7 +83,7 @@ function Segment({
           // The tool calls that follow these words, in the bubble's own hand.
           <div
             // The resume button sits in the card's bottom corner; the tool line stops short of it.
-            className={`flex flex-col gap-1.5 border-t border-gray-200/70 pt-2.5 dark:border-gray-700/60 ${paused ? 'me-8' : ''}`}
+            className={`flex flex-col gap-1.5 border-t border-gray-200/70 pt-2.5 dark:border-neutral-700/60 ${paused ? 'me-8' : ''}`}
             data-testid="pbl-companion-tools"
             onClick={(event) => event.stopPropagation()}
           >

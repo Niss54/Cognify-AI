@@ -27,16 +27,16 @@
 .dark .pbl-workbench,
 .dark .pbl-history {
   color-scheme: dark;
-  --background: #111827;
-  --foreground: #dce4ef;
-  --card: #151d2b;
-  --card-foreground: #dce4ef;
-  --popover: #1a2332;
-  --popover-foreground: #dce4ef;
-  --muted: #223046;
-  --muted-foreground: #a4b0c2;
-  --border: #2b384c;
-  --input: #2b384c;
+  --background: #212121;
+  --foreground: #ececec;
+  --card: #2a2a2a;
+  --card-foreground: #ececec;
+  --popover: #2f2f2f;
+  --popover-foreground: #ececec;
+  --muted: #2f2f2f;
+  --muted-foreground: #b4b4b4;
+  --border: #3a3a3a;
+  --input: #3a3a3a;
   --primary: #3bf0a4;
   --primary-foreground: #012417;
   --accent: #153b30;
@@ -44,8 +44,8 @@
   --ring: #3bf0a4;
   --pbl-guidance: #baa4ff;
   --pbl-guidance-foreground: #20123d;
-  --pbl-assistant-bubble: #202b3d;
-  --pbl-chrome: #151d2b;
+  --pbl-assistant-bubble: #2f2f2f;
+  --pbl-chrome: #171717;
 }
 .pbl-workbench .pbl-chrome {
   background: var(--pbl-chrome);
@@ -581,7 +581,7 @@
   background: linear-gradient(180deg, rgb(18 32 48 / 18%), rgb(18 32 48 / 37%));
 }
 .dark .pbl-workbench .pbl-task-backdrop {
-  background: linear-gradient(180deg, rgb(2 6 14 / 34%), rgb(2 6 14 / 65%));
+  background: linear-gradient(180deg, rgb(0 0 0 / 34%), rgb(0 0 0 / 65%));
 }
 .pbl-workbench .pbl-task-drawer {
   border-color: color-mix(in srgb, var(--primary) 20%, var(--border));

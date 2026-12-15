@@ -78,7 +78,7 @@ export function DockEditBar({
   const hasPages = !!pager && pager.count > 0;
   const pagerButton = cn(
     ctrlBtn,
-    'h-6 w-6 text-gray-500 disabled:pointer-events-none disabled:opacity-20 dark:text-gray-400',
+    'h-6 w-6 text-gray-500 disabled:pointer-events-none disabled:opacity-20 dark:text-neutral-400',
   );
   const foldLabel = t(collapsed ? 'stage.dock.expand' : 'stage.dock.collapse');
   return (
@@ -87,7 +87,7 @@ export function DockEditBar({
         role="group"
         data-testid="edit-dock-bar"
         aria-label={t('edit.dock.globalTools')}
-        className="relative flex h-8 shrink-0 items-center gap-2 border-b border-gray-100/40 px-3 dark:border-gray-700/30"
+        className="relative flex h-8 shrink-0 items-center gap-2 border-b border-gray-100/40 px-3 dark:border-neutral-700/30"
       >
         <div className="flex shrink-0 items-center gap-1 pl-1">
           <button
@@ -101,8 +101,8 @@ export function DockEditBar({
               ctrlBtn,
               'h-6 w-6',
               railCollapsed
-                ? 'text-gray-400 dark:text-gray-500'
-                : 'text-gray-600 dark:text-gray-300',
+                ? 'text-gray-400 dark:text-neutral-500'
+                : 'text-gray-600 dark:text-neutral-300',
             )}
           >
             <LayoutList className="size-3.5" />
@@ -110,7 +110,7 @@ export function DockEditBar({
           {hasPages ? (
             <span
               data-testid="edit-page-indicator"
-              className="select-none text-[11px] font-medium tabular-nums text-gray-400 dark:text-gray-500"
+              className="select-none text-[11px] font-medium tabular-nums text-gray-400 dark:text-neutral-500"
             >
               {pager.index + 1}
               <span className="mx-px opacity-35">/</span>
@@ -133,7 +133,7 @@ export function DockEditBar({
           >
             <div
               data-testid="edit-bar-pill"
-              className="flex h-7 shrink-0 items-center gap-0.5 rounded-lg bg-gray-100/60 px-1 dark:bg-gray-800/60"
+              className="flex h-7 shrink-0 items-center gap-0.5 rounded-lg bg-gray-100/60 px-1 dark:bg-[#2f2f2f]/60"
             >
               {/* The timeline's actions land here. Playback's volume and speed, 58 wide. */}
               <div ref={barActionsRef} className="flex w-[58px] shrink-0 items-center gap-0.5" />
@@ -158,7 +158,7 @@ export function DockEditBar({
                         type="button"
                         data-testid="edit-add-page"
                         aria-label={t('edit.nav.addPage')}
-                        className={cn(ctrlBtn, 'h-6 w-7 text-gray-500 dark:text-gray-400')}
+                        className={cn(ctrlBtn, 'h-6 w-7 text-gray-500 dark:text-neutral-400')}
                       >
                         <FilePlus2 className="size-3.5" />
                       </button>
@@ -236,7 +236,7 @@ export function DockEditBar({
             onClick={onToggleCollapsed}
             title={foldLabel}
             aria-label={foldLabel}
-            className={cn(ctrlBtn, 'h-6 w-6 text-gray-500 dark:text-gray-400')}
+            className={cn(ctrlBtn, 'h-6 w-6 text-gray-500 dark:text-neutral-400')}
           >
             {collapsed ? (
               <UnfoldVertical className="size-3.5" />

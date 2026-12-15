@@ -24,7 +24,7 @@ export const wbStyles = {
   userBubble: {
     row: 'flex justify-end',
     bubble:
-      'flex max-w-[85%] flex-col gap-1.5 whitespace-pre-wrap break-words rounded-2xl rounded-br-md bg-violet-100 px-3.5 py-2.5 text-[length:var(--wb-text-base)] leading-relaxed text-slate-900 [overflow-wrap:anywhere] dark:bg-violet-500/20 dark:text-slate-100',
+      'flex max-w-[85%] flex-col gap-1.5 whitespace-pre-wrap break-words rounded-2xl rounded-br-md bg-violet-100 px-3.5 py-2.5 text-[length:var(--wb-text-base)] leading-relaxed text-slate-900 [overflow-wrap:anywhere] dark:bg-violet-500/20 dark:text-neutral-100',
     // The solid fill, for a surface that sets its own `--primary` (PBL's green). It
     // shows text and skill chips only: its caller sends no attachments.
     bubblePrimary:
@@ -34,7 +34,7 @@ export const wbStyles = {
     // element reference): 7px radius to match the composer's pill geometry, but
     // drawn in tints of the bubble's own violet instead of the composer's tones.
     materialChip:
-      'inline-flex max-w-[220px] items-center gap-1 rounded-[7px] border border-violet-300/60 bg-white/60 px-1.5 py-0.5 text-[11px] leading-4 text-slate-700 dark:border-violet-300/25 dark:bg-white/10 dark:text-slate-200',
+      'inline-flex max-w-[220px] items-center gap-1 rounded-[7px] border border-violet-300/60 bg-white/60 px-1.5 py-0.5 text-[11px] leading-4 text-slate-700 dark:border-violet-300/25 dark:bg-white/10 dark:text-neutral-200',
     chipOrdinal:
       'grid size-[14px] shrink-0 place-items-center rounded-full bg-violet-200 font-mono text-[9px] font-semibold tabular-nums dark:bg-violet-400/30',
   },

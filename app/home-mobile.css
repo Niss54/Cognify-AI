@@ -19,7 +19,7 @@
   --home-safe-inline-end: var(--safe-area-left);
 }
 .dark .home-page[data-mobile='true'] {
-  background: radial-gradient(ellipse at 10% 85%, #36276622, transparent 65%), #080f20;
+  background: #212121;
 }
 .home-history-open {
   position: absolute;
@@ -122,8 +122,8 @@
   padding: 12px 16px;
 }
 .dark .home-page[data-mobile='true'] .home-composer {
-  border-color: #31405b;
-  background: #121d31;
+  border-color: rgb(255 255 255 / 0.12);
+  background: #2f2f2f;
 }
 .home-page[data-mobile='true'] .home-profile,
 .home-page[data-mobile='true'] .home-desktop-generation {

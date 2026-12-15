@@ -134,7 +134,7 @@ export function UserProfileCard({
     return (
       <Card
         className={cn(
-          'p-5 !gap-0 shadow-xl border-muted/40 backdrop-blur-xl bg-white/80 dark:bg-slate-900/80',
+          'p-5 !gap-0 shadow-xl border-muted/40 backdrop-blur-xl bg-white/80 dark:bg-[#212121]/80',
           className,
         )}
       >
@@ -151,7 +151,7 @@ export function UserProfileCard({
   return (
     <Card
       className={cn(
-        'p-5 !gap-0 shadow-xl border-muted/40 backdrop-blur-xl bg-white/80 dark:bg-slate-900/80',
+        'p-5 !gap-0 shadow-xl border-muted/40 backdrop-blur-xl bg-white/80 dark:bg-[#212121]/80',
         className,
       )}
     >
@@ -173,11 +173,11 @@ export function UserProfileCard({
         >
           <div
             data-profile-avatar=""
-            className="size-11 rounded-full bg-gray-50 dark:bg-gray-800 overflow-hidden ring-2 ring-violet-300/50 dark:ring-violet-600/40 group-hover/avatar:ring-violet-400 dark:group-hover/avatar:ring-violet-500 transition-all"
+            className="size-11 rounded-full bg-gray-50 dark:bg-[#2f2f2f] overflow-hidden ring-2 ring-violet-300/50 dark:ring-violet-600/40 group-hover/avatar:ring-violet-400 dark:group-hover/avatar:ring-violet-500 transition-all"
           >
             <img src={avatar} alt="" className="size-full object-cover" />
           </div>
-          <div className="absolute -bottom-0.5 -right-0.5 size-4 rounded-full bg-white dark:bg-slate-800 border border-muted/60 flex items-center justify-center">
+          <div className="absolute -bottom-0.5 -right-0.5 size-4 rounded-full bg-white dark:bg-[#2f2f2f] border border-muted/60 flex items-center justify-center">
             <ChevronDown
               className={cn(
                 'size-2.5 text-muted-foreground transition-transform duration-200',
@@ -255,7 +255,7 @@ export function UserProfileCard({
                   key={url}
                   onClick={ () => pickAvatar(url)}
                   className={cn(
-                    'aspect-square w-full overflow-hidden rounded-full bg-gray-50 dark:bg-gray-800 cursor-pointer transition-all duration-150',
+                    'aspect-square w-full overflow-hidden rounded-full bg-gray-50 dark:bg-[#2f2f2f] cursor-pointer transition-all duration-150',
                     'hover:scale-110 active:scale-95',
                     avatar === url
                       ? AVATAR_SELECTED_RING

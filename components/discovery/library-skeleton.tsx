@@ -5,7 +5,7 @@ import { ThumbnailSkeleton } from './thumbnail-skeleton';
 const SKELETON_FOLDERS = 2;
 const SKELETON_COURSES = 6;
 /** The pulse the course cards use while their thumbnail loads. */
-const PULSE = 'animate-pulse bg-slate-200/70 dark:bg-slate-700/50';
+const PULSE = 'animate-pulse bg-slate-200/70 dark:bg-[#3a3a3a]/50';
 /**
  * Placeholder for the home library while its course and folder lists load.
  *
@@ -32,7 +32,7 @@ export function LibrarySkeleton (){
 function SkeletonTile({ folder = false }: { folder?: boolean }) {
   return (
     <div aria-hidden data-skeleton-tile={folder ? 'folder' : 'course'}>
-      <div className="relative w-full aspect-[16/9] rounded-2xl bg-slate-100 dark:bg-slate-800/80 overflow-hidden">
+      <div className="relative w-full aspect-[16/9] rounded-2xl bg-slate-100 dark:bg-[#2f2f2f]/80 overflow-hidden">
         {folder ? (
           <div className="absolute inset-0 flex items-center justify-center">
             <div className={`size-14 rounded-2xl ${PULSE}`} />

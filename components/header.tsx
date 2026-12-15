@@ -73,7 +73,7 @@ export function Header({
           <button
             data-testid="classroom-exit"
             onClick={ () => exitClassroom(router, searchParams)}
-            className="shrink-0 p-2 rounded-lg text-gray-400 dark:text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
+            className="shrink-0 p-2 rounded-lg text-gray-400 dark:text-neutral-500 hover:bg-gray-100 dark:hover:bg-[#2f2f2f] hover:text-gray-700 dark:hover:text-neutral-300 transition-colors"
             title={exitLabel}
             aria-label={exitLabel}
           >
@@ -90,11 +90,11 @@ export function Header({
               CommandBar title during the cross-fade. */}
           {mode !== 'edit' && (
             <div className="flex flex-col min-w-0">
-              <span className="text-[10px] uppercase tracking-widest font-bold text-gray-400 dark:text-gray-500 mb-0.5">
+              <span className="text-[10px] uppercase tracking-widest font-bold text-gray-400 dark:text-neutral-500 mb-0.5">
                 {t('stage.currentScene')}
               </span>
               <h1
-                className="text-xl font-bold text-gray-800 dark:text-gray-200 tracking-tight truncate"
+                className="text-xl font-bold text-gray-800 dark:text-neutral-200 tracking-tight truncate"
                 suppressHydrationWarning
               >
                 {currentSceneTitle || t('common.loading')}

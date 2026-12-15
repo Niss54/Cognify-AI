@@ -102,10 +102,10 @@
     --wb-code-chip-mix: 11%;
     --wb-success: #34d399;
     --wb-warning: #fbbf24;
-    --wb-code-surface: #0d1117;
-    --wb-code-line: #2d333b;
-    --wb-code-text: #c9cdd4;
-    --wb-code-muted: #9aa0a8;
+    --wb-code-surface: #171717;
+    --wb-code-line: #383838;
+    --wb-code-text: #ececec;
+    --wb-code-muted: #b4b4b4;
   }
   /* The running status dot: one expanding ring, then gone. This is the ONLY
      pulse in the timeline — the "everything is shimmering" failure mode is a

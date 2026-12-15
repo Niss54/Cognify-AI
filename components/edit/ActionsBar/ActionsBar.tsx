@@ -630,7 +630,7 @@ function SpeechClip({
     <div
       data-cue-card=""
       className={cn(
-        'relative flex h-full w-[340px] shrink-0 flex-col overflow-hidden rounded-xl border border-border/85 bg-white/75 shadow-sm transition-colors focus-within:border-violet-400 hover:border-violet-300/70 dark:bg-slate-800/50 dark:hover:border-violet-500/40',
+        'relative flex h-full w-[340px] shrink-0 flex-col overflow-hidden rounded-xl border border-border/85 bg-white/75 shadow-sm transition-colors focus-within:border-violet-400 hover:border-violet-300/70 dark:bg-[#2f2f2f]/50 dark:hover:border-violet-500/40',
         needsText && INCOMPLETE_CLIP,
       )}
     >
@@ -711,7 +711,7 @@ function DiscussionAgentSelect({
         size="sm"
         data-testid="discussion-agent"
         aria-label={t('edit.timeline.discussionAgent')}
-        className="min-w-0 max-w-[112px] data-[size=sm]:h-[22px] gap-0.5 rounded-md border-0 bg-transparent px-1 py-0 text-[11px] text-foreground/80 shadow-none transition-colors hover:bg-gray-500/[0.08] focus-visible:ring-1 focus-visible:ring-primary/50 dark:bg-transparent dark:hover:bg-gray-400/[0.08] [&_svg]:size-3 [&_svg]:opacity-60 [&>span]:flex [&>span]:min-w-0 [&>span]:items-center [&>span]:gap-1"
+        className="min-w-0 max-w-[112px] data-[size=sm]:h-[22px] gap-0.5 rounded-md border-0 bg-transparent px-1 py-0 text-[11px] text-foreground/80 shadow-none transition-colors hover:bg-gray-500/[0.08] focus-visible:ring-1 focus-visible:ring-primary/50 dark:bg-transparent dark:hover:bg-neutral-400/[0.08] [&_svg]:size-3 [&_svg]:opacity-60 [&>span]:flex [&>span]:min-w-0 [&>span]:items-center [&>span]:gap-1"
       >
         <SelectValue placeholder={t('edit.timeline.discussionAgentUnset')} />
       </SelectTrigger>
@@ -827,7 +827,7 @@ function DiscussionClip({
     <div
       data-cue-card=""
       className={cn(
-        'relative flex h-full w-[240px] shrink-0 flex-col overflow-hidden rounded-xl border border-gray-200/80 bg-white/70 shadow-sm transition-colors focus-within:border-violet-400 hover:border-violet-300/70 dark:border-gray-700/60 dark:bg-slate-800/50 dark:hover:border-violet-500/40',
+        'relative flex h-full w-[240px] shrink-0 flex-col overflow-hidden rounded-xl border border-gray-200/80 bg-white/70 shadow-sm transition-colors focus-within:border-violet-400 hover:border-violet-300/70 dark:border-neutral-700/60 dark:bg-[#2f2f2f]/50 dark:hover:border-violet-500/40',
         needsTopic && INCOMPLETE_CLIP,
       )}
     >
@@ -951,7 +951,7 @@ function CueMarker({
         if (bound) onPick();
       }}
       className={cn(
-        'relative flex h-full w-[104px] shrink-0 flex-col overflow-hidden rounded-xl border border-gray-200/80 bg-white/65 shadow-sm transition-colors dark:border-gray-700/60 dark:bg-slate-800/40',
+        'relative flex h-full w-[104px] shrink-0 flex-col overflow-hidden rounded-xl border border-gray-200/80 bg-white/65 shadow-sm transition-colors dark:border-neutral-700/60 dark:bg-[#2f2f2f]/40',
         bound
           ? 'cursor-pointer hover:border-violet-300/70 dark:hover:border-violet-500/40'
           : 'cursor-grab active:cursor-grabbing',
@@ -1062,12 +1062,12 @@ function NodeDot({
         if (bound) onPick();
       }}
       className={cn(
-        'grid size-5 place-items-center ring-2 ring-white transition-transform hover:scale-110 dark:ring-slate-900',
+        'grid size-5 place-items-center ring-2 ring-white transition-transform hover:scale-110 dark:ring-neutral-900',
         isDiscussion ? 'rounded-[7px]' : 'rounded-full',
         needsTarget
           ? 'text-amber-600 bg-amber-100 ring-amber-200 animate-pulse dark:bg-amber-500/20 dark:text-amber-400'
           : isDiscussion
-            ? 'bg-yellow-400 text-yellow-900 ring-yellow-200 dark:bg-yellow-500 dark:text-slate-900 dark:ring-yellow-500/30'
+            ? 'bg-yellow-400 text-yellow-900 ring-yellow-200 dark:bg-yellow-500 dark:text-neutral-900 dark:ring-yellow-500/30'
             : m.glyph,
         bound
           ? 'cursor-pointer'
@@ -1458,7 +1458,7 @@ export function ActionsBar({ sceneId }: { sceneId: string }) {
                         <span
                           data-testid="speech-number"
                           // The axis runs behind it; the dock's own ground lets the digits read.
-                          className="absolute left-full top-1/2 ml-1 -translate-y-1/2 rounded-sm bg-[#fdfdfd] px-0.5 font-mono text-[10px] font-semibold leading-[14px] tabular-nums text-muted-foreground dark:bg-[#182332]"
+                          className="absolute left-full top-1/2 ml-1 -translate-y-1/2 rounded-sm bg-[#fdfdfd] px-0.5 font-mono text-[10px] font-semibold leading-[14px] tabular-nums text-muted-foreground dark:bg-[#2a2a2a]"
                         >
                           {String(si).padStart(2, '0')}
                         </span>

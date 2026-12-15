@@ -75,7 +75,7 @@ function ExportMenuItem({
       {description ? (
         <div>
           <div>{label}</div>
-          <div className="text-[11px] text-gray-400 dark:text-gray-500">{description}</div>
+          <div className="text-[11px] text-gray-400 dark:text-neutral-500">{description}</div>
         </div>
       ) : (
         <span>{label}</span>
@@ -204,7 +204,7 @@ export function HeaderControls({
             title={t('stage.openInWorkspaceHint')}
             className={cn(
               'inline-flex shrink-0 items-center justify-center rounded-lg border shadow-sm transition-colors',
-              'bg-white/80 dark:bg-gray-800/70 border-gray-200/70 dark:border-gray-700/60',
+              'bg-white/80 dark:bg-[#2f2f2f]/70 border-gray-200/70 dark:border-neutral-700/60',
               'text-violet-600 dark:text-violet-300 hover:border-violet-300 dark:hover:border-violet-500/50',
               compact ? 'size-8' : 'size-9',
             )}
@@ -227,8 +227,8 @@ export function HeaderControls({
           className={cn(
             'shrink-0 p-2 rounded-full transition-all',
             canExport && !anyExporting
-              ? 'text-gray-400 dark:text-gray-500 hover:bg-white dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-gray-200 hover:shadow-sm'
-              : 'text-gray-300 dark:text-gray-600 cursor-not-allowed opacity-50',
+              ? 'text-gray-400 dark:text-neutral-500 hover:bg-white dark:hover:bg-[#3a3a3a] hover:text-gray-800 dark:hover:text-neutral-200 hover:shadow-sm'
+              : 'text-gray-300 dark:text-neutral-600 cursor-not-allowed opacity-50',
           )}
           aria-label={exportLabel}
         >
@@ -281,7 +281,7 @@ export function HeaderControls({
             <Package className="w-4 h-4 text-gray-400 shrink-0" aria-hidden="true" />
             <div>
               <div>{t('export.resourcePack')}</div>
-              <div className="text-[11px] text-gray-400 dark:text-gray-500">
+              <div className="text-[11px] text-gray-400 dark:text-neutral-500">
                 {t('export.resourcePackDesc')}
               </div>
             </div>
@@ -323,7 +323,7 @@ export function HeaderControls({
             <FileCode className="w-4 h-4 text-gray-400 shrink-0" aria-hidden="true" />
             <div>
               <div>{t('export.html')}</div>
-              <div className="text-[11px] text-gray-400 dark:text-gray-500">
+              <div className="text-[11px] text-gray-400 dark:text-neutral-500">
                 {t('export.htmlDesc')}
               </div>
             </div>
@@ -372,7 +372,7 @@ export function HeaderControls({
               onSelect={exportScriptDocx}
               icon={
                 <NotebookText
-                  className="w-4 h-4 text-gray-400 dark:text-gray-500"
+                  className="w-4 h-4 text-gray-400 dark:text-neutral-500"
                   aria-hidden="true"
                 />
               }
@@ -385,7 +385,7 @@ export function HeaderControls({
           <ExportMenuItem
             disabled={!canExport}
             onSelect={ () => setVideoDialogOpen(true)}
-            className="border-t border-gray-200 dark:border-gray-700"
+            className="border-t border-gray-200 dark:border-neutral-700"
             title={canExport ? undefined : t('export.mediaPending')}
             icon={<Film className="w-4 h-4 text-gray-400 shrink-0" />}
             label={t('export.video')}
@@ -396,7 +396,7 @@ export function HeaderControls({
           // Someone else's course: how to make an editable copy of their own.
           <p
             data-testid="export-viewer-copy-hint"
-            className="mx-2 mt-1 mb-1 max-w-[260px] border-t border-gray-200 pt-2 text-[11px] leading-snug text-gray-400 dark:border-gray-700 dark:text-gray-500"
+            className="mx-2 mt-1 mb-1 max-w-[260px] border-t border-gray-200 pt-2 text-[11px] leading-snug text-gray-400 dark:border-neutral-700 dark:text-neutral-500"
           >
             {t('export.viewerCopyHint', {
               zip: t('export.classroomZip'),
@@ -412,7 +412,7 @@ export function HeaderControls({
     if (workbenchCluster) return workbenchCluster;
     return onToggleEditMode ? (
       <div className="flex items-center gap-2">
-        <span className="text-sm font-medium text-gray-600 dark:text-gray-300">
+        <span className="text-sm font-medium text-gray-600 dark:text-neutral-300">
           {t('stage.editToggle')}
         </span>
         <Switch
@@ -439,7 +439,7 @@ export function HeaderControls({
             'shrink-0 flex items-center gap-1 backdrop-blur-md shadow-sm rounded-full',
             compact
               ? 'bg-zinc-100/70 dark:bg-zinc-800/70 border border-zinc-200/60 dark:border-zinc-700/60 px-1.5 py-1'
-              : 'bg-white/60 dark:bg-gray-800/60 border border-gray-100/50 dark:border-gray-700/50 px-2 py-1.5',
+              : 'bg-white/60 dark:bg-[#2f2f2f]/60 border border-gray-100/50 dark:border-neutral-700/50 px-2 py-1.5',
           )}
         >
           {/* Language — Radix DropdownMenu so its menu portals to body
@@ -451,7 +451,7 @@ export function HeaderControls({
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
               <button
-                className="p-2 rounded-full text-gray-400 dark:text-gray-500 hover:bg-white dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-gray-200 hover:shadow-sm transition-all group"
+                className="p-2 rounded-full text-gray-400 dark:text-neutral-500 hover:bg-white dark:hover:bg-[#3a3a3a] hover:text-gray-800 dark:hover:text-neutral-200 hover:shadow-sm transition-all group"
                 aria-label={t('settings.theme')}
               >
                 {theme === 'light' && <Sun className="w-4 h-4" />}
@@ -499,7 +499,7 @@ export function HeaderControls({
           {/* Settings */}
           <button
             onClick={ () => setSettingsOpen(true)}
-            className="p-2 rounded-full text-gray-400 dark:text-gray-500 hover:bg-white dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-gray-200 hover:shadow-sm transition-all group"
+            className="p-2 rounded-full text-gray-400 dark:text-neutral-500 hover:bg-white dark:hover:bg-[#3a3a3a] hover:text-gray-800 dark:hover:text-neutral-200 hover:shadow-sm transition-all group"
             aria-label={t('settings.title')}
           >
             <Settings className="w-4 h-4 group-hover:rotate-90 transition-transform duration-500" />
@@ -538,11 +538,11 @@ export function HeaderControls({
         <label
           className={cn(
             'shrink-0 inline-flex items-center gap-2.5 rounded-full border shadow-sm transition-colors duration-200',
-            'bg-white/60 dark:bg-gray-800/60 backdrop-blur-md',
+            'bg-white/60 dark:bg-[#2f2f2f]/60 backdrop-blur-md',
             compact ? 'h-8 px-2.5' : 'h-9 px-3',
             editChecked
               ? 'border-violet-500/60 dark:border-violet-400/60'
-              : 'border-gray-100/50 dark:border-gray-700/50',
+              : 'border-gray-100/50 dark:border-neutral-700/50',
             editDisabled
               ? 'opacity-60 cursor-not-allowed'
               : 'cursor-pointer hover:border-violet-400/60 dark:hover:border-violet-500/50',
@@ -563,7 +563,7 @@ export function HeaderControls({
               'text-[11px] font-bold uppercase tracking-[0.14em] tabular-nums select-none transition-colors duration-200',
               editChecked
                 ? 'text-violet-600 dark:text-violet-300'
-                : 'text-gray-500 dark:text-gray-400',
+                : 'text-gray-500 dark:text-neutral-400',
             )}
           >
             {t('stage.editToggle')}

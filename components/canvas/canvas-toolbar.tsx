@@ -74,11 +74,11 @@ export interface CanvasToolbarProps {
 export const ctrlBtn = cn(
   'relative w-7 h-7 rounded-md flex items-center justify-center',
   'transition-all duration-150 outline-none cursor-pointer',
-  'hover:bg-gray-500/[0.08] dark:hover:bg-gray-400/[0.08] active:scale-90',
+  'hover:bg-gray-500/[0.08] dark:hover:bg-neutral-400/[0.08] active:scale-90',
 );
 /* Subtle separator */
 export function CtrlDivider (){
-  return <div className="w-px h-3 bg-gray-200/80 dark:bg-gray-700/60 mx-0.5 shrink-0" />;
+  return <div className="w-px h-3 bg-gray-200/80 dark:bg-[#3a3a3a]/60 mx-0.5 shrink-0" />;
 }
 export function CanvasToolbar({
   mobile = false,
@@ -151,8 +151,8 @@ export function CanvasToolbar({
               ctrlBtn,
               'w-6 h-6',
               sidebarCollapsed
-                ? 'text-gray-400 dark:text-gray-500'
-                : 'text-gray-600 dark:text-gray-300',
+                ? 'text-gray-400 dark:text-neutral-500'
+                : 'text-gray-600 dark:text-neutral-300',
             )}
             aria-expanded={!sidebarCollapsed}
             title={t(sidebarCollapsed ? 'edit.nav.expand' : 'edit.nav.collapse')}
@@ -161,7 +161,7 @@ export function CanvasToolbar({
             <LayoutList className="w-3.5 h-3.5" />
           </button>
         )}
-        <span className="text-[11px] text-gray-400 dark:text-gray-500 tabular-nums select-none font-medium">
+        <span className="text-[11px] text-gray-400 dark:text-neutral-500 tabular-nums select-none font-medium">
           {currentSceneIndex + 1}
           <span className="opacity-35 mx-px">/</span>
           {scenesCount}
@@ -177,7 +177,7 @@ export function CanvasToolbar({
             'inline-flex items-center gap-0.5 px-1 h-7',
             isPresenting
               ? '' /* Single visual layer in fullscreen — buttons sit inside outer pill directly */
-              : 'bg-gray-100/60 dark:bg-gray-800/60 rounded-lg',
+              : 'bg-gray-100/60 dark:bg-[#2f2f2f]/60 rounded-lg',
           )}
         >
           {/* Volume with vertical popover slider */}
@@ -205,10 +205,10 @@ export function CanvasToolbar({
                   ctrlBtn,
                   'w-6 h-6',
                   !ttsEnabled
-                    ? 'text-gray-300 dark:text-gray-600 cursor-not-allowed'
+                    ? 'text-gray-300 dark:text-neutral-600 cursor-not-allowed'
                     : ttsMuted
                       ? 'text-red-500 dark:text-red-400'
-                      : 'text-gray-500 dark:text-gray-400',
+                      : 'text-gray-500 dark:text-neutral-400',
                 )}
                 aria-label={t('mobileClassroom.volume')}
                 aria-expanded={volumeHover}
@@ -289,7 +289,7 @@ export function CanvasToolbar({
                       'active:scale-90',
                       playbackSpeed !== 1
                         ? 'text-violet-600 dark:text-violet-400 bg-violet-500/10 dark:bg-violet-400/10'
-                        : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200',
+                        : 'text-gray-500 dark:text-neutral-400 hover:text-gray-700 dark:hover:text-neutral-200',
                     )}
                     aria-label="Playback speed"
                   >
@@ -313,7 +313,7 @@ export function CanvasToolbar({
               disabled={!canGoPrev}
               className={cn(
                 ctrlBtn,
-                'w-6 h-6 text-gray-500 dark:text-gray-400 disabled:opacity-20 disabled:pointer-events-none',
+                'w-6 h-6 text-gray-500 dark:text-neutral-400 disabled:opacity-20 disabled:pointer-events-none',
               )}
               aria-label="Previous scene"
             >
@@ -352,12 +352,12 @@ export function CanvasToolbar({
                     e.stopPropagation();
                     onContinueDiscussion();
                   }}
-                  className="flex items-center gap-1.5 h-6 px-2.5 rounded-md border border-purple-200 dark:border-purple-700 bg-white/70 dark:bg-gray-800/70 text-purple-600 dark:text-purple-300 text-[11px] font-semibold whitespace-nowrap hover:bg-purple-50 dark:hover:bg-purple-900/20 active:scale-95 transition-all cursor-pointer"
+                  className="flex items-center gap-1.5 h-6 px-2.5 rounded-md border border-purple-200 dark:border-purple-700 bg-white/70 dark:bg-[#2f2f2f]/70 text-purple-600 dark:text-purple-300 text-[11px] font-semibold whitespace-nowrap hover:bg-purple-50 dark:hover:bg-purple-900/20 active:scale-95 transition-all cursor-pointer"
                   title={t('roundtable.softClosing')}
                 >
                   <span data-discussion-label>{t('roundtable.softClosing')}</span>
                   {remainingSoftCloseSeconds !== undefined && (
-                    <span className="text-[9px] font-medium tabular-nums text-gray-400 dark:text-gray-500">
+                    <span className="text-[9px] font-medium tabular-nums text-gray-400 dark:text-neutral-500">
                       {remainingSoftCloseSeconds}s
                     </span>
                   )}
@@ -373,7 +373,7 @@ export function CanvasToolbar({
                 'w-7 h-6',
                 engineState === 'playing'
                   ? 'text-violet-600 dark:text-violet-400'
-                  : 'text-gray-500 dark:text-gray-400',
+                  : 'text-gray-500 dark:text-neutral-400',
               )}
               aria-label={engineState === 'playing' ? 'Pause' : 'Play'}
             >
@@ -393,7 +393,7 @@ export function CanvasToolbar({
               disabled={!canGoNext}
               className={cn(
                 ctrlBtn,
-                'w-6 h-6 text-gray-500 dark:text-gray-400 disabled:opacity-20 disabled:pointer-events-none',
+                'w-6 h-6 text-gray-500 dark:text-neutral-400 disabled:opacity-20 disabled:pointer-events-none',
               )}
               aria-label="Next scene"
             >
@@ -415,7 +415,7 @@ export function CanvasToolbar({
                       'w-8 h-6',
                       autoPlayLecture
                         ? 'text-violet-600 dark:text-violet-400'
-                        : 'text-gray-500 dark:text-gray-400',
+                        : 'text-gray-500 dark:text-neutral-400',
                     )}
                     aria-label="Auto-play"
                   >
@@ -441,7 +441,7 @@ export function CanvasToolbar({
               'w-6 h-6',
               whiteboardOpen
                 ? 'text-violet-600 dark:text-violet-400'
-                : 'text-gray-500 dark:text-gray-400',
+                : 'text-gray-500 dark:text-neutral-400',
             )}
             title={whiteboardOpen ? t('whiteboard.minimize') : t('whiteboard.open')}
             aria-label={whiteboardOpen ? t('whiteboard.minimize') : t('whiteboard.open')}
@@ -468,7 +468,7 @@ export function CanvasToolbar({
                 'relative flex h-6 w-6 items-center justify-center rounded-md transition-all',
                 elementPickActive
                   ? 'bg-violet-500/15 text-violet-700 ring-1 ring-violet-400/40 dark:text-violet-300'
-                  : 'text-gray-500 hover:bg-gray-500/[0.08] dark:text-gray-400',
+                  : 'text-gray-500 hover:bg-gray-500/[0.08] dark:text-neutral-400',
                 !canPickSlideElement && 'cursor-not-allowed opacity-35',
               )}
               aria-label={t('chat.elementReference.button')}
@@ -494,7 +494,7 @@ export function CanvasToolbar({
             data-testid="dock-fold"
             aria-expanded={!dockCollapsed}
             onClick={onToggleDock}
-            className={cn(ctrlBtn, 'w-6 h-6 text-gray-500 dark:text-gray-400')}
+            className={cn(ctrlBtn, 'w-6 h-6 text-gray-500 dark:text-neutral-400')}
             aria-label={t(dockCollapsed ? 'stage.dock.expand' : 'stage.dock.collapse')}
             title={t(dockCollapsed ? 'stage.dock.expand' : 'stage.dock.collapse')}
           >
@@ -513,7 +513,7 @@ export function CanvasToolbar({
               'w-6 h-6',
               isPresenting
                 ? 'text-violet-600 dark:text-violet-400'
-                : 'text-gray-500 dark:text-gray-400',
+                : 'text-gray-500 dark:text-neutral-400',
             )}
             aria-label={presentationLabel}
             title={presentationLabel}
@@ -532,8 +532,8 @@ export function CanvasToolbar({
               ctrlBtn,
               'w-6 h-6',
               chatCollapsed
-                ? 'text-gray-400 dark:text-gray-500'
-                : 'text-gray-600 dark:text-gray-300',
+                ? 'text-gray-400 dark:text-neutral-500'
+                : 'text-gray-600 dark:text-neutral-300',
             )}
             aria-label={t(chatCollapsed ? 'stage.chatPanel.expand' : 'stage.chatPanel.collapse')}
             title={t(chatCollapsed ? 'stage.chatPanel.expand' : 'stage.chatPanel.collapse')}

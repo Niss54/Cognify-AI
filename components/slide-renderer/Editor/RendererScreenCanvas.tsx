@@ -86,10 +86,10 @@ export function PlaybackVideoContent({
   if (showDisabled) {
     return (
       <div
-        className="flex h-full w-full items-center justify-center rounded bg-gray-50 dark:bg-gray-900/20"
+        className="flex h-full w-full items-center justify-center rounded bg-gray-50 dark:bg-[#212121]/20"
         data-media-state="disabled"
       >
-        <div className="flex items-center gap-1 px-2 py-1 text-[10px] font-medium text-gray-500 dark:text-gray-400">
+        <div className="flex items-center gap-1 px-2 py-1 text-[10px] font-medium text-gray-500 dark:text-neutral-400">
           <VideoOff className="h-3 w-3 shrink-0" />
           <span>{t('settings.mediaGenerationDisabled')}</span>
         </div>
@@ -216,10 +216,10 @@ export function PlaybackImageContent({
   if (state === 'disabled') {
     return (
       <div
-        className="flex h-full w-full items-center justify-center bg-gray-50 dark:bg-gray-900/20"
+        className="flex h-full w-full items-center justify-center bg-gray-50 dark:bg-[#212121]/20"
         data-media-state="disabled"
       >
-        <div className="flex items-center gap-1 px-2 py-1 text-[10px] font-medium text-gray-500 dark:text-gray-400">
+        <div className="flex items-center gap-1 px-2 py-1 text-[10px] font-medium text-gray-500 dark:text-neutral-400">
           <ImageOff className="h-3 w-3 shrink-0" />
           <span>{t('settings.mediaGenerationDisabled')}</span>
         </div>

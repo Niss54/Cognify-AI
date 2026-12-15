@@ -289,7 +289,7 @@ export function BubbleTools({ tools, t }: { tools: readonly ToolPart[]; t: Trans
           <li
             key={part.id}
             data-status={part.status}
-            className="flex h-6 min-w-0 shrink-0 snap-start items-center gap-2 text-[13px] leading-6 text-gray-500 dark:text-gray-400"
+            className="flex h-6 min-w-0 shrink-0 snap-start items-center gap-2 text-[13px] leading-6 text-gray-500 dark:text-neutral-400"
           >
             <span className="grid size-4 shrink-0 place-items-center">
               {running ? (
@@ -302,7 +302,7 @@ export function BubbleTools({ tools, t }: { tools: readonly ToolPart[]; t: Trans
             </span>
             <Icon size={13} className="shrink-0 opacity-70" aria-hidden="true" />
             <span
-              className={`shrink-0 ${running ? 'font-medium text-gray-800 dark:text-gray-100' : ''}`}
+              className={`shrink-0 ${running ? 'font-medium text-gray-800 dark:text-neutral-100' : ''}`}
             >
               {label}
             </span>

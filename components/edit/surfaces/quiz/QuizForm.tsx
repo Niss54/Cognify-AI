@@ -45,7 +45,7 @@ export function QuizForm (){
     <div
       // The ground the learner's quiz sits on (`QuizView`), so a page keeps its
       // colour when the mode changes.
-      className="h-full w-full overflow-y-auto bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-900"
+      className="h-full w-full overflow-y-auto bg-gradient-to-b from-gray-50 to-white dark:from-[#212121] dark:to-[#212121]"
       data-testid="quiz-surface"
     >
       <div

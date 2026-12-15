@@ -117,7 +117,7 @@ export function PBLV2Completion({ project, onBack }: Props) {
           stages: report.stageCount,
         }));
   return (
-    <div className="relative h-full w-full overflow-y-auto bg-[radial-gradient(circle_at_20%_10%,rgba(124,92,255,0.18),transparent_32%),radial-gradient(circle_at_88%_0%,rgba(34,211,238,0.14),transparent_30%),linear-gradient(135deg,#0b1220_0%,#111c33_52%,#0a1020_100%)] text-slate-100">
+    <div className="relative h-full w-full overflow-y-auto bg-[#212121] text-[#ececec]">
       <div className="m-auto w-full max-w-6xl px-8 py-10">
         {onBack && (
           <button

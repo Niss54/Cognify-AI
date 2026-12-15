@@ -96,10 +96,10 @@ export function LectureNotesView({
         <div className="w-12 h-12 bg-purple-50 dark:bg-purple-900/20 rounded-2xl flex items-center justify-center mb-3 text-purple-300 dark:text-purple-600 ring-1 ring-purple-100 dark:ring-purple-800/30">
           <BookOpen className="w-6 h-6" />
         </div>
-        <p className="text-xs font-medium text-gray-500 dark:text-gray-400">
+        <p className="text-xs font-medium text-gray-500 dark:text-neutral-400">
           {t('chat.lectureNotes.empty')}
         </p>
-        <p className="text-[10px] text-gray-400 dark:text-gray-500 mt-1">
+        <p className="text-[10px] text-gray-400 dark:text-neutral-500 mt-1">
           {t('chat.lectureNotes.emptyHint')}
         </p>
       </div>
@@ -123,7 +123,7 @@ export function LectureNotesView({
               'relative mb-3 last:mb-0 rounded-lg px-3 py-2.5 transition-colors duration-200',
               isCurrent
                 ? 'bg-purple-50/80 dark:bg-purple-950/25 ring-1 ring-purple-200/60 dark:ring-purple-700/30'
-                : 'bg-gray-50/50 dark:bg-gray-800/30',
+                : 'bg-gray-50/50 dark:bg-[#2f2f2f]/30',
             )}
           >
             {/* Page label row */}
@@ -134,7 +134,7 @@ export function LectureNotesView({
                   'w-2 h-2 rounded-full shrink-0',
                   isCurrent
                     ? 'bg-purple-500 dark:bg-purple-400 shadow-sm shadow-purple-400/40'
-                    : 'bg-gray-300 dark:bg-gray-600',
+                    : 'bg-gray-300 dark:bg-[#4a4a4a]',
                 )}
               />
               <span
@@ -142,7 +142,7 @@ export function LectureNotesView({
                   'text-[10px] font-semibold tracking-wide',
                   isCurrent
                     ? 'text-purple-600 dark:text-purple-400'
-                    : 'text-gray-400 dark:text-gray-500',
+                    : 'text-gray-400 dark:text-neutral-500',
                 )}
               >
                 {pageLabel}
@@ -155,7 +155,7 @@ export function LectureNotesView({
             </div>
 
             {/* Scene title */}
-            <h4 className="text-[13px] font-bold text-gray-800 dark:text-gray-100 mb-1.5 leading-snug pl-4">
+            <h4 className="text-[13px] font-bold text-gray-800 dark:text-neutral-100 mb-1.5 leading-snug pl-4">
               {note.sceneTitle}
             </h4>
 
@@ -263,7 +263,7 @@ export function LectureNotesView({
                           'block w-full text-left rounded-md px-1 py-0.5 text-[12px] leading-[1.8] transition-colors',
                           isActiveSpeech
                             ? 'bg-purple-100/80 text-purple-800 dark:bg-purple-900/35 dark:text-purple-200'
-                            : 'text-gray-700 dark:text-gray-300',
+                            : 'text-gray-700 dark:text-neutral-300',
                           canJump
                             ? 'cursor-pointer hover:bg-purple-50 dark:hover:bg-purple-950/25'
                             : 'cursor-default',
@@ -277,7 +277,7 @@ export function LectureNotesView({
                   return (
                     <p
                       key={i}
-                      className="text-[12px] leading-[1.8] text-gray-700 dark:text-gray-300"
+                      className="text-[12px] leading-[1.8] text-gray-700 dark:text-neutral-300"
                     >
                       {content}
                     </p>

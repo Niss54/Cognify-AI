@@ -285,7 +285,7 @@ body:has([data-classroom-stage][data-mobile='true']) {
     border-color 0.2s;
 }
 .dark .mobile-roundtable-role {
-  background: #17161f;
+  background: #2a2a2a;
 }
 .mobile-roundtable-role strong {
   max-width: 68px;
@@ -461,7 +461,7 @@ body:has([data-classroom-stage][data-mobile='true']) {
   padding-inline-start: 12px;
 }
 .dark .mobile-roundtable-input {
-  background: #20202a;
+  background: #2f2f2f;
 }
 .mobile-roundtable-input textarea {
   flex: 1;
@@ -583,7 +583,7 @@ body:has([data-classroom-stage][data-mobile='true']) {
   padding: 12px;
 }
 .dark [data-mobile-notes] {
-  background: #111019;
+  background: #212121;
 }
 [data-mobile-notes] > [data-scene-id] {
   background: var(--background);

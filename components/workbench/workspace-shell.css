@@ -137,27 +137,20 @@
   color: var(--ws-ink);
 }
 .dark .ws-root {
-  --ws-canvas-top: #020617; /* slate-950 */
-  --ws-canvas-bottom: #0f172a; /* slate-900 */
-  --ws-rail: rgba(15, 23, 42, 0.62);
-  --ws-surface: rgba(15, 23, 42, 0.78);
-  /* Dark's ramp was already the better of the two — it cleared AA at every step
-     that carries text — so it is lifted only at the top and the bottom, to keep
-     the ROLES the same distance apart in both themes:
-       ink    16.8:1  soft  11.7:1  mute  6.8:1  faint  3.6:1 (decoration)
-     Everything dark gains from this pass it gains from usage, not from the
-     ramp: counts and labels moved off `faint`, and the rail's buttons stopped
-     resting at 45% opacity. */
-  --ws-ink: #f8fafc; /* slate-50  */
-  --ws-ink-soft: #cbd5e1; /* slate-300 */
-  --ws-ink-mute: #94a3b8; /* slate-400 */
-  --ws-ink-faint: #64748b; /* slate-500 — decoration only */
+  --ws-canvas-top: #212121;
+  --ws-canvas-bottom: #212121;
+  --ws-rail: #171717;
+  --ws-surface: rgba(38, 38, 38, 0.88);
+  --ws-ink: #ececec;
+  --ws-ink-soft: #d4d4d4;
+  --ws-ink-mute: #b4b4b4;
+  --ws-ink-faint: #737373;
   --ws-line: rgba(255, 255, 255, 0.12);
-  --ws-line-soft: rgba(255, 255, 255, 0.07);
+  --ws-line-soft: rgba(255, 255, 255, 0.08);
   --ws-tint: rgba(255, 255, 255, 0.06);
   --ws-tint-strong: rgba(255, 255, 255, 0.1);
-  --ws-raised: #1e293b; /* slate-800 — one step above the slate-900 canvas */
-  --ws-accent: #a78bfa; /* violet-400 reads on slate-950 */
+  --ws-raised: #2f2f2f;
+  --ws-accent: #a78bfa;
   --ws-accent-thread: rgba(167, 139, 250, 0.36);
   --ws-accent-wash: rgba(167, 139, 250, 0.1);
   --ws-lift:
@@ -166,10 +159,10 @@
   --ws-lift-focus:
     0 0 0 1px var(--ws-accent-thread), 0 0 0 4px var(--ws-accent-wash),
     0 2px 4px -1px rgba(0, 0, 0, 0.3), 0 10px 20px -5px rgba(0, 0, 0, 0.36),
-    0 26px 48px -16px rgba(0, 0, 0, 0.44), 0 44px 76px -36px rgba(167, 139, 250, 0.2);
+    0 26px 48px -16px rgba(0, 0, 0, 0.44);
   --ws-lift-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 10px -4px rgba(0, 0, 0, 0.34);
   --ws-lift-sm-hover: 0 2px 4px rgba(0, 0, 0, 0.34), 0 8px 16px -6px rgba(0, 0, 0, 0.4);
-  --ws-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)' opacity='0.085'/%3E%3C/svg%3E");
+  --ws-grain: none;
 }
 /* ── Atmosphere ──────────────────────────────────────────────────────────
    The lamp rides on the scrolling column itself: `background-attachment` is
@@ -202,10 +195,7 @@
     top left;
 }
 .dark .ws-canvas {
-  background-image:
-    radial-gradient(62% 36% at 50% 43%, rgba(167, 139, 250, 0.075), rgba(167, 139, 250, 0) 70%),
-    radial-gradient(36% 22% at 50% 47%, rgba(226, 232, 240, 0.045), rgba(226, 232, 240, 0) 72%),
-    var(--ws-grain);
+  background-image: none;
 }
 /* The rail is the product's chrome material — translucent white over the
    canvas gradient, blurred, hairline edge. Same glass as the home's floating
@@ -1634,11 +1624,8 @@
   background-attachment: local;
 }
 .dark .ws-root .ws-canvas {
-  background-color: #0b1020;
-  background-image:
-    radial-gradient(900px 420px at 50% 18%, rgba(139, 92, 246, 0.14), transparent 70%),
-    radial-gradient(700px 500px at 92% 85%, rgba(124, 58, 237, 0.1), transparent 70%),
-    radial-gradient(600px 400px at 6% 70%, rgba(59, 130, 246, 0.08), transparent 70%);
+  background-color: #212121;
+  background-image: none;
 }
 /* The phone's bar (`WorkspaceMobileBar`) is the top of the same canvas, not a
    strip of chrome above it: it takes the canvas base so the page runs up to it. */
@@ -1655,11 +1642,8 @@
   background-position: top center;
 }
 .dark .ws-root .ws-mobile-bar {
-  background-color: #0b1020;
-  background-image:
-    radial-gradient(900px 420px at 50% 18%, rgba(139, 92, 246, 0.14), transparent 70%),
-    radial-gradient(700px 500px at 92% 85%, rgba(124, 58, 237, 0.1), transparent 70%),
-    radial-gradient(600px 400px at 6% 70%, rgba(59, 130, 246, 0.08), transparent 70%);
+  background-color: #212121;
+  background-image: none;
 }
 /* ── Rail ── */
 .ws-root .ws-rail {
@@ -1668,8 +1652,8 @@
   box-shadow: inset -1px 0 0 0 rgba(15, 23, 42, 0.07);
 }
 .dark .ws-root .ws-rail {
-  background-color: rgba(15, 23, 42, 0.86);
-  box-shadow: inset -1px 0 0 0 rgba(255, 255, 255, 0.07);
+  background-color: #171717;
+  box-shadow: inset -1px 0 0 0 rgba(255, 255, 255, 0.08);
 }
 .ws-root .ws-new {
   background-color: #fff;
@@ -1799,7 +1783,7 @@
   box-shadow: 0 0 0 2px #fff;
 }
 .dark .ws-avatar-badge {
-  box-shadow: 0 0 0 2px #0f172a;
+  box-shadow: 0 0 0 2px #171717;
 }
 .ws-account {
   display: flex;
@@ -2202,7 +2186,7 @@
   background: linear-gradient(135deg, #f3f0ff, #eef4ff);
 }
 .dark .ws-course-card-blank {
-  background: linear-gradient(135deg, rgba(139, 92, 246, 0.12), rgba(59, 130, 246, 0.08));
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
 }
 .ws-course-card-status {
   position: absolute;
@@ -2242,7 +2226,7 @@
   gap: 6px;
 }
 .dark .ws-root .ws-classroom-head {
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(23, 23, 23, 0.92);
 }
 .ws-vsep {
   width: 1px;
@@ -2319,7 +2303,7 @@
   background: linear-gradient(180deg, #f7f7fb, #f3f2f9);
 }
 .dark .ws-root .ws-classroom-fullscreen {
-  background: linear-gradient(180deg, #0b1020, #0f172a);
+  background: #212121;
 }
 /* ── Home ── */
 .ws-gh-pill {
@@ -2360,10 +2344,10 @@
   border-color: #cfc5ff;
 }
 .dark .ws-root .ws-composer {
-  border-color: rgba(167, 139, 250, 0.28);
-  background-color: rgba(15, 23, 42, 0.82);
+  border-color: rgba(255, 255, 255, 0.12);
+  background-color: #2f2f2f;
   box-shadow:
-    0 10px 40px -14px rgba(139, 92, 246, 0.35),
+    0 10px 40px -14px rgba(0, 0, 0, 0.45),
     0 1px 2px rgba(0, 0, 0, 0.3);
 }
 /* The horizontal logo is drawn for light grounds: its "Cognify" is a dark ink

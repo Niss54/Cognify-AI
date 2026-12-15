@@ -189,7 +189,7 @@ function VisibleBoardWindow({
         }
       : shown;
   const button =
-    'grid size-7 place-items-center rounded-full text-gray-500 transition-colors hover:bg-white hover:text-purple-600 hover:shadow-sm disabled:pointer-events-none disabled:opacity-30 dark:text-gray-400 dark:hover:bg-gray-700';
+    'grid size-7 place-items-center rounded-full text-gray-500 transition-colors hover:bg-white hover:text-purple-600 hover:shadow-sm disabled:pointer-events-none disabled:opacity-30 dark:text-neutral-400 dark:hover:bg-[#3a3a3a]';
   return (
     <WhiteboardWindow
       testId="pbl-explain-board"
@@ -207,7 +207,7 @@ function VisibleBoardWindow({
         pages.length > 0 ? (
           // A fixed-width pager: the arrows never move, whatever page is showing.
           <div
-            className="flex h-8 items-center rounded-full bg-gray-100/70 px-0.5 dark:bg-gray-800/60"
+            className="flex h-8 items-center rounded-full bg-gray-100/70 px-0.5 dark:bg-[#2f2f2f]/60"
             data-testid="pbl-board-pager"
             title={
               page
@@ -224,9 +224,9 @@ function VisibleBoardWindow({
             >
               <ChevronLeft className="size-4" />
             </button>
-            <span className="flex h-full w-12 items-center justify-center text-xs font-medium leading-none tabular-nums text-gray-600 dark:text-gray-300">
+            <span className="flex h-full w-12 items-center justify-center text-xs font-medium leading-none tabular-nums text-gray-600 dark:text-neutral-300">
               {index + 1}
-              <span className="mx-0.5 text-gray-300 dark:text-gray-600">/</span>
+              <span className="mx-0.5 text-gray-300 dark:text-neutral-600">/</span>
               {pages.length + 1}
             </span>
             <button

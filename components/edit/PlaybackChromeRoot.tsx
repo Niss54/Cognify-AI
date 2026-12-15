@@ -1868,7 +1868,7 @@ export const PlaybackChromeRoot = forwardRef<PlaybackChromeRootHandle, PlaybackC
             : undefined
         }
         className={cn(
-          'classroom-playback flex-1 flex overflow-hidden bg-gray-50 dark:bg-gray-900',
+          'classroom-playback flex-1 flex overflow-hidden bg-gray-50 dark:bg-[#212121]',
           isPresenting && !controlsVisible && 'cursor-none',
         )}
       >
@@ -2371,11 +2371,11 @@ export const PlaybackChromeRoot = forwardRef<PlaybackChromeRootHandle, PlaybackC
                 <AlertTriangle className="w-6 h-6 text-amber-500 dark:text-amber-400" />
               </div>
               {/* Title */}
-              <h3 className="text-base font-bold text-gray-900 dark:text-gray-100 mb-1.5">
+              <h3 className="text-base font-bold text-gray-900 dark:text-neutral-100 mb-1.5">
                 {t('stage.confirmSwitchTitle')}
               </h3>
               {/* Description */}
-              <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+              <p className="text-sm text-gray-500 dark:text-neutral-400 leading-relaxed">
                 {t('stage.confirmSwitchMessage')}
               </p>
             </div>

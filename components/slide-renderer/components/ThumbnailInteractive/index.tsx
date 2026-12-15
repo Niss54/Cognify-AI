@@ -57,7 +57,7 @@ export function ThumbnailInteractive({
     >
       {!isVisible ? (
         // Placeholder when not visible
-        <div className="w-full h-full flex justify-center items-center bg-gray-100 dark:bg-gray-800 text-gray-400 text-xs">
+        <div className="w-full h-full flex justify-center items-center bg-gray-100 dark:bg-[#2f2f2f] text-gray-400 text-xs">
           Interactive
         </div>
       ) : (

@@ -12,14 +12,14 @@ export function ThumbnailSkeleton (){
       data-thumbnail-state="loading"
       className="absolute inset-0 flex flex-col gap-[6%] p-[7%] animate-pulse"
     >
-      <div className="h-[11%] w-1/2 rounded-md bg-slate-200 dark:bg-slate-700" />
+      <div className="h-[11%] w-1/2 rounded-md bg-slate-200 dark:bg-[#3a3a3a]" />
       <div className="flex flex-1 gap-[5%]">
         <div className="flex flex-1 flex-col gap-[10%] pt-[2%]">
-          <div className="h-[11%] w-full rounded bg-slate-200 dark:bg-slate-700" />
-          <div className="h-[11%] w-5/6 rounded bg-slate-200 dark:bg-slate-700" />
-          <div className="h-[11%] w-2/3 rounded bg-slate-200 dark:bg-slate-700" />
+          <div className="h-[11%] w-full rounded bg-slate-200 dark:bg-[#3a3a3a]" />
+          <div className="h-[11%] w-5/6 rounded bg-slate-200 dark:bg-[#3a3a3a]" />
+          <div className="h-[11%] w-2/3 rounded bg-slate-200 dark:bg-[#3a3a3a]" />
         </div>
-        <div className="w-[38%] rounded-lg bg-slate-200 dark:bg-slate-700" />
+        <div className="w-[38%] rounded-lg bg-slate-200 dark:bg-[#3a3a3a]" />
       </div>
     </div>
   );

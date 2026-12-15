@@ -94,11 +94,11 @@ export function WhiteboardHistory({ isOpen, onClose }: WhiteboardHistoryProps) {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: -8, scale: 0.95 }}
           transition={{ duration: 0.15 }}
-          className="absolute right-0 top-full mt-2 z-[130] w-72 max-h-80 bg-white dark:bg-gray-800 rounded-xl shadow-2xl border border-gray-200 dark:border-gray-700 overflow-hidden flex flex-col"
+          className="absolute right-0 top-full mt-2 z-[130] w-72 max-h-80 bg-white dark:bg-[#2f2f2f] rounded-xl shadow-2xl border border-gray-200 dark:border-neutral-700 overflow-hidden flex flex-col"
         >
           {/* Header */}
-          <div className="px-4 py-3 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
-            <span className="text-sm font-semibold text-gray-700 dark:text-gray-200">
+          <div className="px-4 py-3 border-b border-gray-100 dark:border-neutral-700 flex items-center justify-between">
+            <span className="text-sm font-semibold text-gray-700 dark:text-neutral-200">
               {t('whiteboard.history')}
             </span>
             <span className="text-xs text-gray-400">
@@ -109,7 +109,7 @@ export function WhiteboardHistory({ isOpen, onClose }: WhiteboardHistoryProps) {
           {/* Snapshot list */}
           <div className="flex-1 overflow-y-auto">
             {snapshots.length === 0 ? (
-              <div className="px-4 py-8 text-center text-sm text-gray-400 dark:text-gray-500">
+              <div className="px-4 py-8 text-center text-sm text-gray-400 dark:text-neutral-500">
                 {t('whiteboard.noHistory')}
               </div>
             ) : (
@@ -119,13 +119,13 @@ export function WhiteboardHistory({ isOpen, onClose }: WhiteboardHistoryProps) {
                   return (
                     <div
                       key={`${snap.timestamp}-${realIdx}`}
-                      className="px-4 py-2.5 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors group"
+                      className="px-4 py-2.5 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-[#3a3a3a]/50 transition-colors group"
                     >
                       <div className="flex-1 min-w-0">
-                        <div className="text-sm font-medium text-gray-700 dark:text-gray-200 truncate">
+                        <div className="text-sm font-medium text-gray-700 dark:text-neutral-200 truncate">
                           {`#${realIdx + 1}`}
                         </div>
-                        <div className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
+                        <div className="text-xs text-gray-400 dark:text-neutral-500 mt-0.5">
                           {formatTime(snap.timestamp)} ·{' '}
                           {t('whiteboard.elementCount', { count: snap.elements.length })}
                         </div>

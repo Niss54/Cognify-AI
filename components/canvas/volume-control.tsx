@@ -95,10 +95,10 @@ export function VolumeControl({
         className={cn(
           buttonClassName,
           !enabled
-            ? 'text-gray-300 dark:text-gray-600 cursor-not-allowed'
+            ? 'text-gray-300 dark:text-neutral-600 cursor-not-allowed'
             : muted
               ? 'text-red-500 dark:text-red-400'
-              : 'text-gray-500 dark:text-gray-400',
+              : 'text-gray-500 dark:text-neutral-400',
         )}
         aria-label={buttonLabel ?? (muted ? 'Unmute' : 'Mute')}
         title={buttonLabel}
@@ -125,7 +125,7 @@ export function VolumeControl({
       >
         <div
           className={cn(
-            'bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg flex items-center gap-1.5',
+            'bg-white dark:bg-[#2f2f2f] border border-gray-200 dark:border-neutral-700 rounded-lg shadow-lg flex items-center gap-1.5',
             side === 'top'
               ? 'flex-col px-2 py-2.5'
               : side === 'left'
@@ -135,7 +135,7 @@ export function VolumeControl({
         >
           <span
             className={cn(
-              'text-[10px] text-gray-400 dark:text-gray-500 tabular-nums font-medium select-none',
+              'text-[10px] text-gray-400 dark:text-neutral-500 tabular-nums font-medium select-none',
               side === 'left' && 'w-5 text-end',
               side === 'right' && 'w-5 text-start',
             )}
@@ -163,7 +163,7 @@ export function VolumeControl({
             }}
             className={cn(
               'appearance-none cursor-pointer',
-              'rounded-full bg-gray-200 dark:bg-gray-600',
+              'rounded-full bg-gray-200 dark:bg-[#4a4a4a]',
               side === 'top' ? 'h-16 w-1 [writing-mode:vertical-lr] [direction:rtl]' : 'h-1 w-20',
               '[&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:h-3',
               '[&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-violet-500 [&::-webkit-slider-thumb]:dark:bg-violet-400',
@@ -176,7 +176,7 @@ export function VolumeControl({
         {/* Arrow pointing at the speaker */}
         <div
           className={cn(
-            'w-2 h-2 bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 rotate-45',
+            'w-2 h-2 bg-white dark:bg-[#2f2f2f] border-gray-200 dark:border-neutral-700 rotate-45',
             side === 'top'
               ? 'border-b border-r -mt-[5px]'
               : side === 'left'

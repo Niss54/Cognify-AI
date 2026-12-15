@@ -98,7 +98,7 @@ export const QuietTextarea = forwardRef<
           data-testid="quiet-scroll-thumb"
           style={{ top: thumb.top, height: thumb.size }}
           className={cn(
-            'pointer-events-none absolute right-[3px] w-[3px] rounded-full bg-gray-500/35 opacity-0 transition-opacity duration-150 group-hover/quiet:opacity-100 dark:bg-gray-400/35',
+            'pointer-events-none absolute right-[3px] w-[3px] rounded-full bg-gray-500/35 opacity-0 transition-opacity duration-150 group-hover/quiet:opacity-100 dark:bg-neutral-400/35',
             scrolling && 'opacity-100',
           )}
         />

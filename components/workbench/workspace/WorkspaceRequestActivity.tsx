@@ -461,7 +461,7 @@ function RequestPreview({
   );
 }
 const CARD =
-  'relative flex w-full flex-col overflow-hidden rounded-xl border border-[var(--ws-line-soft)] bg-white/80 shadow-2xl backdrop-blur-xl dark:bg-slate-900/80';
+  'relative flex w-full flex-col overflow-hidden rounded-xl border border-[var(--ws-line-soft)] bg-white/80 shadow-2xl backdrop-blur-xl dark:bg-[#212121]/80';
 /** The classic preview's card: a visualizer, a title, one line. */
 function SceneCard({
   view,
@@ -765,19 +765,19 @@ function UnderstandingVisual({ prompt }: { readonly prompt: string }) {
         animate={{ scale: [1, 1.1, 1], opacity: [0.35, 0.6, 0.35] }}
         transition={{ duration: 3.2, repeat: Infinity }}
       />
-      <div className="relative w-44 overflow-hidden rounded-xl border border-slate-200 bg-white p-3 text-left shadow-xl dark:border-slate-700 dark:bg-slate-800">
+      <div className="relative w-44 overflow-hidden rounded-xl border border-slate-200 bg-white p-3 text-left shadow-xl dark:border-neutral-700 dark:bg-[#2f2f2f]">
         <div className="mb-2 flex items-center gap-1.5">
           <span className="size-1.5 rounded-full bg-violet-500" />
-          <span className="h-1.5 w-10 rounded-full bg-slate-200 dark:bg-slate-700" />
+          <span className="h-1.5 w-10 rounded-full bg-slate-200 dark:bg-[#3a3a3a]" />
         </div>
-        <p className="line-clamp-4 text-[11px] leading-relaxed text-slate-700 dark:text-slate-200">
+        <p className="line-clamp-4 text-[11px] leading-relaxed text-slate-700 dark:text-neutral-200">
           {text}
         </p>
         <div className="mt-2 space-y-1.5">
           {[85, 65].map((width) => (
             <div
               key={width}
-              className="h-1.5 rounded-full bg-slate-100 dark:bg-slate-700"
+              className="h-1.5 rounded-full bg-slate-100 dark:bg-[#3a3a3a]"
               style={{ width: `${width}%` }}
             />
           ))}
@@ -800,13 +800,13 @@ function RestingVisual (){
   return (
     <div
       data-testid="request-preview-resting"
-      className="flex h-28 w-44 flex-col gap-2 rounded-xl border border-dashed border-slate-300 bg-white/60 p-4 dark:border-slate-600 dark:bg-slate-800/40"
+      className="flex h-28 w-44 flex-col gap-2 rounded-xl border border-dashed border-slate-300 bg-white/60 p-4 dark:border-neutral-600 dark:bg-[#2f2f2f]/40"
       aria-hidden="true"
     >
-      <span className="h-2 w-16 rounded-full bg-slate-200 dark:bg-slate-700" />
-      <span className="mt-2 h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-700/70" />
-      <span className="h-1.5 w-4/5 rounded-full bg-slate-100 dark:bg-slate-700/70" />
-      <span className="h-1.5 w-3/5 rounded-full bg-slate-100 dark:bg-slate-700/70" />
+      <span className="h-2 w-16 rounded-full bg-slate-200 dark:bg-[#3a3a3a]" />
+      <span className="mt-2 h-1.5 w-full rounded-full bg-slate-100 dark:bg-[#3a3a3a]/70" />
+      <span className="h-1.5 w-4/5 rounded-full bg-slate-100 dark:bg-[#3a3a3a]/70" />
+      <span className="h-1.5 w-3/5 rounded-full bg-slate-100 dark:bg-[#3a3a3a]/70" />
     </div>
   );
 }

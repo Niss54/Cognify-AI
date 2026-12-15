@@ -11,7 +11,7 @@ const UPDATED_DATE = 'December 14, 2026';
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="min-h-screen bg-[#f6f7fb] text-[#141625] dark:bg-[#0b0d14] dark:text-[#eef0f8]">
+    <main className="min-h-screen bg-[#f6f7fb] text-[#141625] dark:bg-[#212121] dark:text-[#ececec]">
       <div className="mx-auto max-w-3xl px-6 py-12 sm:py-16">
         <div className="mb-8 flex items-center justify-between gap-4 border-b border-[#e2e6f0] pb-6 dark:border-white/10">
           <Link
@@ -20,12 +20,12 @@ export default function PrivacyPolicyPage() {
           >
             &larr; Back to Cognify AI
           </Link>
-          <span className="text-xs text-[#64708a] dark:text-slate-400">
+          <span className="text-xs text-[#64708a] dark:text-neutral-400">
             Last updated: {UPDATED_DATE}
           </span>
         </div>
 
-        <article className="space-y-8 rounded-2xl border border-[#e2e6f0] bg-white p-8 shadow-sm dark:border-white/10 dark:bg-[#121622] sm:p-10">
+        <article className="space-y-8 rounded-2xl border border-[#e2e6f0] bg-white p-8 shadow-sm dark:border-white/10 dark:bg-[#2a2a2a] sm:p-10">
           <header className="space-y-2">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#722ed1] dark:text-[#68eacd]">
               Legal &amp; Data Protection
@@ -33,7 +33,7 @@ export default function PrivacyPolicyPage() {
             <h1 className="font-serif text-3xl font-bold tracking-tight sm:text-4xl">
               Privacy Policy
             </h1>
-            <p className="text-sm leading-relaxed text-[#525870] dark:text-slate-300">
+            <p className="text-sm leading-relaxed text-[#525870] dark:text-neutral-300">
               Cognify AI (&ldquo;we&rdquo;, &ldquo;our&rdquo;, &ldquo;the service&rdquo;) helps
               learners and educators turn topics and uploaded materials into interactive multi-agent
               classrooms. This policy explains what information we process when you use the web
@@ -41,7 +41,7 @@ export default function PrivacyPolicyPage() {
             </p>
           </header>
 
-          <section className="space-y-3 text-sm leading-relaxed text-[#272b3f] dark:text-slate-200">
+          <section className="space-y-3 text-sm leading-relaxed text-[#272b3f] dark:text-neutral-200">
             <h2 className="text-lg font-semibold text-[#141625] dark:text-white">
               1. Information We Collect
             </h2>
@@ -71,7 +71,7 @@ export default function PrivacyPolicyPage() {
             </ul>
           </section>
 
-          <section className="space-y-3 text-sm leading-relaxed text-[#272b3f] dark:text-slate-200">
+          <section className="space-y-3 text-sm leading-relaxed text-[#272b3f] dark:text-neutral-200">
             <h2 className="text-lg font-semibold text-[#141625] dark:text-white">
               2. How We Use Information
             </h2>
@@ -91,7 +91,7 @@ export default function PrivacyPolicyPage() {
             </p>
           </section>
 
-          <section className="space-y-3 text-sm leading-relaxed text-[#272b3f] dark:text-slate-200">
+          <section className="space-y-3 text-sm leading-relaxed text-[#272b3f] dark:text-neutral-200">
             <h2 className="text-lg font-semibold text-[#141625] dark:text-white">
               3. Cookies &amp; Local Storage
             </h2>
@@ -120,7 +120,7 @@ export default function PrivacyPolicyPage() {
             </ul>
           </section>
 
-          <section className="space-y-3 text-sm leading-relaxed text-[#272b3f] dark:text-slate-200">
+          <section className="space-y-3 text-sm leading-relaxed text-[#272b3f] dark:text-neutral-200">
             <h2 className="text-lg font-semibold text-[#141625] dark:text-white">
               4. Third-Party Processors
             </h2>
@@ -141,7 +141,7 @@ export default function PrivacyPolicyPage() {
             </ul>
           </section>
 
-          <section className="space-y-3 text-sm leading-relaxed text-[#272b3f] dark:text-slate-200">
+          <section className="space-y-3 text-sm leading-relaxed text-[#272b3f] dark:text-neutral-200">
             <h2 className="text-lg font-semibold text-[#141625] dark:text-white">
               5. Security, Retention &amp; Deletion
             </h2>
@@ -166,7 +166,7 @@ export default function PrivacyPolicyPage() {
             </p>
           </section>
 
-          <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e2e6f0] pt-6 text-xs text-[#64708a] dark:border-white/10 dark:text-slate-400">
+          <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e2e6f0] pt-6 text-xs text-[#64708a] dark:border-white/10 dark:text-neutral-400">
             <span>Cognify AI &middot; Built by NISS</span>
             <div className="flex items-center gap-4">
               <Link href="/terms" className="text-[#722ed1] hover:underline dark:text-[#b37feb]">

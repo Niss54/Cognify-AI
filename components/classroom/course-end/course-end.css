@@ -33,14 +33,14 @@ body:has([data-pbl-workspace][data-expanded='true']) .ce-scene-portal {
   backdrop-filter: blur(3px);
 }
 .dark .ce-root {
-  --ce-ink: #f8fafc;
-  --ce-mute: #94a3b8;
+  --ce-ink: #ececec;
+  --ce-mute: #b4b4b4;
   --ce-line: rgba(255, 255, 255, 0.12);
   --ce-tint: rgba(167, 139, 250, 0.09);
-  --ce-raised: #1b2336;
+  --ce-raised: #2a2a2a;
   --ce-accent: #a78bfa;
   --ce-pri: linear-gradient(180deg, #8b5cf6, #7c3aed);
-  --ce-scrim: rgba(5, 6, 20, 0.7);
+  --ce-scrim: rgba(0, 0, 0, 0.72);
   --ce-card-sh:
     0 1px 2px rgba(0, 0, 0, 0.3), 0 28px 64px -16px rgba(0, 0, 0, 0.72),
     0 0 0 1px rgba(167, 139, 250, 0.08);

@@ -632,7 +632,7 @@ export function PBLV2Chat({
       </main>
 
       <footer
-        className="border-t border-cyan-100/[0.11] bg-[#101b32]/82 px-4 py-3 backdrop-blur"
+        className="border-t border-white/10 bg-[#171717]/90 px-4 py-3 backdrop-blur"
         onMouseMove={
           handoverPending ? (e) => setHandoverHintPos({ x: e.clientX, y: e.clientY }) : undefined
         }
@@ -655,7 +655,7 @@ export function PBLV2Chat({
             <span>{t('pbl.v2.chat.guidancePointer')}</span>
           </div>
         )}
-        <div className="flex items-center gap-2 rounded-2xl border border-cyan-100/[0.13] bg-slate-700/[0.26] px-3 py-2 shadow-[0_12px_34px_rgba(6,16,34,0.28)] transition-all focus-within:border-primary/70 focus-within:bg-slate-700/[0.34] focus-within:shadow-[0_0_0_1px_rgba(157,140,255,0.28),0_16px_40px_rgba(6,16,34,0.30)]">
+        <div className="flex items-center gap-2 rounded-2xl border border-white/12 bg-[#2f2f2f]/80 px-3 py-2 shadow-[0_12px_34px_rgba(0,0,0,0.32)] transition-all focus-within:border-primary/70 focus-within:bg-[#333333] focus-within:shadow-[0_0_0_1px_rgba(157,140,255,0.28),0_16px_40px_rgba(0,0,0,0.36)]">
           <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-cyan-100/[0.12] bg-cyan-100/[0.06] text-muted-foreground">
             <MessageSquare className="h-3.5 w-3.5" />
           </div>
@@ -711,7 +711,7 @@ export function PBLV2Chat({
       </footer>
       {handoverPending && handoverHintPos && (
         <div
-          className="pointer-events-none fixed z-50 max-w-[220px] rounded-md border border-violet-300/40 bg-slate-900/95 px-2.5 py-1.5 text-[11px] font-medium text-violet-100 shadow-[0_8px_24px_rgba(6,16,34,0.45)]"
+          className="pointer-events-none fixed z-50 max-w-[220px] rounded-md border border-violet-300/40 bg-[#2f2f2f]/95 px-2.5 py-1.5 text-[11px] font-medium text-violet-100 shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
           style={{ left: handoverHintPos.x + 14, top: Math.max(8, handoverHintPos.y - 34) }}
         >
           {t('pbl.v2.chat.handoverHint')}
@@ -870,7 +870,7 @@ function StreamingDraft({
   if (status === 'eval-final') {
     return (
       <div className="space-y-3">
-        <div className="animate-in fade-in-0 rounded-xl border border-cyan-100/[0.12] bg-slate-800/[0.48] px-4 py-3 text-sm shadow-[0_12px_30px_rgba(6,16,34,0.22)] duration-300">
+        <div className="animate-in fade-in-0 rounded-xl border border-white/10 bg-[#2a2a2a]/90 px-4 py-3 text-sm shadow-[0_12px_30px_rgba(0,0,0,0.28)] duration-300">
           <div className="mb-1 text-[10px] uppercase text-muted-foreground">{label}</div>
           {hasTokens ? (
             <MarkdownText content={streamingEvaluationPreview(displayDraft)} />

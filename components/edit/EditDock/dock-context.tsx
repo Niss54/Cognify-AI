@@ -18,7 +18,7 @@ export interface EditDockContextValue {
 }
 /** An action in the control bar's pill: playback's control button, icon only. */
 export const DOCK_BAR_ACTION =
-  'relative inline-flex h-6 shrink-0 items-center justify-center rounded-md text-gray-500 outline-none transition-all duration-150 hover:bg-gray-500/[0.08] active:scale-90 focus-visible:ring-1 focus-visible:ring-primary/50 disabled:cursor-not-allowed disabled:opacity-35 dark:text-gray-400 dark:hover:bg-gray-400/[0.08]';
+  'relative inline-flex h-6 shrink-0 items-center justify-center rounded-md text-gray-500 outline-none transition-all duration-150 hover:bg-gray-500/[0.08] active:scale-90 focus-visible:ring-1 focus-visible:ring-primary/50 disabled:cursor-not-allowed disabled:opacity-35 dark:text-neutral-400 dark:hover:bg-neutral-400/[0.08]';
 /** The pill's buttons have no words of their own, so they say it the way playback's do. */
 export function DockBarTip({ label, children }: { label: string; children: ReactNode }) {
   return (

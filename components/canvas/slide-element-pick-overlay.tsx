@@ -333,7 +333,7 @@ export function ElementPickOverlay({
       {fallbackElements.length > 0 && (
         <button
           type="button"
-          className="absolute bottom-3 left-3 rounded-lg border border-violet-200 bg-white/95 px-3 py-1.5 text-xs font-medium text-violet-700 shadow-lg dark:border-violet-700 dark:bg-gray-900/95 dark:text-violet-300"
+          className="absolute bottom-3 left-3 rounded-lg border border-violet-200 bg-white/95 px-3 py-1.5 text-xs font-medium text-violet-700 shadow-lg dark:border-violet-700 dark:bg-[#212121]/95 dark:text-violet-300"
           onPointerDown={(event) => event.stopPropagation()}
           onClick={(event) => {
             event.preventDefault();
@@ -350,7 +350,7 @@ export function ElementPickOverlay({
         <div
           role="menu"
           data-testid="slide-element-pick-candidates"
-          className="absolute z-10 max-h-44 w-52 overflow-y-auto rounded-xl border border-gray-200 bg-white/95 p-1.5 shadow-2xl backdrop-blur dark:border-gray-700 dark:bg-gray-900/95"
+          className="absolute z-10 max-h-44 w-52 overflow-y-auto rounded-xl border border-gray-200 bg-white/95 p-1.5 shadow-2xl backdrop-blur dark:border-neutral-700 dark:bg-[#212121]/95"
           style={showFallback ? { left: 12, bottom: 48 } : menuPosition}
           onPointerDown={(event) => event.stopPropagation()}
           onClick={(event) => event.stopPropagation()}
@@ -374,7 +374,7 @@ export function ElementPickOverlay({
                   <span aria-hidden="true" className="shrink-0 text-gray-400">
                     ·
                   </span>
-                  <span className="min-w-0 truncate text-gray-600 dark:text-gray-300">
+                  <span className="min-w-0 truncate text-gray-600 dark:text-neutral-300">
                     {presentation.displaySummary}
                   </span>
                 </button>

@@ -297,7 +297,7 @@ function ClassroomSurfaceContent({
           {view === 'loading' && variant === 'pane' ? (
             <PaneLoadingSurface label={t('common.loadingClassroom')} />
           ) : view === 'loading' ? (
-            <div className="flex-1 flex items-center justify-center bg-gray-50 dark:bg-gray-900">
+            <div className="flex-1 flex items-center justify-center bg-gray-50 dark:bg-[#212121]">
               <div className="flex flex-col items-center gap-3 text-muted-foreground">
                 <Loader2 className="h-8 w-8 animate-spin" />
                 <p>{t('common.loadingClassroom')}</p>
@@ -309,7 +309,7 @@ function ClassroomSurfaceContent({
             // the answer. One message for "deleted" and for "never existed" —
             // see the state's declaration.
             <div
-              className="flex-1 flex items-center justify-center bg-gray-50 dark:bg-gray-900"
+              className="flex-1 flex items-center justify-center bg-gray-50 dark:bg-[#212121]"
               data-testid="classroom-not-found"
             >
               <div className="flex flex-col items-center gap-3 text-center max-w-md px-6">
@@ -326,7 +326,7 @@ function ClassroomSurfaceContent({
             </div>
           ) : view === 'error' ? (
             <div
-              className="flex-1 flex items-center justify-center bg-gray-50 dark:bg-gray-900"
+              className="flex-1 flex items-center justify-center bg-gray-50 dark:bg-[#212121]"
               data-testid="classroom-load-error"
             >
               <div className="text-center">
@@ -377,13 +377,13 @@ function PaneLoadingSurface({ label }: { readonly label: string }) {
       className="classroom-pane-loading flex min-h-0 flex-1 flex-col"
       data-testid="classroom-pane-loading"
     >
-      <div className="classroom-pane-loading-canvas flex min-h-0 flex-1 items-center justify-center bg-gray-50 dark:bg-gray-900">
+      <div className="classroom-pane-loading-canvas flex min-h-0 flex-1 items-center justify-center bg-gray-50 dark:bg-[#212121]">
         <div className="ws-load-late flex flex-col items-center gap-3 text-muted-foreground">
           <Loader2 className="h-8 w-8 animate-spin" />
           <p>{label}</p>
         </div>
       </div>
-      <div className="classroom-pane-loading-dock h-[192px] shrink-0 border-t border-gray-100 bg-white/60 dark:border-gray-800 dark:bg-gray-800/60">
+      <div className="classroom-pane-loading-dock h-[192px] shrink-0 border-t border-gray-100 bg-white/60 dark:border-neutral-800 dark:bg-[#2f2f2f]/60">
         <div className="classroom-pane-loading-mobile" aria-hidden="true">
           <div className="classroom-pane-loading-roles">
             <span />

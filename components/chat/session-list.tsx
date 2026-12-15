@@ -90,14 +90,14 @@ export function SessionList({
               'rounded-xl border transition-all duration-500 overflow-hidden',
               isActive
                 ? 'border-purple-200 dark:border-purple-700 bg-purple-50/30 dark:bg-purple-900/20 shadow-sm'
-                : 'border-gray-100 dark:border-gray-800 bg-white/50 dark:bg-gray-800/50',
+                : 'border-gray-100 dark:border-neutral-800 bg-white/50 dark:bg-[#2f2f2f]/50',
             )}
           >
             {/* Session Header */}
             <button
               aria-expanded={isExpanded}
               onClick={ () => onToggleExpand(session.id)}
-              className="w-full flex items-center gap-1.5 px-3 py-2 text-left hover:bg-gray-50/50 dark:hover:bg-gray-800/50 transition-colors"
+              className="w-full flex items-center gap-1.5 px-3 py-2 text-left hover:bg-gray-50/50 dark:hover:bg-[#2f2f2f]/50 transition-colors"
             >
               {!mobile && (
                 <span className="relative flex h-2.5 w-2.5 shrink-0">
@@ -124,21 +124,21 @@ export function SessionList({
               )}
               <span
                 className={cn(
-                  'flex-1 font-semibold text-gray-700 dark:text-gray-300 truncate',
+                  'flex-1 font-semibold text-gray-700 dark:text-neutral-300 truncate',
                   mobile ? 'text-sm' : 'text-[11px]',
                 )}
               >
                 {firstQuestion || session.title}
               </span>
-              <div className="flex items-center gap-1 text-[9px] text-gray-400 dark:text-gray-500">
+              <div className="flex items-center gap-1 text-[9px] text-gray-400 dark:text-neutral-500">
                 {getStatusIcon(session.status)}
               </div>
-              <span className="text-[9px] text-gray-400 dark:text-gray-500 font-medium tabular-nums shrink-0">
+              <span className="text-[9px] text-gray-400 dark:text-neutral-500 font-medium tabular-nums shrink-0">
                 {session.messages.length}
               </span>
               <ChevronDown
                 className={cn(
-                  'w-3.5 h-3.5 text-gray-400 dark:text-gray-500 transition-transform duration-200 shrink-0',
+                  'w-3.5 h-3.5 text-gray-400 dark:text-neutral-500 transition-transform duration-200 shrink-0',
                   !isExpanded && '-rotate-90',
                 )}
               />
@@ -152,7 +152,7 @@ export function SessionList({
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.2, ease: 'easeInOut' }}
-                  className="overflow-hidden border-t border-gray-100/50 dark:border-gray-700/50"
+                  className="overflow-hidden border-t border-gray-100/50 dark:border-neutral-700/50"
                 >
                   <div className="px-2 pb-2 pt-1">
                     <ChatSessionComponent

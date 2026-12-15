@@ -109,7 +109,7 @@ const MessageBubble = memo(function MessageBubble({
         isUser
           ? 'bg-gradient-to-br from-purple-600 to-purple-700 dark:from-purple-500 dark:to-purple-600 text-white rounded-tr-sm shadow-sm shadow-purple-300/30 dark:shadow-purple-900/50 ring-1 ring-purple-500/20'
           : isTeacher
-            ? 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 border border-gray-100 dark:border-gray-700 rounded-tl-sm shadow-sm'
+            ? 'bg-white dark:bg-[#2f2f2f] text-gray-700 dark:text-neutral-200 border border-gray-100 dark:border-neutral-700 rounded-tl-sm shadow-sm'
             : 'bg-indigo-50 dark:bg-indigo-900/20 text-indigo-900 dark:text-indigo-200 border border-indigo-100/50 dark:border-indigo-800/50 rounded-tl-sm',
       )}
     >
@@ -214,7 +214,7 @@ export function ChatSessionComponent({
   if (session.messages.length === 0 && !isActive) {
     return (
       <div className="h-20 flex items-center justify-center text-center px-2">
-        <p className="text-[10px] text-gray-400 dark:text-gray-500">{t('chat.noMessages')}</p>
+        <p className="text-[10px] text-gray-400 dark:text-neutral-500">{t('chat.noMessages')}</p>
       </div>
     );
   }
@@ -280,7 +280,7 @@ export function ChatSessionComponent({
               )}
             >
               {/* Mini Avatar */}
-              <div className="w-5 h-5 rounded-full overflow-hidden bg-gray-100 dark:bg-gray-800 shrink-0 mt-0.5 ring-1 ring-gray-200/50 dark:ring-gray-700/50">
+              <div className="w-5 h-5 rounded-full overflow-hidden bg-gray-100 dark:bg-[#2f2f2f] shrink-0 mt-0.5 ring-1 ring-gray-200/50 dark:ring-neutral-700/50">
                 <AvatarDisplay src={avatar} alt="avatar" className="text-xs" />
               </div>
 
@@ -337,12 +337,12 @@ export function ChatSessionComponent({
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               className="mx-3 mt-2 mb-1 flex items-center gap-2"
             >
-              <div className="flex-1 h-px bg-gradient-to-r from-transparent via-gray-200 dark:via-gray-700 to-transparent" />
-              <span className="flex items-center gap-1 text-[9px] text-gray-400 dark:text-gray-500 font-medium">
+              <div className="flex-1 h-px bg-gradient-to-r from-transparent via-gray-200 dark:via-[#3a3a3a] to-transparent" />
+              <span className="flex items-center gap-1 text-[9px] text-gray-400 dark:text-neutral-500 font-medium">
                 <CircleStop className="w-2.5 h-2.5" />
                 {t('chat.ended')}
               </span>
-              <div className="flex-1 h-px bg-gradient-to-r from-transparent via-gray-200 dark:via-gray-700 to-transparent" />
+              <div className="flex-1 h-px bg-gradient-to-r from-transparent via-gray-200 dark:via-[#3a3a3a] to-transparent" />
             </motion.div>
           )}
         </AnimatePresence>
@@ -370,12 +370,12 @@ export function ChatSessionComponent({
             {isSoftClosing && onContinueSession && (
               <button
                 onClick={ () => onContinueSession(session.id)}
-                className="h-7 bg-white dark:bg-gray-800 text-purple-600 dark:text-purple-300 border border-purple-200 dark:border-purple-700 px-2.5 rounded-md text-[11px] font-semibold flex items-center gap-1.5 transition-colors hover:bg-purple-50 dark:hover:bg-purple-900/25"
+                className="h-7 bg-white dark:bg-[#2f2f2f] text-purple-600 dark:text-purple-300 border border-purple-200 dark:border-purple-700 px-2.5 rounded-md text-[11px] font-semibold flex items-center gap-1.5 transition-colors hover:bg-purple-50 dark:hover:bg-purple-900/25"
               >
                 <MessageCircleMore className="size-3" />
                 {t('chat.softClosing')}
                 {remainingSoftCloseSeconds !== undefined && (
-                  <span className="text-[9px] font-medium tabular-nums text-gray-400 dark:text-gray-500">
+                  <span className="text-[9px] font-medium tabular-nums text-gray-400 dark:text-neutral-500">
                     {remainingSoftCloseSeconds}s
                   </span>
                 )}

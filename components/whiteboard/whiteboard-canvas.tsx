@@ -437,7 +437,7 @@ const InteractiveWhiteboardCanvas = forwardRef<
     >
       {/* Bounded canvas — white background, positioned and scaled. No overflow-hidden so elements can spill into transparent space. */}
       <div
-        className="absolute bg-white shadow-2xl rounded-lg border border-gray-200 dark:border-gray-600"
+        className="absolute bg-white shadow-2xl rounded-lg border border-gray-200 dark:border-neutral-600"
         style={{
           width: canvasWidth,
           height: canvasHeight,

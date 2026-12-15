@@ -18,7 +18,7 @@
   animation: ws-tour-in 280ms var(--ws-ease) both;
 }
 .dark .ws-tour {
-  --ws-tour-mask: rgba(2, 6, 23, 0.68);
+  --ws-tour-mask: rgba(0, 0, 0, 0.68);
   --ws-tour-glow: rgba(167, 139, 250, 0.32);
 }
 .ws-tour-leaving {
@@ -357,12 +357,12 @@
   --ws-accent: #a78bfa;
   --ws-accent-thread: rgba(167, 139, 250, 0.36);
   --ws-accent-wash: rgba(167, 139, 250, 0.1);
-  --ws-ink: #f8fafc;
-  --ws-ink-mute: #94a3b8;
-  --ws-ink-soft: #cbd5e1;
+  --ws-ink: #ececec;
+  --ws-ink-mute: #b4b4b4;
+  --ws-ink-soft: #d4d4d4;
   --ws-line: rgba(255, 255, 255, 0.12);
   --ws-line-soft: rgba(255, 255, 255, 0.07);
-  --ws-raised: #1e293b;
-  --ws-surface: rgba(15, 23, 42, 0.78);
+  --ws-raised: #2f2f2f;
+  --ws-surface: rgba(33, 33, 33, 0.86);
   --ws-tint: rgba(255, 255, 255, 0.06);
 }
