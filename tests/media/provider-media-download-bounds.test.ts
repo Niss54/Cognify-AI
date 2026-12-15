@@ -107,7 +107,7 @@ describe('the media adapters refuse an oversized provider download',  () => {
     vi.useFakeTimers();
     const fetchMock = vi.fn(async (url: string) => {
       if (url.endsWith('/videos/job-b/content?index=0')) {
-        return oversizedDownload;
+        return oversizedDownload();
       }
       if (url.endsWith('/videos')) {
         return new Response(JSON.stringify({ id: 'job-b', status: 'pending' }), {
@@ -137,7 +137,7 @@ describe('the media adapters refuse an oversized provider download',  () => {
     vi.useFakeTimers();
     const fetchMock = vi.fn(async (url: string) => {
       if (url.includes('/view?')) {
-        return oversizedDownload;
+        return oversizedDownload();
       }
       if (url.endsWith('/prompt')) {
         return new Response(JSON.stringify({ prompt_id: 'p1', node_errors: {} }), {

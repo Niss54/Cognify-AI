@@ -27,7 +27,7 @@ import { GoogleAccount } from '@/components/GoogleAccount';
  * feed of other people's courses, so by default nothing follows the composer.
  */
 import { useEffect, useState } from 'react';
-import { Github, Star } from 'lucide-react';
+import { FlaskConical, Github, Star } from 'lucide-react';
 import { useI18n } from '@/lib/hooks/use-i18n';
 import { useWorkbenchShellExtensions } from '@/lib/workbench/shell-extensions';
 import { COGNIFY_AI_GITHUB_URL } from '@/lib/workbench/shell-links';
@@ -45,6 +45,7 @@ export function WorkspaceHome({
   onMaterialSeedConsumed,
   promptSeed,
   onPromptSeedConsumed,
+  githubUrl,
 }: {
   readonly composerReset: number;
   /**
@@ -61,11 +62,14 @@ export function WorkspaceHome({
   /** An example picked in the first-run tour, put in (or sent from) the composer. */
   readonly promptSeed?: PromptSeed | null;
   readonly onPromptSeedConsumed?: (key: number) => void;
+  /** Server-resolved repository URL so SSR and client hydration always match. */
+  readonly githubUrl?: string;
 }) {
   const { t } = useI18n();
   const brand = useBrand();
   const isDesktop = useIsDesktop();
   const { homeSection } = useWorkbenchShellExtensions();
+  const resolvedGithubUrl = githubUrl ?? COGNIFY_AI_GITHUB_URL;
   return (
     <main
       data-testid="pro-workspace-home"
@@ -120,9 +124,17 @@ export function WorkspaceHome({
               >
                 {t('home.slogan')}
               </p>
-              {COGNIFY_AI_GITHUB_URL ? (
+              <a
+                href="/motion/index.html"
+                data-testid="pro-workspace-hero-motion-lab"
+                className="ws-gh-pill"
+              >
+                <FlaskConical className="size-3.5" aria-hidden="true" />
+                Motion Lab
+              </a>
+              {resolvedGithubUrl ? (
                 <a
-                  href={COGNIFY_AI_GITHUB_URL}
+                  href={resolvedGithubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-testid="pro-workspace-hero-github"

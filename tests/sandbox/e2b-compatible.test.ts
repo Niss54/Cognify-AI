@@ -512,11 +512,10 @@ describe('checkpoint generation deadline',  () => {
     );
     remove.mockImplementation( () => new Promise( () => {}));
     const controller = new AbortController();
-    const next = provider
-      .exportWorkspace('resource', 'op', controller.signal)
-      [Symbol.asyncIterator]()
-      .next;
-    const failed = expect(next()).rejects.toMatchObject({ name: 'TimeoutError' });
+    const iterator = provider.exportWorkspace('resource', 'op', controller.signal)[
+      Symbol.asyncIterator
+    ]();
+    const failed = expect(iterator.next()).rejects.toMatchObject({ name: 'TimeoutError' });
     await vi.waitFor( () => expect(run).toHaveBeenCalledTimes(1));
     controller.abort(new DOMException('checkpoint deadline', 'TimeoutError'));
     await failed;
@@ -536,11 +535,10 @@ describe('checkpoint generation deadline',  () => {
         }),
     );
     const controller = new AbortController();
-    const next = provider
-      .exportWorkspace('resource', 'op', controller.signal)
-      [Symbol.asyncIterator]()
-      .next;
-    const failed = expect(next()).rejects.toMatchObject({ name: 'TimeoutError' });
+    const iterator = provider.exportWorkspace('resource', 'op', controller.signal)[
+      Symbol.asyncIterator
+    ]();
+    const failed = expect(iterator.next()).rejects.toMatchObject({ name: 'TimeoutError' });
     await vi.waitFor( () => expect(sdk.connect).toHaveBeenCalledTimes(1));
     controller.abort(new DOMException('checkpoint deadline', 'TimeoutError'));
     await failed;

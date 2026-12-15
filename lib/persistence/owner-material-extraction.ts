@@ -252,7 +252,7 @@ export async function claimNextOwnerMaterialExtraction(
   const maxClaims = options.maxClaims ?? MAX_OWNER_EXTRACTION_CLAIMS;
   const staleBefore = options.now - options.leaseTtlMs;
   for (;;) {
-    const token = options.createToken;
+    const token = options.createToken();
     const result = await queryable.query<ClaimRow>(
       `WITH candidate AS (
          SELECT id FROM owner_material

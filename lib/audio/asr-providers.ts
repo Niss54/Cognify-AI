@@ -693,7 +693,7 @@ async function transcribeXiaomiASR(
       // Extraction wraps the call in an abort scope (timeout/cancel); the
       // pinned transport bypasses the globalThis.fetch patch, so the context
       // signal is passed explicitly here.
-      ...(asrFetchSignal.getStore ? { signal: asrFetchSignal.getStore() } : {}),
+      ...(asrFetchSignal.getStore() ? { signal: asrFetchSignal.getStore() } : {}),
     },
     audioEndpointPolicy(config),
   );
@@ -806,7 +806,7 @@ async function transcribeDeepSeekASR(
       // Extraction wraps the call in an abort scope (timeout/cancel); the
       // pinned transport bypasses the globalThis.fetch patch, so the context
       // signal is passed explicitly here.
-      ...(asrFetchSignal.getStore ? { signal: asrFetchSignal.getStore() } : {}),
+      ...(asrFetchSignal.getStore() ? { signal: asrFetchSignal.getStore() } : {}),
     },
     audioEndpointPolicy(config),
   );

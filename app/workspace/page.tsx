@@ -34,7 +34,9 @@ import { redirect } from 'next/navigation';
 import { isWorkbenchEntryEnabled } from '@/lib/workbench/entry-gate';
 import { WorkspaceEntry } from '@/components/workbench/WorkspaceEntry';
 export const dynamic = 'force-dynamic';
+const GITHUB_URL_ENV_KEY = 'NEXT_PUBLIC_COGNIFY_AI_GITHUB_URL';
 export default function WorkspacePage (){
   if (!isWorkbenchEntryEnabled()) redirect('/');
-  return <WorkspaceEntry />;
+  const githubUrl = (process.env.COGNIFY_AI_GITHUB_URL ?? process.env[GITHUB_URL_ENV_KEY] ?? '').trim();
+  return <WorkspaceEntry githubUrl={githubUrl} />;
 }

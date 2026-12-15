@@ -48,8 +48,8 @@ export type MaterialScope = 'session' | 'library';
 export type ResolvedMaterial =
   | { origin: 'session'; record: AgentSessionMaterial }
   | { origin: 'owner'; entry: OwnerMaterialEntry };
-/** The pool, once the links table exists (see `getSessionMaterialQueryable`). */
-const pool = getSessionMaterialQueryable();
+/** Resolve the pool lazily so importing this module never touches DATABASE_URL. */
+const getPool = () => getSessionMaterialQueryable();
 /** The id a resolved material is known by. */
 export function resolvedMaterialId(material: ResolvedMaterial): string {
   return material.origin === 'session' ? material.record.id : material.entry.id;
@@ -83,8 +83,8 @@ export async function resolveMaterial(
   if (record) return { origin: 'session', record };
   const entry =
     scope === 'library'
-      ? await getSessionOwnerMaterial(await pool, sessionId, materialId)
-      : await getLinkedOwnerMaterial(await pool, sessionId, materialId);
+      ? await getSessionOwnerMaterial(await getPool(), sessionId, materialId)
+      : await getLinkedOwnerMaterial(await getPool(), sessionId, materialId);
   return entry ? { origin: 'owner', entry } : null;
 }
 /**
@@ -108,7 +108,7 @@ export async function listSessionScopeMaterials(sessionId: string): Promise<Reso
   };
   const [records, entries] = await Promise.all([
     sessionRows(),
-    listLinkedOwnerMaterials(await pool, sessionId),
+    listLinkedOwnerMaterials(await getPool(), sessionId),
   ]);
   return [
     ...records.map((record) => ({ origin: 'session' as const, record })),
@@ -141,10 +141,10 @@ export async function listSessionScopePage(
       record,
     }));
     if (records.length === limit) return page;
-    const linked = await listLinkedOwnerMaterials(await pool, sessionId);
+    const linked = await listLinkedOwnerMaterials(await getPool(), sessionId);
     return [...page, ...linkedPage(linked.slice(0, limit - records.length))];
   }
-  const linked = await listLinkedOwnerMaterials(await pool, sessionId);
+  const linked = await listLinkedOwnerMaterials(await getPool(), sessionId);
   const cursor = linked.findIndex((entry) => entry.id === before);
   return cursor < 0 ? [] : linkedPage(linked.slice(cursor + 1, cursor + 1 + limit));
 }

@@ -504,7 +504,7 @@ describe('patch_stage',  () => {
   });
   it('rolls back the entire batch when a middle op fails', async  () => {
     const current = state();
-    const before = JSON.stringify(current.get);
+    const before = JSON.stringify(current.get());
     const patch = tool(dslTools(current.store), 'patch_stage');
     const result = await patch.execute('patch', {
       target: '/scenes/1',
@@ -879,7 +879,7 @@ describe('patch_stage',  () => {
     'rejects replacing an existing interactive page with incomplete HTML %j',
     async (html) => {
       const current = state(course([interactiveScene()]));
-      const before = structuredClone(current.get);
+      const before = structuredClone(current.get());
       const patch = tool(dslTools(current.store), 'patch_stage');
       const result = await patch.execute('patch', {
         target: '/scenes/scene_widget',
@@ -1078,7 +1078,7 @@ describe('patch_stage',  () => {
   });
   it('rolls back the whole batch when a str_replace op fails mid-way', async  () => {
     const current = state();
-    const before = JSON.stringify(current.get);
+    const before = JSON.stringify(current.get());
     const patch = tool(dslTools(current.store), 'patch_stage');
     const result = await patch.execute('patch', {
       target: '/scenes/scene_widget',
@@ -1126,7 +1126,7 @@ describe('patch_stage',  () => {
       src: 'https://cdn.example.com/real.png',
     } as unknown as SlideContent['canvas']['elements'][number]);
     const current = state(course([scene]));
-    const before = JSON.stringify(current.get);
+    const before = JSON.stringify(current.get());
     const patch = tool(dslTools(current.store), 'patch_stage');
     const result = await patch.execute('patch', {
       target: '/scenes/1',

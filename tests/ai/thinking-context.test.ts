@@ -29,8 +29,8 @@ describe('thinking context across module instances',  () => {
       return thinkingContext;
     });
     expect(reloaded).toBe(original);
-    expect(original.getStore).toBeUndefined();
-    expect(reloaded.getStore).toBeUndefined();
+    expect(original.getStore()).toBeUndefined();
+    expect(reloaded.getStore()).toBeUndefined();
   });
   it('isolates concurrent calls made through separately evaluated exports', async  () => {
     const { thinkingContext: original } = await import('@/lib/ai/thinking-context');
@@ -41,15 +41,15 @@ describe('thinking context across module instances',  () => {
     const observed = await Promise.all([
       original.run(disabled, async  () => {
         await Promise.resolve();
-        return reloaded.getStore;
+        return reloaded.getStore();
       }),
       reloaded.run(enabled, async  () => {
         await Promise.resolve();
-        return original.getStore;
+        return original.getStore();
       }),
     ]);
     expect(observed).toEqual([disabled, enabled]);
-    expect(original.getStore).toBeUndefined();
-    expect(reloaded.getStore).toBeUndefined();
+    expect(original.getStore()).toBeUndefined();
+    expect(reloaded.getStore()).toBeUndefined();
   });
 });

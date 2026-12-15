@@ -1,17 +1,25 @@
-# Cognify AI | Studio demonstration
+# Cognify AI | ConstructEd 2026 Judge Guide
 
-1. Watch **Cognify-AI-Studio.mp4**. English subtitles are visible throughout the narration. The separate SRT is optional.
-2. Open **Rover-Race.html** directly to play the experiment. At 12 seconds the two rovers meet. Swap the head start and compare the speeds.
-3. Open **Rover-Lesson.pptx** to inspect the slides. Quiz and interactive pages have placeholders.
-4. In Cognify AI, choose **Import Classroom** and select **Rover-Classroom.zip**. This is the studio's exported archive. Use the scene list, Play, Notes, the quiz and Edit course to explore the lesson.
-5. Open **Motion-Lab.html** for the standalone reasoning check. Try Atlas, the higher line, Pip, Tank A, 3 and 1. Read the teacher report and open the proposed follow-up.
+This folder (`devpost/studio/`) is the **primary ConstructEd 2026 submission package**: **Cognify AI (Full Studio featuring Motion Lab)**.
 
-The walkthrough uses a prepared classroom with scripted responses and a synthetic narrator. The rover close-up runs the same projection code as the classroom experiment. The report uses explicit rules. The planned study has no measured outcomes yet.
+## Try it quickly
 
-## Local studio
+1. **Watch the 3-minute demo:** Open [Cognify-AI-Studio.mp4](Cognify-AI-Studio.mp4). English captions are burned in; [Cognify-English.srt](Cognify-English.srt) is included for accessibility or editing.
+2. **Open the live app:** Visit [https://cognifier.in/](https://cognifier.in/) for the AI classroom studio, or click **Motion Lab** (direct link: [https://cognifier.in/motion/index.html](https://cognifier.in/motion/index.html)) for the zero-signup offline diagnostic activity.
+3. **Run the offline artifacts locally (no account required):**
+   - [Motion-Lab.html](Motion-Lab.html) — standalone reasoning check (try **Atlas** → **The line is higher.** → **Pip** → play to `12 s` and click **+1 s** → **Tank A**, `3` and `1` → **Plan follow-up in Cognify**).
+   - [Rover-Race.html](Rover-Race.html) — standalone 3D canvas rover experiment (`12 s` crossing; swap head start and compare speeds).
+   - [Rover-Lesson.pptx](Rover-Lesson.pptx) — exported 5-slide PowerPoint deck (interactive/quiz slides use placeholders).
+   - [Rover-Classroom.zip](Rover-Classroom.zip) — exported 5-scene classroom archive (use **Import Classroom** inside Cognify AI).
+4. **Review the visuals & study plan:**
+   - Thumbnail: [Cover.png](Cover.png)
+   - Screenshots: [gallery/](gallery/) (`01-preset.png` through `08-pptx.png`)
+   - Proposed evaluation study: [../PILOT.md](../PILOT.md) and [../pilot-scores.csv](../pilot-scores.csv) (no student trials are claimed)
 
-The configured workspace starts with `npm run neon:studio`. Use the loopback address shown by Next.js. For the local recording server, PORT is 3240. The editor uses NEXT_PUBLIC_COGNIFY_AI_EDITOR_ENABLED=true. Keep the environment files and private configuration off public hosts.
+## Notes for Devpost upload
 
-## Devpost
-
-Use DEVPOST.md for the project story and Cover.png for the video thumbnail. The gallery contains classroom captures. The full studio requires a configured backend. The HTML activities run independently. Do not upload the whole workspace.
+- Copy the title, tagline, write-up, and AI disclosure from [DEVPOST.md](DEVPOST.md) (also mirrored with full rubric mapping in [../../CONSTRUCTED_2026.md](../../CONSTRUCTED_2026.md)).
+- Upload `Cognify-AI-Studio.mp4` to YouTube or Vimeo (public/unlisted) and verify signed-out playback before adding the video URL.
+- Upload `Cover.png` and `gallery/01-preset.png`–`08-pptx.png` in order.
+- Set the GitHub repo URL to `https://github.com/Niss54/Cognify-AI` and the prototype URL to `https://cognifier.in/` (plus note `https://cognifier.in/motion/index.html` for instant zero-login review).
+- The standalone Motion Lab companion write-up and alternate 3-minute walkthrough live in [../DEVPOST.md](../DEVPOST.md) and [../site/index.html](../site/index.html).

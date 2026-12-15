@@ -1,12 +1,12 @@
 # Cognify AI | Interactive classroom
 
-**ConstructEd 2026** · [Three-minute studio demo](devpost/studio/Cognify-AI-Studio.mp4) · [Judge guide](devpost/studio/START-HERE.md) · [Interactive race](devpost/studio/Rover-Race.html) · [Motion Lab](devpost/site/index.html)
+**ConstructEd 2026 (Primary Entry — Full Studio featuring Motion Lab)** · [Live App](https://cognifier.in/) · [Motion Lab](https://cognifier.in/motion/index.html) · [Three-minute studio demo](devpost/studio/Cognify-AI-Studio.mp4) · [Judge guide](devpost/studio/START-HERE.md) · [Interactive race](devpost/studio/Rover-Race.html) · [Offline Motion Lab](devpost/studio/Motion-Lab.html)
 
 Open Cognify AI and choose **Import Classroom** to load [the five-scene classroom](devpost/studio/Rover-Classroom.zip). Start with a prediction, replay the experiment, compare evidence and try the water tank quiz. The [slide deck](devpost/studio/Rover-Lesson.pptx) has placeholders for interactive activities.
 
 Two students can pick the faster rover for different reasons. Change who starts ahead and ask them to predict again. Replay the crossing, test the idea with water tanks and review the evidence in the teacher report.
 
-Open the downloaded `devpost/site/index.html` in a browser. The studio serves the same activity at `/motion/index.html` with an optional link to start an AI classroom around the suggested teaching goal.
+Open [devpost/studio/Motion-Lab.html](devpost/studio/Motion-Lab.html) directly in a browser (no sign-in required), or use the **Motion Lab** pill on [https://cognifier.in/](https://cognifier.in/) (`/motion/index.html`), which passes a preset teaching goal back to the studio via `/?motion=<goal>`.
 
 ## Studio
 
@@ -249,7 +249,7 @@ node --import tsx --import ./eval/shared/node-conditions.mjs scripts/neon-bootst
 ## AI Usage & Development Transparency & Author
 
 - **Project credit** · **NISS**
-- **AI Transparency (ConstructEd 2026)**: Generative AI and AI coding assistants were used to assist in classroom agent prompt engineering, UI refactoring, full-codebase branding migration to **Cognify AI**, static asset synthesis, Railway deployment setup, and hackathon documentation preparation. All runtime behavior, persistence boundaries, and test expectations remain structured around deterministic state machines (`lib/playback/`, `lib/action/`) and schema validation (`cognify-ai-yml.ts`).
+- **AI Transparency (ConstructEd 2026)**: Generative AI and AI coding assistants were used to assist in classroom agent prompt engineering, UI implementation and refactoring, debugging, static asset synthesis, deployment setup, lesson content drafting, documentation, and demo video production. All runtime behavior, persistence boundaries, and test expectations remain structured around deterministic state machines (`lib/playback/`, `lib/action/`) and schema validation. Motion Lab's diagnostic logic runs deterministically in the browser with no model calls.
 
 ---
 

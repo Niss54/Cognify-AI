@@ -149,6 +149,7 @@ import { pendingCourseRuns, runsByCourse } from '@/lib/generation-run-client/cou
 import { WorkspaceRail } from './WorkspaceRail';
 import { WorkspaceMobileBar, WorkspaceMobileDrawer } from './WorkspaceMobileBar';
 import { WorkspaceHome } from './WorkspaceHome';
+import { readMotionFollowUp } from '@/lib/motion/follow-up-goals';
 import { WorkspaceChatPane } from './WorkspaceChatPane';
 import { WorkspaceClassroomPane } from './WorkspaceClassroomPane';
 import { usePaneSteady } from './use-pane-steady';
@@ -205,12 +206,18 @@ function syncAttachedSessionTitle(sessionId: string, title: string | null): void
  * update Next's search-param readers, while the controller below keeps its own
  * live pane state and never treats those mirrored values as a second writer.
  */
-export function WorkspaceShell (){
+export function WorkspaceShell({ githubUrl }: { readonly githubUrl?: string } = {}) {
   const searchParams = useSearchParams();
   const [initialPanes] = useState( () => readWorkspacePanes(searchParams));
-  return <WorkspaceShellController initialPanes={initialPanes} />;
+  return <WorkspaceShellController initialPanes={initialPanes} githubUrl={githubUrl} />;
 }
-function WorkspaceShellController({ initialPanes }: { readonly initialPanes: WorkspacePanes }) {
+function WorkspaceShellController({
+  initialPanes,
+  githubUrl,
+}: {
+  readonly initialPanes: WorkspacePanes;
+  readonly githubUrl?: string;
+}) {
   const { t } = useI18n();
   const navigation = useWorkspacePaneNavigation(initialPanes);
   // Discover-only: course management lives in the navigation tree.
@@ -1002,6 +1009,14 @@ function WorkspaceShellController({ initialPanes }: { readonly initialPanes: Wor
    */
   /** The tour's example prompt on its way to the home composer, taken once. */
   const promptSeeds = usePromptSeed();
+  const fillPromptSeed = promptSeeds.fill;
+  const motionSeedApplied = useRef(false);
+  useEffect(() => {
+    if (motionSeedApplied.current) return;
+    motionSeedApplied.current = true;
+    const goal = readMotionFollowUp(new URLSearchParams(window.location.search));
+    if (goal) fillPromptSeed(goal);
+  }, [fillPromptSeed]);
   const goHome =  () => {
     promptSeeds.clear();
     if (panes.sessionId || panes.courseId || panes.view) {
@@ -2207,6 +2222,7 @@ function WorkspaceShellController({ initialPanes }: { readonly initialPanes: Wor
             onMaterialSeedConsumed={consumeMaterialSeed}
             promptSeed={promptSeeds.seed}
             onPromptSeedConsumed={promptSeeds.consume}
+            githubUrl={githubUrl}
           />
         ) : null}
 

@@ -1,41 +1,62 @@
 # Cognify AI | Beyond the correct answer
 
-**Pitch**
+**Tagline / Pitch**
 
-Cognify AI helps teachers turn a question into a class where students predict, experiment and explain. The teacher gets a next lesson grounded in the student's reasoning.
+Cognify AI turns a question or teaching material into a live multi-agent classroom where students predict, experiment, and explain—paired with Motion Lab, a zero-signup diagnostic check that feeds only the next teaching goal back to the teacher.
+
+**Links**
+
+- **Live AI Classroom:** https://cognifier.in/
+- **Direct Motion Lab (no sign-in):** https://cognifier.in/motion/index.html
+- **Public Repository (MIT):** https://github.com/Niss54/Cognify-AI
+- **Primary Demo Video (3:00):** `devpost/studio/Cognify-AI-Studio.mp4` (upload to YouTube/Vimeo before submitting on Devpost)
+- **Standalone Companion Artifacts:** [Motion-Lab.html](Motion-Lab.html) · [Rover-Race.html](Rover-Race.html) · [Rover-Lesson.pptx](Rover-Lesson.pptx) · [Rover-Classroom.zip](Rover-Classroom.zip) · [Proposed Pilot](../PILOT.md)
 
 ## Inspiration
 
-Two students choose the faster rover. They both get the mark. One compared the slopes. The other picked the higher line. A conventional score hides the difference, and a teacher has to decide whether to move on.
+Two students choose the faster rover. Both get the mark. One compared the slopes. The other picked the higher line. A conventional score hides the difference, and a teacher has to decide whether to move on.
 
-We built a classroom around a different question. What small change would make those two students disagree?
+We built Cognify AI around a different question: **What small change would make those two students disagree?**
 
 ## What it does
 
-A teacher starts with a topic or teaching materials. Cognify offers model selection, classroom roles, voice options and interactive lesson settings. The teacher can open a saved lesson, play a scene, inspect the transcript, use a whiteboard, edit slide content and export the lesson for reuse.
+A teacher starts with a topic, question, or uploaded handout. Cognify AI offers model selection, classroom roles (AI Teacher and AI Classmates), voice options, and interactive lesson settings. The teacher can open a saved lesson, play scenes, inspect notes/transcripts, use a shared whiteboard, edit slide content, and export the lesson for reuse (`.pptx`, standalone `.html`, or `.zip` classroom archive).
 
-In the demonstration, a teacher and two classmates consider a race. Pip is ahead at six seconds. Is Pip faster? A learner can start the rovers, swap the head start and watch how the gap changes. Both rovers reach 24 metres at twelve seconds. One second later Atlas has reached 26 metres and Pip has reached 25.
+In the **primary 3-minute demonstration**, a teacher (`Ms. Lane`) and two classmates examine a rover race. At six seconds, Pip is ahead. Is Pip faster? Learners launch the 3D projected rover simulation, swap the 12 m head start while keeping both speeds fixed (`2 m/s` and `1 m/s`), and watch the gap close: both rovers reach `24 m` at `12 s`, then separate (`26 m` vs `25 m`) one second later.
 
-Next, a quiz removes the graph. Students must reason about rates of change using water tanks. Motion Lab adds a more detailed check. It captures a prediction, the stated reason, a second prediction and a calculation. A teacher can send the suggested goal back to the classroom without sending the student's answers.
+Next, a quiz removes the graph and tests transfer with water tanks. **Motion Lab** (available both inside the studio at `/motion/index.html` and offline as `Motion-Lab.html`) provides a tighter reasoning check: it records a first prediction, the stated rule, a second prediction after swapping the head start, and two calculated filling rates. It produces an explicit rule-based teacher report and sends only a preset teaching goal back into the studio (`/?motion=<goal>`)—never the student's individual answers.
+
+*(Note: The Studio quiz labels the faster tank as Tank B, 4 → 16 L, while the standalone Motion Lab labels the faster tank as Tank A, 4 → 16 L. Both test the exact same 3 L/min vs 1 L/min transfer calculation.)*
 
 ## How we built it
 
-The studio uses Next.js, React, TypeScript and PostgreSQL. The same course document connects slides, speech actions, an interactive HTML experiment and a quiz. The editor lets a teacher revise the material, while a classroom archive preserves the interactive content. The PowerPoint export includes placeholder slides for activities.
+- **Full Studio:** Next.js 16, React 19, TypeScript, Tailwind CSS 4, PostgreSQL, and a multi-agent classroom runtime that links one structured course document across slides, speech actions, interactive HTML experiments, quizzes, and editable exports.
+- **3D Rover Experiment (`Rover-Race.html`):** Projects a 3D track onto an HTML canvas with constant velocities (`2 m/s` and `1 m/s`) while swapping starting offsets to create a clean counterexample students can inspect frame by frame.
+- **Motion Lab (`public/motion/`, bundled to `Motion-Lab.html`):** Plain JavaScript, SVG, HTML, and CSS running completely offline with no sign-in, database, or AI credits. Explicit rules flag the height-only shortcut only when the first choice, stated rule, and post-switch prediction all agree.
+- **Verification:** `tests/motion.test.cjs` checks 482 graph states and 324 response/rate combinations; `scripts/test-motion.cjs` checks the offline walkthrough across `1440px`, `390px`, and `320px` viewports. We also inspected the exported five-scene classroom archive (`Rover-Classroom.zip`) and PowerPoint deck (`Rover-Lesson.pptx`).
 
-The rover experiment projects a three-dimensional track onto a canvas. Both motion models have constant speeds. Holding them fixed while moving the starting point is the critical design decision. It creates a counterexample that students can test.
+## Challenges we ran into
 
-## What was difficult
-
-A report can overinterpret one unlucky answer. Motion Lab only highlights the height pattern when the stated rule and both predictions agree with it. The report gives a teacher evidence to discuss. It cannot diagnose a learner from a single attempt.
-
-Getting one lesson to work across playback, editing and export also exposed problems in browser bundling and scene state. We tested with a saved five-scene course and inspected its PowerPoint and classroom archives.
+- **Avoiding over-diagnosis:** A single wrong choice can come from misreading an axis or guessing. Motion Lab flags the higher-line pattern only when the stated rule and both predictions align, presenting evidence for teacher discussion rather than labeling a student.
+- **Cross-surface continuity:** Keeping one lesson consistent across playback, inline editing, PowerPoint export, and classroom archives exposed bundling and state-sync edge cases.
+- **Zero-friction judge access:** The full AI classroom runs on Railway/Neon with optional Google or email sign-in, while Motion Lab and `Rover-Race.html` run immediately without login or network calls.
 
 ## How we will evaluate learning
 
-Randomly assign students to the lesson or an equal-time worked example. A day later, ask both groups to explain a different graph without hints. Score the correct choice, comparison over equal time intervals and rates in the right units. Compare the report's flags with independent teacher judgments and publish the denominators along with any differences.
+See the [proposed classroom pilot](../PILOT.md) and [blank score sheet](../pilot-scores.csv). Students studying linear graphs are randomly assigned in warm-up-matched pairs to the interactive lesson or an equal-time worked example with identical diagrams and numbers. Twenty-four hours later, both groups complete a fresh, unlabeled graph (`M` from `(0, 38)` to `(5, 48)` and `N` from `(0, 6)` to `(5, 31)`) with a 3-point rubric scored blind (correct choice, equal-interval comparison, both rates with units). Flagged cases are also audited against independent teacher readings of students' written explanations.
 
-The video is a scripted demonstration. No learning gains are claimed.
+The demonstration uses a prepared classroom and scripted student responses. **No measured learning gains are claimed.**
 
-## AI use
+## What's next
 
-AI tools assisted with implementation, troubleshooting, lesson content and video production. The video uses synthetic English narration and a prepared classroom. It shows the teacher's configuration and the resulting classroom experience. It does not benchmark live model generation. The Motion Lab calculations run locally.
+- Run the controlled classroom pilot and publish counts, denominators, and uncertainty intervals alongside false-flag reviews.
+- Expand the diagnostic lab pattern to more misconceptions (fractions, proportional reasoning, negative acceleration, probability).
+- Deepen offline export support so interactive experiments remain portable on low-connectivity devices.
+
+## Built with
+
+Next.js, React, TypeScript, Tailwind CSS, PostgreSQL, JavaScript, SVG, HTML Canvas, Node.js, Playwright, and Vitest.
+
+## AI use & disclosure
+
+Generative AI and AI coding assistants were used during development to assist with classroom agent prompt engineering, UI implementation and refactoring, troubleshooting, lesson content drafting, documentation, and demo video production. The 3-minute demonstration uses synthetic English narration and a prepared classroom with scripted student responses; it does not benchmark live LLM generation. Motion Lab's diagnostic report and calculations run deterministically in the browser with no model calls.

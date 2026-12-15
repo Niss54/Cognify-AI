@@ -21,8 +21,10 @@ import { isWorkbenchEntryEnabled } from '@/lib/workbench/entry-gate';
 import { WorkspaceEntry } from '@/components/workbench/WorkspaceEntry';
 import { MATERIAL_DOCUMENT_UPLOAD_LIMIT } from '@/lib/server/materials/upload-limits';
 import { ClassicHomePage } from './classic-home';
+const GITHUB_URL_ENV_KEY = 'NEXT_PUBLIC_COGNIFY_AI_GITHUB_URL';
 export default function Page (){
   if (!isWorkbenchEntryEnabled())
     return <ClassicHomePage maxDocumentBytes={MATERIAL_DOCUMENT_UPLOAD_LIMIT} />;
-  return <WorkspaceEntry />;
+  const githubUrl = (process.env.COGNIFY_AI_GITHUB_URL ?? process.env[GITHUB_URL_ENV_KEY] ?? '').trim();
+  return <WorkspaceEntry githubUrl={githubUrl} />;
 }

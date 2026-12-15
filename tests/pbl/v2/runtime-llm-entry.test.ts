@@ -146,7 +146,7 @@ async function runEvaluation(thinkingConfig?: ThinkingConfig): Promise<{ seenThi
   let seenThinking: unknown = NOT_CAPTURED;
   const model = new MockLanguageModelV3({
     doStream: async  () => {
-      seenThinking = thinkingContext.getStore;
+      seenThinking = thinkingContext.getStore();
       return {
         stream: convertArrayToReadableStream(textStep('{"feedback":"ok","score":80}')),
       };
@@ -196,7 +196,7 @@ describe('PBL v2 runtime goes through the shared LLM entry point (#1003)',  () =
   });
   it('does not leak the config past the turn', async  () => {
     await runEvaluation({ mode: 'enabled', effort: 'low' });
-    expect(thinkingContext.getStore).toBeUndefined();
+    expect(thinkingContext.getStore()).toBeUndefined();
   });
   it('accounts for the turn under its own usage source', async  () => {
     await runEvaluation();
@@ -224,7 +224,7 @@ describe('PBL v2 simulator turn — both provider calls see the resolved config'
     const seen: Array<{ kind: 'stream' | 'generate'; thinking: unknown }> = [];
     const model = new MockLanguageModelV3({
       doGenerate: async  () => {
-        seen.push({ kind: 'generate', thinking: thinkingContext.getStore });
+        seen.push({ kind: 'generate', thinking: thinkingContext.getStore() });
         return {
           content: [{ type: 'text' as const, text: '她放下杯子，抬头看你。' }],
           finishReason: { unified: 'stop' as const, raw: 'stop' },
@@ -233,7 +233,7 @@ describe('PBL v2 simulator turn — both provider calls see the resolved config'
         };
       },
       doStream: async  () => {
-        seen.push({ kind: 'stream', thinking: thinkingContext.getStore });
+        seen.push({ kind: 'stream', thinking: thinkingContext.getStore() });
         return { stream: convertArrayToReadableStream(textStep('嗯……你来了。')) };
       },
     });

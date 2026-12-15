@@ -2,6 +2,7 @@
 import { useState, useEffect, useMemo, useRef, useDeferredValue, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'motion/react';
+import { readMotionFollowUp } from '@/lib/motion/follow-up-goals';
 import {
   ArrowUp,
   Menu,
@@ -202,14 +203,9 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
       setForm(previous => previous.requirement ? previous : { ...previous, requirement: prompt });
       return;
     }
-    const followUp = params.get('motion');
-    const motion = new Map([
-      ['compare','Draw two distance graphs with equal slopes and different starting distances. Ask who is ahead and who is faster.'],
-      ['units','Use a tank filling problem to distinguish litres from litres per minute. Ask for both changes over the same interval.'],
-      ['delayed','Tomorrow, ask students to compare two plants that start at different heights. Have them explain which grows faster without a graph.'],
-    ]);
-    if (followUp && motion.has(followUp)) {
-      setForm(prev => ({...prev, requirement: motion.get(followUp)!}));
+    const motionGoal = readMotionFollowUp(params);
+    if (motionGoal) {
+      setForm((prev) => ({ ...prev, requirement: motionGoal }));
       return;
     }
     const goal = params.get('fractions');

@@ -1,23 +1,82 @@
-# Cognify AI | Motion Lab
+# Cognify AI | ConstructEd 2026 Submission Guide
 
-[Open the lesson](devpost/site/index.html) · [Read the story](devpost/DEVPOST.md)
+> **Primary Entry:** **Cognify AI (Full Studio featuring Motion Lab)** — complete judge package in [devpost/studio/](devpost/studio/START-HERE.md).
+> **Quick Links:** [Live AI Classroom](https://cognifier.in/) · [Motion Lab (no sign-in)](https://cognifier.in/motion/index.html) · [GitHub Repo](https://github.com/Niss54/Cognify-AI) · [Devpost Write-up](devpost/studio/DEVPOST.md) · [3-Min Demo MP4](devpost/studio/Cognify-AI-Studio.mp4) · [Proposed Pilot](devpost/PILOT.md)
 
-Download the HTML and open it in Chrome or Edge. No sign-in or network is required. The activity uses sample responses from the person operating it. Restart clears the attempt. A saved file stays on your device.
+---
 
-## Try it in 90 seconds
+## 1. Pitch
 
-1. Open Motion Lab. Choose **Atlas** and **The line is higher.** Both height and slope point to Atlas.
-2. Switch the head start. Predict **Pip**. Press **Play** and watch the gap close.
-3. At 12 seconds both rovers are 24 m from base. Click **+1 s**. Read 26 m and 25 m. Why did they separate?
-4. Choose **Tank A**. Enter **3** and **1** litres per minute. Review the stated rule, the failed prediction and the calculation together.
-5. Open **Plan follow-up in Cognify** and reveal the teaching key. Try the same activity again with the steeper-line explanation and Atlas both times. The report changes.
+Two students pick the faster rover. Both earn the mark. One compared slopes; the other picked the higher line. **Cognify AI** turns any question or handout into a live multi-agent interactive classroom where students predict, experiment, and explain—paired with **Motion Lab**, a zero-signup diagnostic check that passes only the suggested teaching goal back to the teacher.
 
-## Reproduce
+---
 
-- Run `node scripts/build-motion.mjs` to bundle the four files under `public/motion`.
-- Use `node scripts/serve-motion.mjs` for a local preview at http://127.0.0.1:4318/ without the full studio.
-- Run `node --test tests/motion.test.cjs` for the graph model, report logic and invalid inputs.
-- With Playwright and Chrome installed, set `COGNIFY_BROWSER` to the Chrome executable or use Playwright Chromium. Run `npm run test:motion:browser` in the full workspace to test the offline walkthrough, download and reset.
-- For static hosting publish only `devpost/site`. The full studio can separately serve `/motion/index.html` and pass a preset category to the AI classroom.
+## 2. Judging Rubric Mapping
 
-The walkthrough is scripted. See the [proposed classroom pilot](devpost/PILOT.md) for the learning outcome, comparison group and marking scheme.
+ConstructEd 2026 evaluates submissions on four approximate criteria:
+
+| Criterion (Weight) | How Cognify AI Addresses It | Evidence |
+| --- | --- | --- |
+| **Clarity & Significance of Educational Problem (30%)** | Correct scores hide shallow shortcuts (e.g., reading line height instead of slope on a distance–time graph). Teachers need to surface *why* students agree before moving on. | [devpost/studio/DEVPOST.md](devpost/studio/DEVPOST.md), [devpost/studio/gallery/01-preset.png](devpost/studio/gallery/01-preset.png) |
+| **Creativity & Originality (25%)** | Combines a multi-agent classroom (AI teacher + simulated classmates + interactive 3D rover canvas + quiz + editable slides) with a deterministic diagnostic activity that swaps one variable (the head start) and bridges only a goal category (`/?motion=<goal>`) back into the studio. | [devpost/studio/Rover-Race.html](devpost/studio/Rover-Race.html), [devpost/studio/Motion-Lab.html](devpost/studio/Motion-Lab.html), `lib/motion/follow-up-goals.ts` |
+| **Quality of Solution or Prototype (25%)** | Deployed Next.js 16 + React 19 + TypeScript + PostgreSQL studio at `https://cognifier.in/`, zero-login offline HTML simulations (`Motion-Lab.html`, `Rover-Race.html`), exported `.pptx` deck (`Rover-Lesson.pptx`), and importable 5-scene classroom archive (`Rover-Classroom.zip`). | Live URLs above, `tests/motion.test.cjs` (482 graph states + 324 response/rate combos), `scripts/test-motion.cjs` (1440 / 390 / 320 px) |
+| **Depth of Evaluation & Planning (20%)** | Pre-registered-style classroom pilot comparing the interactive lesson to an equal-time worked example with identical diagrams, warm-up-matched random pairing, 24-hour delayed transfer graph (`M`: `(0,38)→(5,48)`, `N`: `(0,6)→(5,31)`), blind 3-point scoring rubric, and false-flag teacher audit. Honestly claims **no measured learning gains yet**. | [devpost/PILOT.md](devpost/PILOT.md), [devpost/pilot-scores.csv](devpost/pilot-scores.csv) |
+
+---
+
+## 3. Complete Devpost Write-Up
+
+### Inspiration
+Two students look at the same distance–time graph and both circle Atlas. Both earn full marks, yet one thinks Atlas is faster because its line sits higher while the other compares distance travelled per second. Scores alone cannot tell a teacher who needs another example.
+
+### What It Does
+- **Multi-agent Classroom Studio (`https://cognifier.in/`):** Turns a topic, question, or uploaded handout into an editable multi-scene classroom with an AI teacher, AI classmates, narrated slides, whiteboard, interactive HTML simulations, diagnostic quizzes, and exports (`.pptx`, offline `.html`, `.zip` classroom archive).
+- **3D Rover Experiment (`devpost/studio/Rover-Race.html`):** Lets learners swap a 12 m head start between Atlas (`2 m/s`) and Pip (`1 m/s`), watch the crossing at `12 s` (`24 m`), and step one second forward (`26 m` vs `25 m`).
+- **Motion Lab Diagnostic (`https://cognifier.in/motion/index.html` / `devpost/studio/Motion-Lab.html`):** Zero-account, offline-capable check that records a prediction, stated rule, post-switch prediction, and water-tank rate transfer calculation (`3 L/min` vs `1 L/min`). Outputs an explicit rule-based teacher report and opens a preset teaching goal in the studio via `/?motion=<goal>`—keeping individual student answers private in the browser.
+
+### How We Built It
+- **Studio:** Next.js 16, React 19, TypeScript, Tailwind CSS 4, PostgreSQL, and a deterministic action/playback engine keeping slides, narration, quizzes, and interactive scenes synchronized across editing and export.
+- **Motion Lab & Simulations:** Zero-dependency JavaScript, SVG, HTML Canvas, and CSS. Motion Lab flags the height-only pattern only when the initial choice, stated rule, and post-switch prediction all agree.
+- **Privacy boundary:** The `/?motion=<goal>` bridge passes only a preset category (`compare`, `units`, or `delayed`)—never student responses or personal data.
+
+### Challenges & Honest Limitations
+- Avoiding over-diagnosis from a single attempt (flags are presented as discussion clues, not labels).
+- Keeping one course document consistent across playback, inline editing, `.pptx` export, and `.zip` archive import.
+- The 3-minute demonstration uses a prepared classroom, synthetic English narration, and scripted student responses; **no student trials or measured learning gains are claimed**.
+
+### What's Next
+Run the controlled classroom pilot in [devpost/PILOT.md](devpost/PILOT.md), publish full denominators and uncertainty intervals, review false flags against independent teacher judgments, and expand diagnostic modules to more concepts.
+
+---
+
+## 4. Try Motion Lab in 90 Seconds
+
+1. Open [devpost/studio/Motion-Lab.html](devpost/studio/Motion-Lab.html) (or [https://cognifier.in/motion/index.html](https://cognifier.in/motion/index.html)).
+2. Choose **Atlas** and **The line is higher.** (both height and slope point to Atlas).
+3. Switch the head start, predict **Pip**, press **Play**, and watch the gap close.
+4. At `12 s` both rovers are at `24 m`. Click **+1 s** → `26 m` vs `25 m`.
+5. Choose **Tank A**, enter **3** and **1** L/min, review the evidence, and click **Plan follow-up in Cognify** (or **Open goal in AI classroom ↗** on the live site to prefill `/?motion=delayed`).
+
+---
+
+## 5. AI Use & Disclosure
+
+Generative AI and AI coding assistants were used during development to assist with classroom agent prompt engineering, UI implementation and refactoring, debugging, test authoring, lesson content drafting, documentation, and demo video production. The 3-minute demo uses synthetic English narration and scripted student responses and does not benchmark live LLM generation. Motion Lab's diagnostic report and rate calculations run deterministically in the browser with no AI model calls.
+
+---
+
+## 6. Reproduce & Devpost Submission Checklist
+
+### Local Verification Commands
+- `npm run test:motion` — runs `tests/motion.test.cjs` (graph model, report rules, invalid inputs).
+- `npm run build:motion` — rebuilds `devpost/site/index.html` from the four files under `public/motion/`.
+- `node scripts/serve-motion.mjs` — serves Motion Lab standalone at `http://127.0.0.1:4318/`.
+- `npm run test:motion:browser` — runs Playwright offline walkthrough (`1440`, `390`, `320` widths) with `COGNIFY_BROWSER` set if using system Chrome.
+
+### Before Clicking Submit on Devpost
+- [ ] Primary package chosen: **Cognify AI (Full Studio featuring Motion Lab)** from `devpost/studio/`.
+- [ ] Upload [devpost/studio/Cognify-AI-Studio.mp4](devpost/studio/Cognify-AI-Studio.mp4) to YouTube/Vimeo (public or unlisted) and verify playback while signed out.
+- [ ] Paste write-up + AI disclosure from [devpost/studio/DEVPOST.md](devpost/studio/DEVPOST.md).
+- [ ] Upload [devpost/studio/Cover.png](devpost/studio/Cover.png) and `devpost/studio/gallery/01-preset.png`–`08-pptx.png`.
+- [ ] Confirm GitHub URL (`https://github.com/Niss54/Cognify-AI`) and live URL (`https://cognifier.in/` + `https://cognifier.in/motion/index.html`) work in an incognito window.
+- [ ] Submit before **Dec 28, 2026 @ 11:45 PM CST / Dec 29, 2026 @ 12:45 AM EST** (Dec 29 @ 11:15 AM IST).

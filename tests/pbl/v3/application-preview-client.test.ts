@@ -2160,7 +2160,7 @@ it('closes an old pending new-tab ticket after the epoch changes without navigat
     location: { replace },
     close,
     opener: window,
-    document: document.implementation.createHTMLDocument,
+    document: document.implementation.createHTMLDocument(),
   };
   vi.spyOn(window, 'open').mockReturnValue(popup as unknown as Window);
   let finish!: (observation: ApplicationObservation) => void;
@@ -2640,7 +2640,7 @@ it.each([false, true])(
       location: { replace },
       close,
       opener: window,
-      document: document.implementation.createHTMLDocument,
+      document: document.implementation.createHTMLDocument(),
     };
     const open = vi.spyOn(window, 'open').mockReturnValue(popup as unknown as Window);
     const inTab = {
@@ -2681,7 +2681,7 @@ it('retains the unchanged embedded document after collapsing a pending new-tab o
     location: { replace },
     close,
     opener: window,
-    document: document.implementation.createHTMLDocument,
+    document: document.implementation.createHTMLDocument(),
   };
   vi.spyOn(window, 'open').mockReturnValue(popup as unknown as Window);
   let finish!: (observation: ApplicationObservation) => void;
@@ -2824,7 +2824,7 @@ it.each(['ready', 'still-starting', 'rotated', 'failed'])(
       location: { replace },
       close,
       opener: window,
-      document: document.implementation.createHTMLDocument,
+      document: document.implementation.createHTMLDocument(),
     };
     vi.spyOn(window, 'open').mockReturnValue(popup as unknown as Window);
     mocks.request

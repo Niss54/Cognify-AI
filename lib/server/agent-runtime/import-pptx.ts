@@ -64,7 +64,7 @@ const ImportParams = Type.Object({
 });
 export interface ParsePptxWorker {
   once(event: string, listener: (...args: unknown[]) => void): unknown;
-  terminate: unknown;
+  terminate: () => unknown;
 }
 export interface ParsePptxOptions {
   upload?: OssUpload;
@@ -278,7 +278,7 @@ export async function parsePptxIsolated(
     const cleanup =  () => {
       if (timer !== undefined) clearTimeout(timer);
       signal?.removeEventListener('abort', onAbort);
-      void worker.terminate;
+      void worker.terminate();
     };
     const finish = (apply:  () => void) => {
       if (settled) return;
@@ -500,7 +500,7 @@ export function buildImportPptxTool(
         // .pptx name, which only the user can convert.
         if (!isZipArchive(raw.bytes)) {
           return toolResult(
-            `Failed to parse the PowerPoint: ${message}. The file is not a.pptx package (a.pptx is a ZIP archive and this is not one); it may be a legacy.ppt (PowerPoint 97-2003) file or another format renamed. Ask the user to open it in PowerPoint or a compatible editor, save it as.pptx, and upload that file.`,
+            `Failed to parse the PowerPoint: ${message}. The file is not a .pptx package (a .pptx is a ZIP archive and this is not one); it may be a legacy.ppt (PowerPoint 97-2003) file or another format renamed. Ask the user to open it in PowerPoint or a compatible editor, save it as .pptx, and upload that file.`,
             { status: 'parse_failed', reason: 'not_zip_package', materialId: record.id },
             true,
           );

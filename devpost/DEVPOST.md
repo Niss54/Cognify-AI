@@ -1,4 +1,6 @@
-# Cognify AI | Motion Lab
+# Cognify AI | Motion Lab (Standalone Companion Module)
+
+> **Primary ConstructEd 2026 entry:** The main submission package is **Cognify AI (Full Studio featuring Motion Lab)** in [studio/DEVPOST.md](studio/DEVPOST.md) and [studio/START-HERE.md](studio/START-HERE.md) (overview + rubric mapping in [../CONSTRUCTED_2026.md](../CONSTRUCTED_2026.md)). This file documents the standalone browser-only **Motion Lab** diagnostic module included inside that submission.
 
 **Tagline**
 
@@ -24,7 +26,7 @@ A small JavaScript model drives both the SVG graph and the rover positions. The 
 
 The report uses explicit rules. It flags the higher-line pattern only when the learner chooses Atlas, says they used height, then switches to Pip. A different response can lead to a different conversation. The tank task selects the next activity on comparing change, working with units or recalling the idea later. Teachers can inspect the reasoning behind each suggestion.
 
-The standalone version runs offline without an account, AI credits or a database. Within the Next.js studio, a teacher can also take a preset goal into the AI classroom. The link carries only a goal category.
+The standalone version runs offline without an account, AI credits or a database. Within the Next.js studio, a teacher can also take a preset goal into the AI classroom via `/?motion=<goal>`. The link carries only a goal category.
 
 ## The hardest design decision
 
@@ -32,7 +34,7 @@ Showing the race immediately made the answer obvious. Asking for a second predic
 
 ## What we tested
 
-We checked 482 graph states, 324 combinations of responses and sample rate inputs, and the offline walkthrough at three screen widths. These checks cover the software. The video uses scripted responses. We have no measured learning gains yet.
+We checked 482 graph states, 324 combinations of responses and sample rate inputs, and the offline walkthrough at three screen widths (`1440px`, `390px`, `320px`). These checks cover the software. The video uses scripted responses. We have no measured learning gains yet.
 
 ## What's next
 

@@ -31,6 +31,9 @@ export function takePromptSeed(key: number): boolean {
 /** The host's half: hold at most one seed until the composer takes it. */
 export function usePromptSeed (){
   const [seed, setSeed] = useState<PromptSeed | null>(null);
+  const fill = useCallback((text: string) => {
+    setSeed({ key: nextPromptSeedKey(), text, send: false });
+  }, []);
   const send = useCallback((text: string) => {
     setSeed({ key: nextPromptSeedKey(), text, send: true });
   }, []);
@@ -38,5 +41,5 @@ export function usePromptSeed (){
     setSeed((current) => (current?.key === key ? null : current));
   }, []);
   const clear = useCallback( () => setSeed(null), []);
-  return { seed, send, consume, clear };
+  return { seed, fill, send, consume, clear };
 }

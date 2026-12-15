@@ -2111,10 +2111,10 @@ export const LLM_FETCH_TIMEOUT_MS = 15 * 60 * 1000;
 export function llmFetchTimeoutMs(): number {
   const context = (
     globalThis as typeof globalThis & {
-      __llmExecutionContext?: { getStore: { unbounded: boolean } | undefined };
+      __llmExecutionContext?: { getStore: () => { unbounded: boolean } | undefined };
     }
   ).__llmExecutionContext;
-  return context?.getStore?.unbounded ? 0 : LLM_FETCH_TIMEOUT_MS;
+  return context?.getStore?.()?.unbounded ? 0 : LLM_FETCH_TIMEOUT_MS;
 }
 let unboundedDispatcherPromise: Promise<unknown> | undefined;
 let llmDispatcherPromise: Promise<unknown> | undefined;
