@@ -194,7 +194,7 @@ describe('classroom surfaces feed the sidecar into the gate',  () => {
     const effectStart = source.indexOf('useEffect(() => {', retryStart);
     const loadStart = source.indexOf('const loadUntilAvailable = async () => {', retryStart);
     if (loadStart < 0) throw new Error('Missing loadUntilAvailable');
-    const loadEnd = source.indexOf('void loadUntilAvailable;', loadStart);
+    const loadEnd = source.indexOf('void loadUntilAvailable();', loadStart);
     expect(retryStart).toBeGreaterThan(0);
     expect(effectStart).toBeGreaterThan(retryStart);
     expect(loadStart).toBeGreaterThan(retryStart);

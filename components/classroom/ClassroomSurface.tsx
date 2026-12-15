@@ -249,7 +249,7 @@ function ClassroomSurfaceContent({
       }
     };
     void loadUntilAvailable();
-    return  () => {
+    return () => {
       cancelled = true;
       if (loadEpochRef.current === loadEpoch) {
         loadEpochRef.current += 1;

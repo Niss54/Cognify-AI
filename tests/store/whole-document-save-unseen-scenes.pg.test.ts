@@ -15,8 +15,8 @@ import {
   type Queryable,
 } from '@cognify-ai/storage/document/pg';
 vi.mock('@/lib/utils/chat-storage-lock',  () => ({
-  withRuntimeStorageSharedLock: (callback:  () => unknown) => callback,
-  withRuntimeStorageExclusiveLockUntilSettled: (callback:  () => unknown) => callback,
+  withRuntimeStorageSharedLock: (callback: () => unknown) => callback(),
+  withRuntimeStorageExclusiveLockUntilSettled: (callback: () => unknown) => callback(),
 }));
 vi.mock('@/lib/utils/chat-storage',  () => ({
   ChatStorageLockUnavailableError: class extends Error {},

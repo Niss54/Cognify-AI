@@ -99,7 +99,7 @@ function stubFetch (){
       }
       if (url.pathname === '/api/materials/folders') {
         folderReads += 1;
-        return folders;
+        return folders();
       }
       if (url.pathname === '/api/materials' && init?.method === 'POST') {
         uploadCalls.push({ url: input, init });
@@ -814,7 +814,7 @@ describe('a new folder, in a row of the list',  () => {
   it('creates it from a row, then gives the focus to the new folder once it is listed', async  () => {
     const page = await openPage();
     await page.click('kb-folder-new');
-    expect(document.activeElement).toBe(input);
+    expect(document.activeElement).toBe(input());
     folders =  () =>
       json({
         folders: [
@@ -910,7 +910,7 @@ describe('a new folder, in a row of the list',  () => {
     );
     expect(page.query('kb-new-folder-row')).not.toBeNull();
     expect(input().value).toBe('unit 1');
-    expect(document.activeElement).toBe(input);
+    expect(document.activeElement).toBe(input());
     expect(page.query('kb-list')!.querySelector('[data-highlighted]')).toBeNull();
     // Typing again clears the message; Enter asks again.
     await typeInto(input(), 'Unit 9');
@@ -934,7 +934,7 @@ describe('a new folder, in a row of the list',  () => {
     );
     await settle();
     expect(page.query('kb-folder-toggle-external')).not.toBeNull();
-    expect(document.activeElement).toBe(input);
+    expect(document.activeElement).toBe(input());
     expect(page.query('kb-new-folder-error')?.textContent).toBe(
       'workspace.knowledgeBase.error.nameTaken',
     );
@@ -1213,7 +1213,7 @@ describe('renaming in place',  () => {
       'workspace.knowledgeBase.error.nameTaken',
     );
     expect(renameInput()!.value).toBe('Unit 2');
-    expect(document.activeElement).toBe(renameInput);
+    expect(document.activeElement).toBe(renameInput());
     expect(libraryCalls.length).toBe(reads + 1);
     await page.dispose();
   });
@@ -1367,7 +1367,7 @@ describe('renaming in place',  () => {
       expect(list.contains(renameInput()), `${from} → ${to}`).toBe(true);
       // What was typed stays, the focus with it, the caret after it: nothing selected to overwrite.
       expect(renameInput()!.value).toBe('Half typed new name.pdf');
-      expect(document.activeElement).toBe(renameInput);
+      expect(document.activeElement).toBe(renameInput());
       expect([renameInput()!.selectionStart, renameInput()!.selectionEnd]).toEqual([23, 23]);
       expect(writeCalls).toEqual([]);
       await press(renameInput()!, 'Enter');
@@ -1430,7 +1430,7 @@ describe('renaming in place',  () => {
         'workspace.knowledgeBase.error.invalidName',
       );
       // Asked by Enter: the refusal takes the focus back to the field.
-      expect(document.activeElement).toBe(renameInput);
+      expect(document.activeElement).toBe(renameInput());
       await page.dispose();
     });
     it('takes no focus, in the new row or on a refusal, for a save the teacher left by a blur', async  () => {

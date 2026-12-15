@@ -29,7 +29,7 @@ export function getMinerUChunkPages(): number {
 function chunkConfig (){
   return {
     maxPages: positiveInteger('PDF_MINERU_MAX_PAGES', 1000),
-    chunkPages: getMinerUChunkPages,
+    chunkPages: getMinerUChunkPages(),
     concurrency: positiveInteger('PDF_MINERU_CHUNK_CONCURRENCY', 4),
   };
 }
@@ -208,19 +208,19 @@ export async function parseMinerUPdfChunks(
       { reasonCode: 'too_many_pages', reasonValues: { pages, maxPages: config.maxPages } },
     );
   }
-  if (pages <= config.chunkPages()) return undefined;
+  if (pages <= config.chunkPages) return undefined;
   removeInternalLinks(document);
   const stopped = new AbortController();
   const signal = parentSignal ? AbortSignal.any([parentSignal, stopped.signal]) : stopped.signal;
   const results: MinerUChunkResult[] = [];
   let nextPage = 0;
-  let remainingCopies = Math.ceil(pages / config.chunkPages());
+  let remainingCopies = Math.ceil(pages / config.chunkPages);
   const worker = async  () => {
     try {
       while (nextPage < pages) {
         signal.throwIfAborted();
         const start = nextPage;
-        const end = Math.min(start + config.chunkPages(), pages);
+        const end = Math.min(start + config.chunkPages, pages);
         nextPage = end;
         const chunk = await PDFDocument.create();
         const copied = await chunk.copyPages(
@@ -232,7 +232,7 @@ export async function parseMinerUPdfChunks(
         if (--remainingCopies === 0) document = undefined;
         for (const page of copied) {
           chunk.addPage(page);
-          const annotations = page.node.Annots;
+          const annotations = page.node.Annots();
           if (annotations instanceof PDFArray) {
             for (const raw of annotations.asArray()) {
               const annotation = chunk.context.lookup(raw);
@@ -265,7 +265,7 @@ export async function parseMinerUPdfChunks(
   // Drain siblings before returning: failed/aborted work must not retain request slots.
   await Promise.allSettled(
     Array.from(
-      { length: Math.min(config.concurrency, Math.ceil(pages / config.chunkPages())) },
+      { length: Math.min(config.concurrency, Math.ceil(pages / config.chunkPages)) },
       worker,
     ),
   );

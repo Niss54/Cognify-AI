@@ -673,7 +673,7 @@ it('refreshes an observed personal voice list on demand and skips unobserved or 
   vi.stubGlobal('fetch', fetch);
   // Unobserved service: no network call.
   modelSettingsClient.adopt(settings(1, { registryId: providerId }));
-  expect(refreshActiveAccountVoices).toBeUndefined();
+  expect(await refreshActiveAccountVoices()).toBeUndefined();
   expect(fetch).not.toHaveBeenCalled();
   const host = mount();
   await act(async  () => {});
@@ -688,6 +688,6 @@ it('refreshes an observed personal voice list on demand and skips unobserved or 
     modelSettingsClient.adopt(settings(2, { registryId: providerId, configured: true })),
   );
   const callsAfterSwitch = fetch.mock.calls.length;
-  expect(refreshActiveAccountVoices).toBeUndefined();
+  expect(await refreshActiveAccountVoices()).toBeUndefined();
   expect(fetch).toHaveBeenCalledTimes(callsAfterSwitch);
 });

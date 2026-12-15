@@ -165,8 +165,8 @@ describe('Turbopack standalone tracing ignore (#2285)',  () => {
       {
         pattern: 'path.join(process.cwd, ident)',
         yes: [
-          'path.join(process.cwd, filename)',
-          'path.join(/* turbopackIgnore: true */ process.cwd, filename)',
+          'path.join(process.cwd(), filename)',
+          'path.join(/* turbopackIgnore: true */ process.cwd(), filename)',
         ],
         no: ["path.join(process.cwd, 'data', 'usage')"],
       },

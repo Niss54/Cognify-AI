@@ -2,6 +2,8 @@
 
 > **Primary ConstructEd 2026 entry:** The main submission package is **Cognify AI (Full Studio featuring Motion Lab)** in [studio/DEVPOST.md](studio/DEVPOST.md) and [studio/START-HERE.md](studio/START-HERE.md) (overview + rubric mapping in [../CONSTRUCTED_2026.md](../CONSTRUCTED_2026.md)). This file documents the standalone browser-only **Motion Lab** diagnostic module included inside that submission.
 
+**Demo Video (YouTube):** https://youtu.be/X3y8pVRzeqE
+
 **Tagline**
 
 Two students pick the faster rover. One reads height, one reads slope. Cognify changes the head start so a teacher can see the difference.

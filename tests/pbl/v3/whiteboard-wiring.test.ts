@@ -33,7 +33,7 @@ const mocks = vi.hoisted( () => ({
   lease: vi.fn(),
   notify: vi.fn(),
   getSession: vi.fn(),
-  exclusive: vi.fn(async (_id, work) => work),
+  exclusive: vi.fn(async (_id, work) => work()),
 }));
 vi.mock('@/lib/persistence/server-provider',  () => ({
   getServerPersistenceProvider: mocks.provider,
@@ -299,13 +299,14 @@ async function runDrawingScript(
   config: Awaited<ReturnType<typeof teachingRunnerConfig>>,
   script: AssistantMessage['content'][],
 ) {
+  const drawingReceipts = config.drawingReceipts!();
   const agent = buildAgent({
     systemPrompt: config.systemPrompt,
     tools: config.tools,
     allowedToolNames: new Set(config.tools.map((tool) => tool.name)),
-    beforeToolCall: config.drawingReceipts!()!.beforeToolCall,
+    beforeToolCall: drawingReceipts!.beforeToolCall,
     afterToolCall: (ctx) => {
-      config.drawingReceipts!()!.afterToolCall(ctx);
+      drawingReceipts!.afterToolCall(ctx);
       return undefined;
     },
     streamFn:  () => {

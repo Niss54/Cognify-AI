@@ -24,7 +24,7 @@ vi.mock('@/lib/config/feature-flags',  () => ({
   isWorkbenchEnabled:  () => true,
 }));
 vi.mock('@/lib/edit/preload-editor',  () => ({
-  preloadEditor:  () => probe.preload,
+  preloadEditor: () => probe.preload(),
   isEditorPreloaded:  () => probe.preloaded,
 }));
 vi.mock('@/lib/workbench/session-store',  () => ({
@@ -35,7 +35,7 @@ vi.mock('@/components/edit/EditChromeRoot',  () => ({
 }));
 vi.mock('@/components/edit/PlaybackChromeRoot',  () => ({
   PlaybackChromeRoot: forwardRef(function Playback(_, ref) {
-    useImperativeHandle(ref,  () => ({ teardown:  () => probe.teardown }));
+    useImperativeHandle(ref, () => ({ teardown: () => probe.teardown() }));
     useLayoutEffect( () => {
       probe.learningMount();
     }, []);

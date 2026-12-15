@@ -4,7 +4,7 @@ This folder (`devpost/studio/`) is the **primary ConstructEd 2026 submission pac
 
 ## Try it quickly
 
-1. **Watch the 3-minute demo:** Open [Cognify-AI-Studio.mp4](Cognify-AI-Studio.mp4). English captions are burned in; [Cognify-English.srt](Cognify-English.srt) is included for accessibility or editing.
+1. **Watch the 3-minute demo:** [Watch on YouTube](https://youtu.be/X3y8pVRzeqE) (local MP4: [Cognify-AI-Studio.mp4](Cognify-AI-Studio.mp4)). English captions are burned in; [Cognify-English.srt](Cognify-English.srt) is included for accessibility or editing.
 2. **Open the live app:** Visit [https://cognifier.in/](https://cognifier.in/) for the AI classroom studio, or click **Motion Lab** (direct link: [https://cognifier.in/motion/index.html](https://cognifier.in/motion/index.html)) for the zero-signup offline diagnostic activity.
 3. **Run the offline artifacts locally (no account required):**
    - [Motion-Lab.html](Motion-Lab.html) — standalone reasoning check (try **Atlas** → **The line is higher.** → **Pip** → play to `12 s` and click **+1 s** → **Tank A**, `3` and `1` → **Plan follow-up in Cognify**).
@@ -19,7 +19,7 @@ This folder (`devpost/studio/`) is the **primary ConstructEd 2026 submission pac
 ## Notes for Devpost upload
 
 - Copy the title, tagline, write-up, and AI disclosure from [DEVPOST.md](DEVPOST.md) (also mirrored with full rubric mapping in [../../CONSTRUCTED_2026.md](../../CONSTRUCTED_2026.md)).
-- Upload `Cognify-AI-Studio.mp4` to YouTube or Vimeo (public/unlisted) and verify signed-out playback before adding the video URL.
+- Set the demo video URL to `https://youtu.be/X3y8pVRzeqE` (verify signed-out playback before submitting).
 - Upload `Cover.png` and `gallery/01-preset.png`–`08-pptx.png` in order.
 - Set the GitHub repo URL to `https://github.com/Niss54/Cognify-AI` and the prototype URL to `https://cognifier.in/` (plus note `https://cognifier.in/motion/index.html` for instant zero-login review).
 - The standalone Motion Lab companion write-up and alternate 3-minute walkthrough live in [../DEVPOST.md](../DEVPOST.md) and [../site/index.html](../site/index.html).

@@ -6,9 +6,10 @@ vi.mock('@/lib/server/audio-provider-fetch',  () => ({
   audioProviderFetch: (...args: unknown[]) => fetchMock(...args),
   audioEndpointPolicy:  () => ({}),
 }));
-vi.mock('@/lib/server/provider-config',  () => ({
-  resolveTTSModel: vi.fn( () => ''),
-  slotTTSModel: vi.fn( () => ''),
+vi.mock('@/lib/server/provider-config', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/lib/server/provider-config')>()),
+  resolveTTSModel: vi.fn(() => ''),
+  slotTTSModel: vi.fn(() => ''),
 }));
 vi.mock('@/lib/server/model-config/media', async (original) => ({
   ...(await original<typeof import('@/lib/server/model-config/media')>()),

@@ -47,7 +47,7 @@ const { fakeStore, dbMock, prepareMock } = vi.hoisted( () => {
         equals:  () => ({ delete: vi.fn().mockResolvedValue(0) }),
       }),
     },
-    transaction: vi.fn(async (_mode: string, _tables: unknown[], fn:  () => Promise<void>) => fn),
+    transaction: vi.fn(async (_mode: string, _tables: unknown[], fn: () => Promise<void>) => fn()),
   };
   return {
     fakeStore,
@@ -76,7 +76,7 @@ vi.mock('@/lib/utils/chat-storage',  () => ({
   deleteChatSessions: vi.fn().mockResolvedValue(undefined),
 }));
 vi.mock('@/lib/utils/chat-storage-lock',  () => ({
-  withRuntimeStorageSharedLock: vi.fn(async (fn:  () => Promise<unknown>) => fn),
+  withRuntimeStorageSharedLock: vi.fn(async (fn: () => Promise<unknown>) => fn()),
   withRuntimeStorageExclusiveLockUntilSettled: vi.fn(
     async (fn: (release: (value: unknown) => void) => Promise<unknown>) => fn( () => undefined),
   ),

@@ -216,8 +216,8 @@ describe('create_stage',  () => {
     expect(result.details?.url).toMatch(/^\/classroom\/stage-/);
     expect(result.details?.title).toBe('Day 1 — Python');
     const doc = (
-      store as unknown as { loadDocument: Promise<CourseDocument | null> }
-    ).loadDocument;
+      store as unknown as { loadDocument: () => Promise<CourseDocument | null> }
+    ).loadDocument();
     const saved = await doc;
     expect(saved?.stage.name).toBe('Day 1 — Python');
     expect(saved?.stage.description).toBe('basics');
@@ -236,8 +236,8 @@ describe('create_stage',  () => {
     const result = await runTool(deps, 'create_stage', { title: 'Course' });
     expect(result.isError).toBeUndefined();
     const saved = await (
-      store as unknown as { loadDocument: Promise<CourseDocument | null> }
-    ).loadDocument;
+      store as unknown as { loadDocument: () => Promise<CourseDocument | null> }
+    ).loadDocument();
     expect(saved?.stage.description).toBeUndefined();
     expect((saved?.outline as { producerRef?: string }).producerRef).toBeUndefined();
   });

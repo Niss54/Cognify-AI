@@ -9,7 +9,7 @@ Cognify AI turns a question or teaching material into a live multi-agent classro
 - **Live AI Classroom:** https://cognifier.in/
 - **Direct Motion Lab (no sign-in):** https://cognifier.in/motion/index.html
 - **Public Repository (MIT):** https://github.com/Niss54/Cognify-AI
-- **Primary Demo Video (3:00):** `devpost/studio/Cognify-AI-Studio.mp4` (upload to YouTube/Vimeo before submitting on Devpost)
+- **Primary Demo Video (3:00):** https://youtu.be/X3y8pVRzeqE (local MP4: `devpost/studio/Cognify-AI-Studio.mp4`)
 - **Standalone Companion Artifacts:** [Motion-Lab.html](Motion-Lab.html) · [Rover-Race.html](Rover-Race.html) · [Rover-Lesson.pptx](Rover-Lesson.pptx) · [Rover-Classroom.zip](Rover-Classroom.zip) · [Proposed Pilot](../PILOT.md)
 
 ## Inspiration

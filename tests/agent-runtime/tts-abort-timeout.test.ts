@@ -24,7 +24,7 @@ vi.mock('@/lib/server/provider-config', async (importOriginal) => ({
 // The tts slot resolves to a managed OpenAI TTS provider at a gateway.
 vi.mock('@/lib/server/model-config/media', async (original) => ({
   ...(await original<typeof import('@/lib/server/model-config/media')>()),
-  serverMediaConnection: async  () => mocks.providers,
+  serverMediaConnection: async () => mocks.providers(),
 }));
 vi.mock('@/lib/server/classroom-media-bytes',  () => ({
   persistClassroomMediaBytes: mocks.persist,

@@ -94,7 +94,7 @@ vi.mock('@/lib/utils/chat-storage',  () => ({
   loadChatSessions: vi.fn().mockResolvedValue([]),
 }));
 vi.mock('@/lib/utils/chat-storage-lock',  () => ({
-  withRuntimeStorageSharedLock: vi.fn(async (fn:  () => Promise<unknown>) => fn),
+  withRuntimeStorageSharedLock: vi.fn(async (fn: () => Promise<unknown>) => fn()),
   withRuntimeStorageExclusiveLockUntilSettled: vi.fn(
     async (fn: (release: (value: unknown) => void) => Promise<unknown>) => fn( () => undefined),
   ),

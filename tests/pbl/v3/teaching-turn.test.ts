@@ -38,7 +38,7 @@ vi.mock('@/lib/server/pbl-v3/store',  () => ({
       pool: { query: mocks.query },
       get: mocks.get,
       binding: mocks.binding,
-      waitForExclusive: async (_id: string, work:  () => Promise<unknown>) => work,
+      waitForExclusive: async (_id: string, work: () => Promise<unknown>) => work(),
       transaction: async (work: (db: unknown) => Promise<unknown>) => work(mocks.db),
       commit: mocks.commit,
     }),
@@ -334,7 +334,7 @@ describe('preparing one more pass for a finished turn',  () => {
     expect(prepareTeachingContinuation(agent, history, INSTRUCTION)).toBe(false);
     // The reply it looked past is still in place.
     expect(agent.state.messages).toBe(messages);
-    expect(history).toEqual(window);
+    expect(history).toEqual(window());
   });
   it('refuses when nothing is left to continue from',  () => {
     for (const messages of [[], [say('A reply with no input before it.')]]) {
@@ -354,7 +354,7 @@ describe('preparing one more pass for a finished turn',  () => {
       const history = window();
       expect(prepareTeachingContinuation(agent, history, INSTRUCTION)).toBe(false);
       expect(agent.state.messages).toBe(messages);
-      expect(history).toEqual(window);
+      expect(history).toEqual(window());
     }
   });
 });
@@ -1721,14 +1721,14 @@ describe('what the host records when a teaching turn ends',  () => {
         read().mockRejectedValue(cause);
         const config = await turn(index);
         expect(workOnDisk()).toBe(true);
-        expect(read).toHaveBeenCalledTimes(1);
+        expect(read()).toHaveBeenCalledTimes(1);
         // Read again, still unreadable: the tutor is not told to write what may well be there.
         expect(await config.continuation(answered)).toBeNull();
-        expect(read).toHaveBeenCalledTimes(2);
+        expect(read()).toHaveBeenCalledTimes(2);
         // The run fails for the reason the files could not be read, not as "not written".
         await expect(config.settle(answered)).rejects.toBe(cause);
         // It did try once more before giving up.
-        expect(read).toHaveBeenCalledTimes(3);
+        expect(read()).toHaveBeenCalledTimes(3);
         expect(events()).toEqual([]);
         expect(row.state.collected.greeting!.openedStages).toBeUndefined();
       });
@@ -1737,7 +1737,7 @@ describe('what the host records when a teaching turn ends',  () => {
         read().mockRejectedValue(new Error('sandbox unreachable'));
         const config = await turn(index, 'learner');
         await expect(config.settle(answered)).resolves.toBeUndefined();
-        expect(read).toHaveBeenCalledTimes(2);
+        expect(read()).toHaveBeenCalledTimes(2);
         expect(events()).toEqual([]);
         expect(row.state.collected.greeting!.openedStages).toBeUndefined();
       });

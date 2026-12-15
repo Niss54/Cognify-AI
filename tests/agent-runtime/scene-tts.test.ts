@@ -4,9 +4,10 @@ const mocks = vi.hoisted( () => ({
   generate: vi.fn(),
   persist: vi.fn(),
 }));
-vi.mock('@/lib/server/provider-config',  () => ({
-  resolveTTSModel: vi.fn( () => ''),
-  slotTTSModel: vi.fn( () => ''),
+vi.mock('@/lib/server/provider-config', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/lib/server/provider-config')>()),
+  resolveTTSModel: vi.fn(() => ''),
+  slotTTSModel: vi.fn(() => ''),
 }));
 vi.mock('@/lib/server/model-config/media', async (original) => ({
   ...(await original<typeof import('@/lib/server/model-config/media')>()),

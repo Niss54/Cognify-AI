@@ -227,7 +227,7 @@ describe('floating insert toolbar', () => {
     // minus a margin — and NOT anything inside the card.
     const constraints = mocks.dragConstraints.ref?.current as HTMLElement;
     expect(constraints).not.toBeUndefined();
-    expect(constraints.parentElement).toBe(layer);
+    expect(constraints.parentElement).toBe(layer());
     expect(constraints.className).toContain('inset-1');
     // Keyboard move, which clamps against that same box: jsdom lays out nothing,
     // so give the boundary the frame-minus-margin rect it has in a browser and

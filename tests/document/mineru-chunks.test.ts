@@ -193,7 +193,7 @@ describe('self-hosted MinerU PDF chunks', () => {
   });
   it('removes GoTo/Dest links before copying, keeps URI links, and does not copy linked page payloads', async  () => {
     const document = await PDFDocument.create();
-    const pages = Array.from({ length: 6 }, () => document.addPage);
+    const pages = Array.from({ length: 6 }, () => document.addPage());
     for (const [index, page] of pages.entries()) {
       // A unique uncompressed image per page makes accidental page-graph copying measurable.
       const image = document.context.register(
@@ -206,8 +206,8 @@ describe('self-hosted MinerU PDF chunks', () => {
           BitsPerComponent: 8,
         }),
       );
-      page().node.set(PDFName.of('Resources'), document.context.obj({ XObject: { Figure: image } }));
-      const destination = [pages[(index + 1) % pages.length]().ref, PDFName.of('Fit')];
+      page.node.set(PDFName.of('Resources'), document.context.obj({ XObject: { Figure: image } }));
+      const destination = [pages[(index + 1) % pages.length].ref, PDFName.of('Fit')];
       const annotations = [
         { Type: 'Annot', Subtype: 'Link', Rect: [0, 0, 10, 10], Dest: destination },
         { Type: 'Annot', Subtype: 'Link', Rect: [0, 10, 10, 20], A: { S: 'GoTo', D: destination } },
@@ -215,11 +215,11 @@ describe('self-hosted MinerU PDF chunks', () => {
           Type: 'Annot',
           Subtype: 'Link',
           Rect: [0, 20, 10, 30],
-          P: page().ref,
+          P: page.ref,
           A: { S: 'URI', URI: PDFString.of('https://example.org/reference') },
         },
       ].map((annotation) => document.context.register(document.context.obj(annotation)));
-      page().node.set(PDFName.of('Annots'), document.context.obj(annotations));
+      page.node.set(PDFName.of('Annots'), document.context.obj(annotations));
     }
     const bytes = Buffer.from(await document.save());
     let totalBytes = 0;
@@ -245,7 +245,7 @@ describe('self-hosted MinerU PDF chunks', () => {
     await parseWithMinerUDocument(config, bytes, options);
     expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(totalBytes / bytes.length).toBeLessThan(1.1);
-    expect((await PDFDocument.load(bytes)).getPages()[0].node.Annots()?.size).toBe(3);
+    expect((await PDFDocument.load(bytes)).getPages()[0].node.Annots()?.size()).toBe(3);
   });
   it('bounds in-flight requests while merging out-of-order completions in page order', async  () => {
     const pending = new Map<string, () => void>();

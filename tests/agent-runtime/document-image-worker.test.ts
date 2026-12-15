@@ -325,5 +325,5 @@ it('keeps plans derivative-only by default and includes source images only when 
   ]);
   expect(
     targets(await parser.runDocumentImageWorker({ kind: 'plan', text, includeAllTargets: true })),
-  ).toEqual(['https://images.example/a.png', 'images/a.png', 'cognify-ai-derivative:img-1']);
+  ).toEqual(['cognify-ai-derivative:img-1', 'https://images.example/a.png', 'images/a.png']);
 });

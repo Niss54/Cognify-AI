@@ -18,7 +18,7 @@ vi.mock('@/lib/adaptive/adaptive-provider', () => ({ useMobileLayout: () => prob
 vi.mock('@/lib/edit/preload-editor', () => ({
   preloadEditor: () => {
     probe.calls += 1;
-    return probe.preload;
+    return probe.preload();
   },
   isEditorPreloaded: () => probe.preloaded,
 }));
@@ -100,7 +100,7 @@ beforeEach( () => {
     // legacy browser import) may ask for idle time too, depending on timing.
     if (callback !== warmEditor) return ++nextHandle;
     // A fresh wrapper per request, so the same function scheduled twice is two entries.
-    const pending = () => callback;
+    const pending = () => callback();
     idle.push(pending);
     const handle = ++nextHandle;
     idleHandles.set(handle, pending);

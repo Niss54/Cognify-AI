@@ -76,7 +76,7 @@ function install(responses: {
     if (url.includes('/document-parse/jobs/job-1')) {
       if (init?.method === 'DELETE') return new Response(null, { status: 200 });
       const index = Math.min(poll, responses.polls.length - 1);
-      const response = responses.polls[index]!;
+      const response = responses.polls[index]!();
       poll += 1;
       responses.onPoll?.(index);
       return response;

@@ -1,6 +1,6 @@
 # Cognify AI | Interactive classroom
 
-**ConstructEd 2026 (Primary Entry — Full Studio featuring Motion Lab)** · [Live App](https://cognifier.in/) · [Motion Lab](https://cognifier.in/motion/index.html) · [Three-minute studio demo](devpost/studio/Cognify-AI-Studio.mp4) · [Judge guide](devpost/studio/START-HERE.md) · [Interactive race](devpost/studio/Rover-Race.html) · [Offline Motion Lab](devpost/studio/Motion-Lab.html)
+**ConstructEd 2026 (Primary Entry — Full Studio featuring Motion Lab)** · [Live App](https://cognifier.in/) · [Motion Lab](https://cognifier.in/motion/index.html) · [Demo video (YouTube)](https://youtu.be/X3y8pVRzeqE) · [Local MP4](devpost/studio/Cognify-AI-Studio.mp4) · [Judge guide](devpost/studio/START-HERE.md) · [Interactive race](devpost/studio/Rover-Race.html) · [Offline Motion Lab](devpost/studio/Motion-Lab.html)
 
 Open Cognify AI and choose **Import Classroom** to load [the five-scene classroom](devpost/studio/Rover-Classroom.zip). Start with a prediction, replay the experiment, compare evidence and try the water tank quiz. The [slide deck](devpost/studio/Rover-Lesson.pptx) has placeholders for interactive activities.
 

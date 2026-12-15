@@ -29,8 +29,8 @@ vi.mock('@/lib/pbl/v2/runtime/document-persistence',  () => ({
   preparePBLScenesForDocumentPersistence: async (_stageId: string, scenes: unknown[]) => scenes,
 }));
 vi.mock('@/lib/utils/chat-storage-lock',  () => ({
-  withRuntimeStorageSharedLock: (callback:  () => unknown) => callback,
-  withRuntimeStorageExclusiveLockUntilSettled: (callback:  () => unknown) => callback,
+  withRuntimeStorageSharedLock: (callback: () => unknown) => callback(),
+  withRuntimeStorageExclusiveLockUntilSettled: (callback: () => unknown) => callback(),
 }));
 vi.mock('@/lib/utils/chat-storage',  () => ({
   ChatStorageLockUnavailableError: class extends Error {},

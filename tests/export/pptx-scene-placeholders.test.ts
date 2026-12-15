@@ -148,7 +148,7 @@ const PBL_SECRETS = [
 ];
 function pblScene(
   id: string,
-  content: Record<string, unknown> = { projectV2: pblProject },
+  content: Record<string, unknown> = { projectV2: pblProject() },
 ): Scene {
   return {
     id,

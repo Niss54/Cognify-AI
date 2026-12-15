@@ -14,12 +14,12 @@ const { accessDocument, loadDocument, mutateDocument, putScene, putStage, saveCu
     const loadDocument = vi.fn();
     return {
       loadDocument,
-      accessDocument: vi.fn(async  () => ({ document: loadDocument, readOnlyLegacy: false })),
+      accessDocument: vi.fn(async () => ({ document: loadDocument(), readOnlyLegacy: false })),
       mutateDocument: vi.fn(
         async (
           _stageId: string,
           callback: (document: unknown, documentStore: typeof store) => Promise<void>,
-        ) => callback(loadDocument, store),
+        ) => callback(loadDocument(), store),
       ),
       putScene: store.putScene,
       putStage: store.putStage,
@@ -37,8 +37,8 @@ vi.mock('@/lib/pbl/v2/runtime/document-persistence',  () => ({
   preparePBLScenesForDocumentPersistence: async (_stageId: string, scenes: unknown[]) => scenes,
 }));
 vi.mock('@/lib/utils/chat-storage-lock',  () => ({
-  withRuntimeStorageSharedLock: (callback:  () => unknown) => callback,
-  withRuntimeStorageExclusiveLockUntilSettled: (callback:  () => unknown) => callback,
+  withRuntimeStorageSharedLock: (callback: () => unknown) => callback(),
+  withRuntimeStorageExclusiveLockUntilSettled: (callback: () => unknown) => callback(),
 }));
 vi.mock('@/lib/utils/chat-storage',  () => ({
   ChatStorageLockUnavailableError: class extends Error {},

@@ -326,7 +326,7 @@ describe('POST /api/generate/tts route handling of invalid responses (#1395)',  
   it.each([false, true])('records usage once on success (reconnect=%s)', async (reconnect) => {
     const { NextRequest } = await import('next/server');
     const { POST } = await import('@/app/api/generate/tts/route');
-    const audioData = wavBytes;
+    const audioData = wavBytes();
     if (reconnect) mockFetch.mockRejectedValueOnce(fetchFailure('UND_ERR_CONNECT_TIMEOUT'));
     mockFetch.mockResolvedValueOnce({
       ok: true,

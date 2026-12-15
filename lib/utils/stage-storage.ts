@@ -622,7 +622,7 @@ export function writeStageChangesForUnload(
   if (documentChanges.length > 0) {
     let store: KeepaliveDocumentStore | undefined;
     try {
-      store = getDocumentStore as unknown as KeepaliveDocumentStore;
+      store = getDocumentStore() as unknown as KeepaliveDocumentStore;
     } catch (error) {
       log.warn('Document storage is unavailable for the unload write:', error);
     }

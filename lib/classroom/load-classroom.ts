@@ -130,7 +130,7 @@ export async function runClassroomLoad<TMediaTasks = unknown>({
     if (!isCurrent()) return { outcome: 'cancelled' };
     // The server document store is the only place a course lives: nothing
     // loaded means the server has no readable course under this id.
-    if (!getCurrentStage) return { outcome: 'absent' };
+    if (!getCurrentStage()) return { outcome: 'absent' };
     // Metadata-only on the critical path: the default loader defers object-URL
     // creation for non-priority blobs, so this await is a table read, not a
     // full media hydration (the rest hydrates in the background after apply).

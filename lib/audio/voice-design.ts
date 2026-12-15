@@ -21,7 +21,7 @@ function sanitizeVoiceDesignPart(value?: string): string {
       .replace(/[\p{C}]+/gu, ' ')
       // Strip parentheses: VoxCPM uses `(prompt)text` delimiters, so a paren in the
       // descriptor/persona would corrupt the bootstrap synthesis prompt.
-      .replace(/[（）]/gu, ' ')
+      .replace(/[()（）]/gu, ' ')
       .replace(/\s+/gu, ' ')
       .trim()
       .slice(0, VOICE_DESIGN_PROMPT_MAX_CHARS)
