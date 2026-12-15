@@ -75,7 +75,7 @@ beforeEach( () => {
     }
     return { ...row };
   });
-  store.exclusive.mockImplementation(async (_id, fn) => fn);
+  store.exclusive.mockImplementation(async (_id, fn) => fn());
   store.listCommands.mockResolvedValue([]);
   store.listTerminals.mockResolvedValue([]);
   store.checkpoint.mockImplementation(async  () => saved);

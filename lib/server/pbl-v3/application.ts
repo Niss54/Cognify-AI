@@ -473,5 +473,5 @@ export async function applicationRequest(
       };
     });
   });
-  return typeof result === 'function' ? result : result;
+  return typeof result === 'function' ? result() : result;
 }

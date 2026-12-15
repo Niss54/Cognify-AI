@@ -502,7 +502,7 @@ describe('saveStageData vs deletion',  () => {
     vi.mocked(withRuntimeStorageSharedLock).mockImplementationOnce(
       async (fn:  () => Promise<unknown>) => {
         markStageDeleted(stageId);
-        return fn;
+        return fn();
       },
     );
     await saveStageData(stageId, makeData(stageId), stageDeletionEpoch(stageId));

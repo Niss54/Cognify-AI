@@ -107,7 +107,7 @@ describe('workbench material upload size precheck',  () => {
     async (kind) => {
       let discoveries = 0;
       const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
-        if (input !== capabilitiesUrl) return uploaded;
+        if (input !== capabilitiesUrl) return uploaded();
         discoveries += 1;
         if (discoveries > 1) return Response.json({ materials: { maxDocumentBytes: 4 } });
         if (kind === 'network') throw new TypeError('offline');
@@ -147,7 +147,7 @@ describe('workbench material upload size precheck',  () => {
       resolve = answer;
     });
     const fetchMock = vi.fn((input: RequestInfo | URL) =>
-      input === capabilitiesUrl ? discovery : Promise.resolve(uploaded),
+      input === capabilitiesUrl ? discovery : Promise.resolve(uploaded()),
     );
     vi.stubGlobal('fetch', fetchMock);
     const first = client.uploadWorkbenchMaterial(file());
@@ -167,7 +167,7 @@ describe('workbench material upload size precheck',  () => {
         resolve = answer;
       });
       const fetchMock = vi.fn((input: RequestInfo | URL) =>
-        input === capabilitiesUrl ? discovery : Promise.resolve(uploaded),
+        input === capabilitiesUrl ? discovery : Promise.resolve(uploaded()),
       );
       vi.stubGlobal('fetch', fetchMock);
       const first = client.uploadWorkbenchMaterial(file());

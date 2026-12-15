@@ -136,13 +136,13 @@ beforeEach( () => {
   mocks.persistenceConfigured = true;
   mocks.resolveRequestOwnerId.mockReturnValue('owner-1');
   mocks.resolveOwnedSession.mockResolvedValue({ id: SESSION_ID, ownerId: 'owner-1' });
-  mocks.listSessionMaterials.mockResolvedValue([material]);
-  mocks.getSessionMaterial.mockResolvedValue(material);
+  mocks.listSessionMaterials.mockResolvedValue([material()]);
+  mocks.getSessionMaterial.mockResolvedValue(material());
   mocks.listLinkedOwnerMaterials.mockResolvedValue([]);
   mocks.getOwnerMaterial.mockImplementation(async (_pool, _owner, id) =>
     id === 'mat_00000000000000000000000000' ? ownerMaterial({ assetId: null }) : null,
   );
-  mocks.registerOwnerMaterial.mockResolvedValue(ownerMaterial);
+  mocks.registerOwnerMaterial.mockResolvedValue(ownerMaterial());
   mocks.finalizeOwnerMaterial.mockImplementation(async (_pool, id, _bytes, _sha, options) =>
     ownerMaterial({
       id,

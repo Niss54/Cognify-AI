@@ -46,7 +46,7 @@ vi.mock('@/lib/server/agent-runtime/entry-tree-storage', async (importActual) =>
     ...actual,
     AgentSessionEntryStorage: {
       open: async  () =>
-        (await new InMemorySessionRepo().create({ id: 'session-order' })).getStorage,
+        (await new InMemorySessionRepo().create({ id: 'session-order' })).getStorage(),
     },
   };
 });

@@ -508,7 +508,7 @@ describe('render_scene_preview self-contained scenes',  () => {
       );
       const { fetchPreview } = recordingRenderService();
       const result = await buildScenePreviewTools({
-        store: storeOf(manyImages),
+        store: storeOf(manyImages()),
         stageAccess: async  () => ({ kind: 'owned' as const }),
         ownerId: OWNER,
         renderService: { url: 'http://render.test' },
@@ -542,7 +542,7 @@ describe('render_scene_preview self-contained scenes',  () => {
       );
       const { fetchPreview } = recordingRenderService();
       const result = await buildScenePreviewTools({
-        store: storeOf(manyImages),
+        store: storeOf(manyImages()),
         stageAccess: async  () => ({ kind: 'owned' as const }),
         ownerId: OWNER,
         renderService: { url: 'http://render.test' },
@@ -564,7 +564,7 @@ describe('render_scene_preview self-contained scenes',  () => {
       const { fetchPreview } = recordingRenderService();
       const started = Date.now();
       const result = await buildScenePreviewTools({
-        store: storeOf(manyImages),
+        store: storeOf(manyImages()),
         stageAccess: async  () => ({ kind: 'owned' as const }),
         ownerId: OWNER,
         renderService: { url: 'http://render.test' },

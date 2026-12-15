@@ -131,7 +131,7 @@ vi.mock('@/lib/server/sandbox/managed-workspace',  () => ({
   learningWorkspaceId: (id: string) => 'pbl-' + id,
   withLearningWorkspaceAccess: async (scope: unknown, run:  () => Promise<unknown>) => {
     mock.scope(scope);
-    return run;
+    return run();
   },
 }));
 vi.mock('@/lib/server/pbl-v3/runtime',  () => ({
@@ -204,7 +204,7 @@ beforeEach( () => {
       healthPath: '/health',
     },
   };
-  mock.exclusive.mockImplementation(async (_id: string, run:  () => Promise<unknown>) => run);
+  mock.exclusive.mockImplementation(async (_id: string, run:  () => Promise<unknown>) => run());
   mock.grant
     .mockReset()
     .mockResolvedValue({ url: 'http://isolated.localhost/preview', expiresAt: Date.now() + 1000 });
@@ -244,7 +244,7 @@ describe('declared project applications',  () => {
         finish = resolve;
       });
     });
-    const launch = applicationRequest(owner, request);
+    const launch = applicationRequest(owner, request());
     const rejected = expect(launch).rejects.toMatchObject({ reason: 'PROGRESS_CHANGED' });
     await dispatched;
     try {
@@ -271,7 +271,7 @@ describe('declared project applications',  () => {
       });
       return { state: 'running', workspaceReady: true };
     });
-    const launch = applicationRequest(owner, request);
+    const launch = applicationRequest(owner, request());
     const rejected = expect(launch).rejects.toMatchObject({ reason: 'PROGRESS_CHANGED' });
     await checking;
     try {
@@ -290,7 +290,7 @@ describe('declared project applications',  () => {
     'keeps the study lock available while a standalone %s probe waits',
     async (action) => {
       mock.project.application!.frontendPath = 'src/web/index.html';
-      if (action === 'status') await applicationRequest(owner, request);
+      if (action === 'status') await applicationRequest(owner, request());
       let locked = false;
       mock.exclusive.mockImplementation(async (_id: string, run:  () => Promise<unknown>) => {
         if (locked) throw Error('study lock busy');
@@ -331,7 +331,7 @@ describe('declared project applications',  () => {
     'discards a standalone probe result when %s changes while it is running',
     async (change) => {
       mock.project.application!.frontendPath = 'src/web/index.html';
-      await applicationRequest(owner, request);
+      await applicationRequest(owner, request());
       mock.observe.mockImplementationOnce(async  () => {
         if (change === 'revision') mock.row.revision++;
         if (change === 'epoch') mock.epoch++;
@@ -358,7 +358,7 @@ describe('declared project applications',  () => {
   it.each(['reset', 'environment changed'] as const)(
     'discards a process-served preview probe after the classroom is %s',
     async (change) => {
-      await applicationRequest(owner, request);
+      await applicationRequest(owner, request());
       mock.observe.mockImplementationOnce(async  () => {
         mock.row =
           change === 'reset'
@@ -373,7 +373,7 @@ describe('declared project applications',  () => {
   );
   it('rejects apparently healthy status when a source writer has not published its revision', async  () => {
     mock.project.application!.frontendPath = 'src/web/index.html';
-    await applicationRequest(owner, request);
+    await applicationRequest(owner, request());
     const busy = { status: 409, reason: 'ENVIRONMENT_BUSY' };
     mock.assertObservation.mockRejectedValueOnce(busy);
     await expect(applicationRequest(owner, request('status'))).rejects.toMatchObject(busy);
@@ -409,7 +409,7 @@ describe('declared project applications',  () => {
     },
   );
   it('leaves an existing application intact on an oversized restart and still permits stopping it', async  () => {
-    await applicationRequest(owner, request);
+    await applicationRequest(owner, request());
     vi.clearAllMocks();
     mock.paths = Array.from({ length: 256 }, (_, i) => `src/${'x'.repeat(230)}${i}.py`);
     await expect(applicationRequest(owner, request('restart', study))).rejects.toThrow('32 KiB');
@@ -423,34 +423,34 @@ describe('declared project applications',  () => {
     expect(mock.stop).toHaveBeenCalledTimes(1);
   });
   it('refuses wrong owners, stale bindings, stopped epochs, undeclared apps and busy assessments before dispatch', async  () => {
-    await expect(applicationRequest({ ...owner, ownerId: 'other' }, request)).rejects.toThrow(
+    await expect(applicationRequest({ ...owner, ownerId: 'other' }, request())).rejects.toThrow(
       'not found',
     );
     await expect(
       applicationRequest(owner, { ...request(), environmentId: study }),
     ).rejects.toMatchObject({ reason: 'PROGRESS_CHANGED' });
     mock.epoch = 1;
-    await expect(applicationRequest(owner, request)).rejects.toMatchObject({
+    await expect(applicationRequest(owner, request())).rejects.toMatchObject({
       reason: 'WORKSPACE_STOPPED',
     });
     mock.epoch = 0;
     mock.row.evaluation = {};
-    await expect(applicationRequest(owner, request)).rejects.toMatchObject({
+    await expect(applicationRequest(owner, request())).rejects.toMatchObject({
       reason: 'STUDY_BUSY',
     });
     mock.row.evaluation = null;
     mock.project.application = undefined;
-    await expect(applicationRequest(owner, request)).rejects.toThrow('does not declare');
+    await expect(applicationRequest(owner, request())).rejects.toThrow('does not declare');
     expect(mock.starts).toEqual([]);
   });
   it('keeps a durable start receipt and reuses the same command after a lost acknowledgement', async  () => {
-    const first = await applicationRequest(owner, request);
+    const first = await applicationRequest(owner, request());
     expect(first).toMatchObject({
       state: 'running',
       sourceChanged: false,
       preview: { url: expect.stringContaining('isolated') },
     });
-    await applicationRequest(owner, request);
+    await applicationRequest(owner, request());
     expect(mock.starts).toEqual([request().id, request().id]);
     expect(mock.receipts.size).toBe(1);
     expect(mock.writer).toHaveBeenCalledTimes(2);
@@ -483,12 +483,12 @@ describe('declared project applications',  () => {
       commandState: 'not-started',
     });
     expect(mock.command).not.toHaveBeenCalled();
-    await expect(applicationRequest(owner, request)).resolves.toMatchObject({ state: 'running' });
+    await expect(applicationRequest(owner, request())).resolves.toMatchObject({ state: 'running' });
     expect(mock.starts).toEqual([request().id]);
   });
   it('does not restart for diagnostics, and permits trying the application after project completion', async  () => {
     mock.row.state.status = 'completed';
-    await applicationRequest(owner, request);
+    await applicationRequest(owner, request());
     const count = mock.starts.length;
     const result = await applicationRequest(owner, request('status'));
     expect(result).not.toHaveProperty('preview');
@@ -497,7 +497,7 @@ describe('declared project applications',  () => {
   });
   it('renews the embedded grant only for the displayed run and saved sources without touching the learner or compute lease', async  () => {
     const runId = request().id;
-    await applicationRequest(owner, request);
+    await applicationRequest(owner, request());
     vi.clearAllMocks();
     const renew = { ...request('renew', study), runId };
     await expect(applicationRequest(owner, renew, '0')).resolves.toMatchObject({
@@ -560,7 +560,7 @@ describe('declared project applications',  () => {
       try {
         const time = Date.parse('2026-10-29T00:00:00Z');
         vi.setSystemTime(time);
-        await applicationRequest(owner, request);
+        await applicationRequest(owner, request());
         mock.command.mockImplementation(async (_env, id) => ({
           state: id === request().id ? 'cancelled' : 'running',
           stdout: '',
@@ -574,7 +574,7 @@ describe('declared project applications',  () => {
         });
         await applicationRequest(owner, request('status'));
         // An old retry must observe the new run without dispatching the old one.
-        await applicationRequest(owner, request);
+        await applicationRequest(owner, request());
         await applicationRequest(owner, request('open', env));
         expect(mock.command).toHaveBeenLastCalledWith(env, study, undefined);
         expect(mock.starts).toEqual([request().id, study]);
@@ -656,7 +656,7 @@ it('keeps planning text out of the application source fingerprint',  () => {
 });
 it('allows restart during a read-only reply and defers to a real workspace writer before stopping the running app', async  () => {
   mock.busy = true;
-  await expect(applicationRequest(owner, request)).resolves.toMatchObject({ state: 'running' });
+  await expect(applicationRequest(owner, request())).resolves.toMatchObject({ state: 'running' });
   const replacement = request('restart', env);
   await expect(applicationRequest(owner, replacement)).resolves.toMatchObject({
     state: 'running',
@@ -704,7 +704,7 @@ it('discards a process-served document grant if another run supersedes it while 
     });
     return { url: 'http://isolated.localhost/stale', expiresAt: Date.now() + 1000 };
   });
-  await expect(applicationRequest(owner, request)).rejects.toMatchObject({
+  await expect(applicationRequest(owner, request())).rejects.toMatchObject({
     reason: 'PROGRESS_CHANGED',
   });
   expect(mock.grant).toHaveBeenCalledOnce();
@@ -720,7 +720,7 @@ it('accepts the source fence on the wire without changing the strict request bod
           origin: 'http://localhost',
           ...(sequence === undefined ? {} : { [APPLICATION_SOURCE_HEADER]: sequence }),
         },
-        body: JSON.stringify(request),
+        body: JSON.stringify(request()),
       }),
     );
   // A launch originally admitted by an old replica is retriable with a new client.
@@ -746,7 +746,7 @@ it('identifies the current cancelled process when an older open receipt is repla
   expect(mock.starts).toEqual([first.id, replacement.id]);
 });
 it('rejects replay of a source-bound launch receipt with a newer source sequence', async  () => {
-  const open = request;
+  const open = request();
   await applicationRequest(owner, open, '0');
   mock.sourceSequence = '1';
   await expect(applicationRequest(owner, open, '1')).rejects.toThrow('reused');
@@ -756,7 +756,7 @@ it('withholds a document whose serving run is already behind the saved source at
   mock.observe.mockResolvedValue(
     JSON.stringify({ sourceHash: 'changed-during-launch', httpStatus: 200 }),
   );
-  await expect(applicationRequest(owner, request)).rejects.toMatchObject({
+  await expect(applicationRequest(owner, request())).rejects.toMatchObject({
     reason: 'PROGRESS_CHANGED',
   });
   expect(mock.grant).not.toHaveBeenCalled();

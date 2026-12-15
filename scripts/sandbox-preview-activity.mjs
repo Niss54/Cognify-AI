@@ -24,7 +24,7 @@ export function installPreviewActivity(frame, activityKey, appOrigin, controlled
   const create = Object.create,
     define = Object.defineProperty,
     timeout = AbortSignal.timeout.bind(AbortSignal);
-  const now = Date.now(),
+  const now = Date.now,
     wait = setTimeout,
     cancel = clearTimeout,
     watch = setInterval;

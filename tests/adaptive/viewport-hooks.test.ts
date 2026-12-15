@@ -50,7 +50,7 @@ it('shares media listeners, updates consumers, and releases the last subscriber'
 });
 it('renders server hints without accessing browser APIs',  () => {
   function Consumer (){
-    return createElement('span', null, String(useMobileLayout));
+    return createElement('span', null, String(useMobileLayout()));
   }
   expect(
     renderToString(
@@ -58,7 +58,7 @@ it('renders server hints without accessing browser APIs',  () => {
     ),
   ).toContain('true');
   expect(
-    renderToString(createElement( () => createElement('span', null, String(useVisualViewport)))),
+    renderToString(createElement( () => createElement('span', null, String(useVisualViewport())))),
   ).toContain('null');
 });
 it('reads visible viewport changes and cancels listeners on unmount',  () => {
@@ -76,7 +76,7 @@ it('reads visible viewport changes and cancels listeners on unmount',  () => {
     return 1;
   });
   const remove = vi.spyOn(viewport, 'removeEventListener');
-  const host = mount( () => createElement('span', null, JSON.stringify(useVisualViewport)));
+  const host = mount( () => createElement('span', null, JSON.stringify(useVisualViewport())));
   expect(host.textContent).toContain('700');
   act( () => {
     viewport.height = 350;
@@ -97,7 +97,7 @@ it('corrects the server hint after hydration without a hydration mismatch', asyn
     removeEventListener: vi.fn(),
   }));
   function Consumer (){
-    return createElement('span', null, String(useMobileLayout));
+    return createElement('span', null, String(useMobileLayout()));
   }
   const tree = createElement(
     AdaptiveProvider,
@@ -124,7 +124,7 @@ it('falls back to window geometry and coalesces resize events',  () => {
   const cancel = vi.fn();
   vi.stubGlobal('requestAnimationFrame', request);
   vi.stubGlobal('cancelAnimationFrame', cancel);
-  const host = mount( () => createElement('span', null, JSON.stringify(useVisualViewport)));
+  const host = mount( () => createElement('span', null, JSON.stringify(useVisualViewport())));
   expect(JSON.parse(host.textContent!)).toMatchObject({
     width: window.innerWidth,
     offsetTop: 0,

@@ -50,11 +50,11 @@ export function outcomeFromOwnerIdStub(stub: OwnerIdStub, req: { headers: Header
   const headers = new Headers();
   // Route handlers receive a NextRequest; the stubs are typed for it.
   const owner = stub(req as NextRequest, headers);
-  const setCookies = headers.getSetCookie;
+  const setCookies = headers.getSetCookie();
   return {
     ok: true,
     principal: principalForTestOwner(owner),
-    ...(setCookies.length > 0 ? { setCookies: setCookies() } : {}),
+    ...(setCookies.length > 0 ? { setCookies } : {}),
   };
 }
 export function ownerResolveModule(stub: OwnerIdStub) {

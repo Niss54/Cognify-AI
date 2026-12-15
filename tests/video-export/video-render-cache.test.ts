@@ -82,12 +82,12 @@ beforeEach(async  () => {
   useStageStore.setState({ stage: stage('stage-a'), scenes: [] });
   useMediaGenerationStore.setState({ tasks: {} });
   await Promise.all(
-    ['audioFiles', 'mediaFiles', 'unrelated'].map((name) => db.table(name).clear),
+    ['audioFiles', 'mediaFiles', 'unrelated'].map((name) => db.table(name).clear()),
   );
   vi.clearAllMocks();
   mocks.fetch.mockReset();
   mocks.accessDocument.mockReset().mockResolvedValue(undefined);
-  mocks.build.mockReset().mockImplementation(async  () => makeZip);
+  mocks.build.mockReset().mockImplementation(async () => makeZip());
   vi.stubGlobal('fetch', mocks.fetch);
 });
 afterEach( () => {

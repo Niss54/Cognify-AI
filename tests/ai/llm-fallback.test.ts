@@ -38,7 +38,7 @@ describe('callLLM retryable-failure fallback',  () => {
     fallbackMock.shouldFallbackFor.mockReset();
     fallbackMock.logFallbackFired.mockReset();
     fallbackMock.isEmptyLlmOutput.mockClear();
-    aiMock.generateText.mockResolvedValue(okResult);
+    aiMock.generateText.mockResolvedValue(okResult());
   });
   it.each([false, true])(
     'preserves a shared report deadline across fallback only when requested (%s)',
@@ -51,7 +51,7 @@ describe('callLLM retryable-failure fallback',  () => {
       }));
       aiMock.generateText
         .mockRejectedValueOnce(new Error('upstream unavailable'))
-        .mockResolvedValueOnce(okResult);
+        .mockResolvedValueOnce(okResult());
       const abortSignal = new AbortController().signal;
       await callLLM(
         { model: primary, prompt: 'hi', abortSignal } as never,
@@ -74,7 +74,7 @@ describe('callLLM retryable-failure fallback',  () => {
     }));
     aiMock.generateText
       .mockRejectedValueOnce(Object.assign(new Error('quota exceeded'), { statusCode: 429 }))
-      .mockResolvedValueOnce(okResult);
+      .mockResolvedValueOnce(okResult());
     await callLLM(
       { model: primary, prompt: 'hi' } as never,
       'scene-content',
@@ -96,7 +96,7 @@ describe('callLLM retryable-failure fallback',  () => {
     }));
     aiMock.generateText
       .mockRejectedValueOnce(Object.assign(new Error('quota exceeded'), { statusCode: 429 }))
-      .mockResolvedValueOnce(okResult);
+      .mockResolvedValueOnce(okResult());
     await callLLM({ model: primary, prompt: 'hi' } as never, 'pbl-v2-runtime');
     expect(aiMock.generateText.mock.calls[1]?.[0]?.model).toBe('slot-fallback');
   });
@@ -140,7 +140,7 @@ describe('callLLM retryable-failure fallback',  () => {
     }));
     aiMock.generateText
       .mockRejectedValueOnce(Object.assign(new Error('quota exceeded'), { statusCode: 429 }))
-      .mockResolvedValueOnce(okResult);
+      .mockResolvedValueOnce(okResult());
     const result = await callLLM(
       {
         model: primary,
@@ -219,7 +219,7 @@ describe('callLLM retryable-failure fallback',  () => {
     aiMock.generateText
       .mockResolvedValueOnce({ ...okResult(), text: '   ' })
       .mockResolvedValueOnce({ ...okResult(), text: '   ' })
-      .mockResolvedValueOnce(okResult);
+      .mockResolvedValueOnce(okResult());
     const result = await callLLM(
       {
         model: primary,
@@ -292,7 +292,7 @@ describe('callLLM retryable-failure fallback',  () => {
     fallbackMock.shouldFallbackFor.mockReturnValue(true);
     aiMock.generateText
       .mockRejectedValueOnce(Object.assign(new Error('timeout'), { statusCode: 408 }))
-      .mockResolvedValueOnce(okResult);
+      .mockResolvedValueOnce(okResult());
     // retries=1 means the same-model retry is used; fallback is absent.
     const result = await callLLM(
       {

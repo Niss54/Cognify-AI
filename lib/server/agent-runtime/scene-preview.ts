@@ -192,14 +192,14 @@ export function buildScenePreviewTools(deps: ScenePreviewDeps): AgentTool<never,
             signal: previewSignal,
           });
         } catch (error) {
-          const stopped = interrupted;
+          const stopped = interrupted();
           if (stopped) return stopped;
           return failure(
             scene.id,
             `could not prepare the page for preview: ${error instanceof Error ? error.message : 'unknown error'}`,
           );
         }
-        const stopped = interrupted;
+        const stopped = interrupted();
         if (stopped) return stopped;
         if (!prepared.ok) return failure(scene.id, prepared.reason);
         const viewport = {
@@ -242,7 +242,7 @@ export function buildScenePreviewTools(deps: ScenePreviewDeps): AgentTool<never,
             details: { sceneId: scene.id, order: scene.order, viewport, bytes: bytes.length },
           };
         } catch (error) {
-          const stopped = interrupted;
+          const stopped = interrupted();
           if (stopped) return stopped;
           return failure(scene.id, error instanceof Error ? error.message : 'unknown render error');
         }
