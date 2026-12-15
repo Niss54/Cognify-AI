@@ -101,3 +101,14 @@ The primary sign-in origin is `COGNIFY_PUBLIC_URL`. Login from a secondary hostn
 - Run `node scripts/check-mobile.cjs` on a production build with `TEST_ORIGIN` set to the chosen HTTPS origin. Set `TEST_WEBKIT=1` to use installed Playwright WebKit for the second profile. Browser emulation does not replace installing the app on Android and iOS.
 - Run `node scripts/check-studio.cjs` against the local production server, then verify an actual generated class, narration, playback, reports, PPTX and MP4 exports on the deployed service.
 - Before public launch, verify usage limits or a demo gate, rotate credentials that were shared in chat, check CI and confirm the signing configuration for native distributions. Check `/api/auth/session`, `/api/email/status`, `/login`, `/signup`, `/privacy`, and `/terms` on the deployed service.
+
+## Security & rate limiting
+
+- **Global middleware shield (`lib/server/security-shield.ts`, `middleware.ts`):**
+  - Blocks vulnerability/credential scanner probes (`/.env`, `/.git`, `/wp-admin`, `/wp-login.php`, `/phpmyadmin`, `/xmlrpc.php`, `/.aws`, `/cgi-bin`) with `403` (+3 strikes).
+  - Tiered per-IP sliding-window limits (enabled behind trusted proxies via `TRUST_PROXY_HEADERS=true`): `auth` (`20/min`), `email` (`10/min`), `expensive-ai` (`40/min`), `general-api` (`180/min`). Exempt: `/api/health`, `/api/webhooks/resend`, `/api/email/automations/run`, `/api/security/status`, `/api/sandbox/preview/resolve`.
+  - Auto-quarantine: `>= 6` strikes within 10 min → 15-min IP block (`429` + `Retry-After`).
+- **Account-level anomaly lockout (`app/api/auth/email/route.ts`):** 8 failed `signin` or `verify-otp` attempts in 15 min lock the email for 15 min across any IP and trigger a cooldown-gated `signInAlert` email (1 alert / 30 min).
+- **Security telemetry:** `GET /api/security/status` (header `x-cognify-cron-secret: <CRON_SECRET>`) returns active quarantined IP count, locked account count, and last 25 masked audit events.
+- **HTTP security headers (`next.config.ts`):** `HSTS`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `X-DNS-Prefetch-Control: off`, `X-Permitted-Cross-Domain-Policies: none`, `poweredByHeader: false`.
+- **In-process trade-off:** Rate limits, strikes, and lockouts live per Railway instance; pair with Vercel Edge Firewall (WAF) and move counters to Redis/PostgreSQL before scaling to multiple replicas.

@@ -9,6 +9,11 @@ import {
 import { sendTemplateEmail } from '@/lib/server/email/client';
 import { enrollUserForEmailAutomations } from '@/lib/server/email/automations';
 import { isResendConfigured } from '@/lib/server/email/config';
+import {
+  checkAccountLockout,
+  clearAccountAuthFailures,
+  recordAccountAuthFailure,
+} from '@/lib/server/security-shield';
 
 export const runtime = 'nodejs';
 
@@ -192,6 +197,16 @@ export async function POST(request: NextRequest) {
   }
 
   if (payload.action === 'signin') {
+    const lockout = checkAccountLockout(payload.email);
+    if (lockout.locked) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: 'Too many failed sign-in attempts for this account. Try again in a few minutes.',
+        },
+        { status: 429, headers: { ...headers, 'Retry-After': String(lockout.retryAfterSeconds) } },
+      );
+    }
     const result = await callNeonAuth('/sign-in/email', {
       method: 'POST',
       origin,
@@ -203,8 +218,25 @@ export async function POST(request: NextRequest) {
       mintSessionCookies: true,
     });
     if (!result.ok) {
-      return NextResponse.json({ ok: false, error: result.error }, { status: result.status, headers });
+      const fail = recordAccountAuthFailure(payload.email);
+      if (fail.shouldNotifyOwner && isResendConfigured()) {
+        void sendTemplateEmail('signInAlert', payload.email, {
+          method: 'Blocked repeated failed sign-in attempts',
+          deviceSummary: request.headers.get('user-agent')?.slice(0, 120) || 'Unknown client',
+          appUrl: origin,
+        }).catch(() => undefined);
+      }
+      return NextResponse.json(
+        { ok: false, error: result.error },
+        {
+          status: fail.locked ? 429 : result.status,
+          headers: fail.locked
+            ? { ...headers, 'Retry-After': String(fail.retryAfterSeconds) }
+            : headers,
+        },
+      );
     }
+    clearAccountAuthFailures(payload.email);
     if (isResendConfigured()) {
       const ua = request.headers.get('user-agent')?.slice(0, 120) || 'Web browser';
       void sendTemplateEmail('signInAlert', payload.email, {
@@ -239,6 +271,16 @@ export async function POST(request: NextRequest) {
   }
 
   if (payload.action === 'verify-otp') {
+    const lockout = checkAccountLockout(payload.email);
+    if (lockout.locked) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: 'Too many failed verification attempts for this account. Try again later.',
+        },
+        { status: 429, headers: { ...headers, 'Retry-After': String(lockout.retryAfterSeconds) } },
+      );
+    }
     const result = await callNeonAuth('/sign-in/email-otp', {
       method: 'POST',
       origin,
@@ -246,8 +288,18 @@ export async function POST(request: NextRequest) {
       mintSessionCookies: true,
     });
     if (!result.ok) {
-      return NextResponse.json({ ok: false, error: result.error }, { status: result.status, headers });
+      const fail = recordAccountAuthFailure(payload.email);
+      return NextResponse.json(
+        { ok: false, error: result.error },
+        {
+          status: fail.locked ? 429 : result.status,
+          headers: fail.locked
+            ? { ...headers, 'Retry-After': String(fail.retryAfterSeconds) }
+            : headers,
+        },
+      );
     }
+    clearAccountAuthFailures(payload.email);
     const response = NextResponse.json({ ok: true }, { headers });
     for (const c of result.cookiesToSet) {
       response.cookies.set(c.name, c.value, {
