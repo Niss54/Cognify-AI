@@ -262,7 +262,7 @@ fun SettingsTab(
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(
-                        text = "Version 1.0 · Built by NISS",
+                        text = "Version 1.2 · Built by NISS",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

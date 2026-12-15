@@ -64,15 +64,15 @@ struct HomeView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 40, height: 40)
-                        .padding(6)
-                        .background(.white, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        .padding(5)
+                        .background(Color(red: 0x17/255.0, green: 0x17/255.0, blue: 0x17/255.0), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Cognify AI")
                             .font(.title2.bold())
-                            .foregroundStyle(.white)
+                            .foregroundStyle(CognifyTheme.textPrimary)
                         Text("Built by NISS · Live Classroom Studio")
                             .font(.caption)
-                            .foregroundStyle(.white.opacity(0.85))
+                            .foregroundStyle(CognifyTheme.textSecondary)
                     }
                 }
                 Spacer()
@@ -83,7 +83,7 @@ struct HomeView: View {
 
             Text("Turn any topic, question, or PDF handout into a live, multi-agent interactive classroom.")
                 .font(.subheadline)
-                .foregroundStyle(.white.opacity(0.92))
+                .foregroundStyle(CognifyTheme.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
 
             HStack(spacing: 10) {
@@ -94,27 +94,24 @@ struct HomeView: View {
                 } label: {
                     Label("Start a Classroom", systemImage: "sparkles")
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(CognifyTheme.purpleDeep)
+                        .foregroundStyle(CognifyTheme.surface)
                         .padding(.horizontal, 14)
                         .padding(.vertical, 9)
-                        .background(CognifyTheme.tealAccent, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .background(CognifyTheme.textPrimary, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                 }
                 .buttonStyle(.plain)
 
                 Text(UrlPolicy.displayHost(for: settings.serverURL))
                     .font(.caption)
-                    .foregroundStyle(.white.opacity(0.75))
+                    .foregroundStyle(CognifyTheme.textSecondary)
                     .lineLimit(1)
             }
         }
         .padding(20)
-        .background(
-            LinearGradient(
-                colors: [CognifyTheme.purpleDeep, CognifyTheme.purple],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            ),
-            in: RoundedRectangle(cornerRadius: 20, style: .continuous)
+        .background(CognifyTheme.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .stroke(CognifyTheme.outlineVariant, lineWidth: 1)
         )
     }
 

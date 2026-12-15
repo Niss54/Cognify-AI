@@ -29,8 +29,8 @@ val errorLight = Color(0xFFDC2626)
 
 val primaryDark = CognifyPurpleDark
 val onPrimaryDark = Color(0xFFFFFFFF)
-val primaryContainerDark = Color(0xFF2E1065)
-val onPrimaryContainerDark = Color(0xFFE9D5FF)
+val primaryContainerDark = Color(0xFF2F2F2F)
+val onPrimaryContainerDark = Color(0xFFECECEC)
 val secondaryDark = Color(0xFF5EEAD4)
 val onSecondaryDark = Color(0xFF042F2E)
 val secondaryContainerDark = Color(0xFF134E4A)

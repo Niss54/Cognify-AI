@@ -1,5 +1,6 @@
 package com.niss.cognifyai.ui.main
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -34,7 +35,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -45,9 +45,6 @@ import com.niss.cognifyai.data.CognifyDestinations
 import com.niss.cognifyai.data.HealthState
 import com.niss.cognifyai.data.StudioDestination
 import com.niss.cognifyai.data.UrlPolicy
-import com.niss.cognifyai.ui.theme.CognifyPurpleDeep
-import com.niss.cognifyai.ui.theme.CognifyPurpleLight
-import com.niss.cognifyai.ui.theme.CognifyTealAccent
 import com.niss.cognifyai.ui.theme.StatusChecking
 import com.niss.cognifyai.ui.theme.StatusOffline
 import com.niss.cognifyai.ui.theme.StatusOnline
@@ -167,16 +164,12 @@ private fun HeroCard(
     Card(
         shape = RoundedCornerShape(24.dp),
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = Color.Transparent),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
     ) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(
-                    Brush.linearGradient(
-                        listOf(CognifyPurpleLight, CognifyPurpleDeep),
-                    ),
-                )
                 .padding(20.dp),
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -191,13 +184,13 @@ private fun HeroCard(
                     ) {
                         Surface(
                             shape = RoundedCornerShape(12.dp),
-                            color = Color.White.copy(alpha = 0.96f),
+                            color = Color(0xFF171717),
                             modifier = Modifier.size(40.dp),
                         ) {
                             Image(
                                 painter = painterResource(id = R.drawable.cognify_mark),
                                 contentDescription = "Cognify AI Logo",
-                                modifier = Modifier.padding(6.dp),
+                                modifier = Modifier.padding(5.dp),
                             )
                         }
                         Column {
@@ -205,24 +198,24 @@ private fun HeroCard(
                                 text = "Cognify AI",
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold,
-                                color = Color.White,
+                                color = MaterialTheme.colorScheme.onSurface,
                             )
                             Text(
                                 text = "Built by NISS",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = CognifyTealAccent,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
                     }
 
                     Surface(
                         shape = RoundedCornerShape(999.dp),
-                        color = Color.White.copy(alpha = 0.16f),
+                        color = MaterialTheme.colorScheme.surfaceVariant,
                     ) {
                         Text(
-                            text = "ConstructEd 2026",
+                            text = "v1.2",
                             style = MaterialTheme.typography.labelSmall,
-                            color = Color.White,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
                         )
                     }
@@ -231,7 +224,7 @@ private fun HeroCard(
                 Text(
                     text = "Turn any topic, question, or handout into a live, multi-agent interactive classroom.",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White.copy(alpha = 0.92f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
 
                 val (dotColor, statusText) = when (healthState) {
@@ -244,7 +237,7 @@ private fun HeroCard(
                 Row(
                     modifier = Modifier
                         .clip(RoundedCornerShape(12.dp))
-                        .background(Color.Black.copy(alpha = 0.22f))
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
                         .clickable(
                             onClick = if (healthState is HealthState.Offline) onOpenSettings else onCheckHealth,
                         )
@@ -261,7 +254,7 @@ private fun HeroCard(
                     Text(
                         text = statusText,
                         style = MaterialTheme.typography.labelSmall,
-                        color = Color.White.copy(alpha = 0.92f),
+                        color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false),
@@ -271,8 +264,8 @@ private fun HeroCard(
                 Button(
                     onClick = onOpenStudio,
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color.White,
-                        contentColor = CognifyPurpleDeep,
+                        containerColor = MaterialTheme.colorScheme.onSurface,
+                        contentColor = MaterialTheme.colorScheme.surface,
                     ),
                     shape = RoundedCornerShape(14.dp),
                     modifier = Modifier.fillMaxWidth(),

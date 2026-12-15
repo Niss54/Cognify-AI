@@ -451,7 +451,7 @@ private fun configureStudioWebView(webView: WebView, isOfflineAsset: Boolean) {
         builtInZoomControls = false
         displayZoomControls = false
         setSupportZoom(false)
-        userAgentString = "${userAgentString} CognifyAIAndroid/1.0"
+        userAgentString = "${userAgentString} CognifyAIAndroid/1.2"
     }
 }
 
