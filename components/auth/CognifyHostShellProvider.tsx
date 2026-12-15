@@ -258,7 +258,7 @@ export function CognifyHostShellProvider({ children }: { readonly children: Reac
         signIn: {
           label: 'Log in or sign up',
           onSelect: () => openAuthModal('signin'),
-          hint: 'Google, GitHub, Email OTP & Judge demo',
+          hint: 'Google, GitHub & Email OTP',
         },
         onSignOut: signedIn ? () => void signOut() : undefined,
       },
@@ -301,7 +301,7 @@ export function CognifyHostShellProvider({ children }: { readonly children: Reac
           >
             <DialogTitle className="sr-only">Log in or sign up to Cognify AI</DialogTitle>
             <DialogDescription className="sr-only">
-              Authenticate with Google, GitHub, Email OTP, Password, or Hackathon Judge Demo credentials.
+              Authenticate with Google, GitHub, Email OTP, or Password.
             </DialogDescription>
             <AuthForm
               key={authModalMode}

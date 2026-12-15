@@ -7,11 +7,7 @@ import {
   roleLabelFor,
   useUserProfileStore,
 } from '@/lib/store/user-profile';
-import {
-  AuthForm,
-  JUDGE_DEMO_EMAIL_HINT,
-  JUDGE_DEMO_PASS_HINT,
-} from '@/components/auth/AuthForm';
+import { AuthForm } from '@/components/auth/AuthForm';
 
 (
   globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT?: boolean }
@@ -101,19 +97,29 @@ describe('AuthForm ChatGPT UI, Judge Demo fill, and OTP flow', () => {
     expect(container.querySelector('[data-testid="auth-github-btn"]')).toBeTruthy();
     expect(container.querySelector('[data-testid="auth-email-input"]')).toBeTruthy();
 
-    // Open Judge demo box and fill credentials
-    await act(async () => {
-      container.querySelector<HTMLButtonElement>('[data-testid="auth-judge-toggle"]')?.click();
-    });
-    await act(async () => {
-      container.querySelector<HTMLButtonElement>('[data-testid="auth-judge-fill-btn"]')?.click();
-    });
+    // Judge demo credentials must NOT be rendered anywhere in the public auth UI
+    expect(container.querySelector('[data-testid="auth-judge-toggle"]')).toBeNull();
+    expect(container.querySelector('[data-testid="auth-judge-box"]')).toBeNull();
+    expect(container.textContent).not.toContain('judge@cognifier.in');
+    expect(container.textContent).not.toContain('CognifyJudge#2026');
 
-    const passwordInput = container.querySelector<HTMLInputElement>(
-      '[data-testid="auth-password-input"]',
-    );
-    expect(passwordInput?.value).toBe(JUDGE_DEMO_PASS_HINT);
-    expect(container.textContent).toContain(JUDGE_DEMO_EMAIL_HINT);
+    // Enter an email and click Continue to reach Password / Email OTP tabs
+    const emailInput = container.querySelector<HTMLInputElement>(
+      '[data-testid="auth-email-input"]',
+    )!;
+    await act(async () => {
+      const setter = Object.getOwnPropertyDescriptor(
+        window.HTMLInputElement.prototype,
+        'value',
+      )?.set;
+      setter?.call(emailInput, 'learner@example.com');
+      emailInput.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    await act(async () => {
+      container.querySelector<HTMLFormElement>('form')?.dispatchEvent(
+        new Event('submit', { bubbles: true, cancelable: true }),
+      );
+    });
 
     // Switch to OTP tab and verify OTP controls render
     await act(async () => {

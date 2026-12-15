@@ -2,7 +2,7 @@
 
 > **Primary Entry:** **Cognify AI (Full Studio featuring Motion Lab)** — complete judge package in [devpost/studio/](devpost/studio/START-HERE.md).
 > **Quick Links:** [Live AI Classroom](https://cognifier.in/) · [Motion Lab (no sign-in)](https://cognifier.in/motion/index.html) · [GitHub Repo](https://github.com/Niss54/Cognify-AI) · [Devpost Write-up](devpost/studio/DEVPOST.md) · [Studio Demo (YouTube)](https://youtu.be/FqiE2mQkjD0) · [Motion Lab Video (YouTube)](https://youtu.be/X3y8pVRzeqE) · [Local MP4](devpost/studio/Cognify-AI-Studio.mp4) · [Proposed Pilot](devpost/PILOT.md)
-> **Judge Demo Login (live site):** Email `judge@cognifier.in` · Password `CognifyJudge#2026` (also available via the *ConstructEd 2026 Judge Access* toggle inside **Log in**; real user emails use OTP / OAuth / Neon Auth).
+> **Judge Demo Login (live site, not displayed on the website UI):** Email `judge@cognifier.in` · Password `CognifyJudge#2026` — click **Log in**, enter that email → **Continue** → **Password** tab (all other emails use real OTP / OAuth / Neon Auth).
 
 ---
 

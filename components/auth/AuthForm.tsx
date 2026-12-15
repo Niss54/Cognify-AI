@@ -4,13 +4,11 @@ import Link from 'next/link';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   ArrowLeft,
-  CheckCircle2,
   Eye,
   EyeOff,
   Github,
   KeyRound,
   Mail,
-  ShieldCheck,
   Sparkles,
   X,
 } from 'lucide-react';
@@ -38,9 +36,6 @@ interface SecurityChallengeState {
   token: string;
 }
 
-export const JUDGE_DEMO_EMAIL_HINT = 'judge@cognifier.in';
-export const JUDGE_DEMO_PASS_HINT = 'CognifyJudge#2026';
-
 export function AuthForm({
   initialMode,
   resetToken,
@@ -67,7 +62,6 @@ export function AuthForm({
   const [otp, setOtp] = useState('');
   const [otpPurpose, setOtpPurpose] = useState<'sign-in' | 'email-verification'>('sign-in');
   const [showPassword, setShowPassword] = useState(false);
-  const [showJudgeBox, setShowJudgeBox] = useState(false);
   const [challenge, setChallenge] = useState<SecurityChallengeState | null>(null);
   const [challengeAnswer, setChallengeAnswer] = useState('');
   const [busy, setBusy] = useState(false);
@@ -151,9 +145,6 @@ export function AuthForm({
     setError(null);
     setEmail(cleaned);
     setStep('credentials');
-    if (cleaned.toLowerCase() === JUDGE_DEMO_EMAIL_HINT) {
-      setMode('signin');
-    }
   }
 
   async function handleSubmit(event: FormEvent) {
@@ -227,15 +218,6 @@ export function AuthForm({
     }
     const res = await callAuth({ action: 'magic-link', email });
     if (res) setNotice(res.message ?? 'Magic sign-in link sent to your email.');
-  }
-
-  function handleFillJudgeCredentials() {
-    setEmail(JUDGE_DEMO_EMAIL_HINT);
-    setPassword(JUDGE_DEMO_PASS_HINT);
-    setMode('signin');
-    setStep('credentials');
-    setError(null);
-    setNotice('Hackathon Judge credentials filled. Click Log in to continue.');
   }
 
   const card = (
@@ -622,48 +604,6 @@ export function AuthForm({
           </form>
         </div>
       )}
-
-      {/* Hackathon Judge Demo Quick Access */}
-      {status?.judgeEnabled !== false && mode !== 'reset' ? (
-        <div className="mt-5 border-t border-neutral-200 pt-4 dark:border-white/10">
-          <button
-            type="button"
-            data-testid="auth-judge-toggle"
-            onClick={() => setShowJudgeBox((v) => !v)}
-            className="flex w-full cursor-pointer items-center justify-between text-xs font-medium text-neutral-500 transition hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
-          >
-            <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="size-3.5 text-emerald-500" />
-              ConstructEd 2026 Judge Access
-            </span>
-            <span>{showJudgeBox ? 'Hide' : 'Demo credentials'}</span>
-          </button>
-          {showJudgeBox ? (
-            <div
-              data-testid="auth-judge-box"
-              className="mt-2.5 rounded-2xl border border-neutral-200 bg-neutral-50 p-3 text-xs dark:border-white/10 dark:bg-[#212121]"
-            >
-              <div className="space-y-1 text-neutral-600 dark:text-neutral-300">
-                <p>
-                  Email: <code className="font-mono text-neutral-900 dark:text-white">{JUDGE_DEMO_EMAIL_HINT}</code>
-                </p>
-                <p>
-                  Password: <code className="font-mono text-neutral-900 dark:text-white">{JUDGE_DEMO_PASS_HINT}</code>
-                </p>
-              </div>
-              <button
-                type="button"
-                data-testid="auth-judge-fill-btn"
-                onClick={handleFillJudgeCredentials}
-                className="mt-2.5 inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-neutral-900 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-neutral-700 dark:bg-white/12 dark:text-white dark:hover:bg-white/20"
-              >
-                <CheckCircle2 className="size-3.5 text-emerald-400" />
-                Fill Judge Credentials
-              </button>
-            </div>
-          ) : null}
-        </div>
-      ) : null}
 
       <p className="mt-5 text-center text-[11px] text-neutral-400 dark:text-neutral-500">
         <Link href="/terms" className="underline hover:text-neutral-600 dark:hover:text-neutral-300">

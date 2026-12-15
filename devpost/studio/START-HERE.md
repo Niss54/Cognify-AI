@@ -5,7 +5,7 @@ This folder (`devpost/studio/`) is the **primary ConstructEd 2026 submission pac
 ## Try it quickly
 
 1. **Watch the 3-minute demos:** [Full Studio on YouTube](https://youtu.be/FqiE2mQkjD0) (local MP4: [Cognify-AI-Studio.mp4](Cognify-AI-Studio.mp4)) · [Motion Lab companion on YouTube](https://youtu.be/X3y8pVRzeqE) (local MP4: [../Cognify-AI-ConstructEd.mp4](../Cognify-AI-ConstructEd.mp4)). English captions are burned in; [Cognify-English.srt](Cognify-English.srt) is included for accessibility or editing.
-2. **Open the live app:** Visit [https://cognifier.in/](https://cognifier.in/) for the AI classroom studio (optional **Judge Demo Login:** `judge@cognifier.in` / `CognifyJudge#2026` — click **Log in** → **ConstructEd 2026 Judge Access**), or click **Motion Lab** (direct link: [https://cognifier.in/motion/index.html](https://cognifier.in/motion/index.html)) for the zero-signup offline diagnostic activity.
+2. **Open the live app:** Visit [https://cognifier.in/](https://cognifier.in/) for the AI classroom studio (private **Judge Demo Login** — hidden from website UI: click **Log in**, enter `judge@cognifier.in` → **Continue** → Password `CognifyJudge#2026`), or click **Motion Lab** (direct link: [https://cognifier.in/motion/index.html](https://cognifier.in/motion/index.html)) for the zero-signup offline diagnostic activity.
 3. **Run the offline artifacts locally (no account required):**
    - [Motion-Lab.html](Motion-Lab.html) — standalone reasoning check (try **Atlas** → **The line is higher.** → **Pip** → play to `12 s` and click **+1 s** → **Tank A**, `3` and `1` → **Plan follow-up in Cognify**).
    - [Rover-Race.html](Rover-Race.html) — standalone 3D canvas rover experiment (`12 s` crossing; swap head start and compare speeds).
