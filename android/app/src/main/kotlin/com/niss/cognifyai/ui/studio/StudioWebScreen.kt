@@ -260,6 +260,12 @@ fun StudioWebScreen(
                                 if (UrlPolicy.isBundledAssetUrl(url)) {
                                     return false
                                 }
+                                // Start OAuth in the browser so it also receives the flow cookie.
+                                if (request.isForMainFrame && request.method == "GET" &&
+                                    request.url.path == "/api/auth/google" && UrlPolicy.isSameOrigin(latestBaseUrl, url)) {
+                                    openExternally(ctx, url)
+                                    return true
+                                }
                                 if (!UrlPolicy.isSameOrigin(latestBaseUrl, url) && latestOpenExternal) {
                                     openExternally(ctx, url)
                                     return true

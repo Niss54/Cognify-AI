@@ -72,7 +72,12 @@ object UrlPolicy {
      */
     fun buildStudioUrl(baseUrl: String, routePath: String, topicPrompt: String? = null): String {
         val base = baseUrl.trimEnd('/')
-        val path = if (routePath.startsWith("/")) routePath else "/$routePath"
+        val path = when (routePath) {
+            "/workbench/new" -> "/launch/new"
+            "/pbl-v3" -> "/launch/pbl"
+            "/sandbox-lab" -> "/launch/sandbox"
+            else -> if (routePath.startsWith("/")) routePath else "/$routePath"
+        }
         val prompt = topicPrompt?.trim()?.takeIf { it.isNotEmpty() } ?: return "$base$path"
         val encoded = URLEncoder.encode(prompt, StandardCharsets.UTF_8.name())
         val sep = if ("?" in path) "&" else "?"

@@ -83,6 +83,10 @@ if (process.argv.includes('--migrate')) {
   // workers never launch another PowerShell process to decrypt the vault.
   process.env.STUDIO_DATABASE_URL = url;
   process.env.DATABASE_URL = url;
+  // Do not let Next load a different administrative role for advisory locks.
+  const direct = new URL(url);
+  direct.hostname = direct.hostname.replace(/-pooler(?=\.)/, '');
+  process.env.DATABASE_URL_UNPOOLED = direct.toString();
   if (env.NEON_DNS_FALLBACK) process.env.NEON_DNS_FALLBACK = env.NEON_DNS_FALLBACK;
   for (const [source, target] of [
     ['GEMINI_API_KEY', 'STUDIO_GOOGLE'],

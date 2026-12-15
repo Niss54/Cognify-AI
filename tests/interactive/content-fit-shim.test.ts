@@ -24,7 +24,7 @@ function box(el: Element, left: number, top: number, width: number, height: numb
 }
 // Installed once: like the real page, the shim keeps its window listeners.
 beforeAll( () => {
-  new Function(shimBody());
+  new Function(shimBody())();
 });
 afterEach( () => {
   vi.restoreAllMocks();

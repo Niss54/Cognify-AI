@@ -15,7 +15,7 @@
 import { type VideoTimeline, VideoTimelineSchema } from '../ir';
 import { RuntimeDiagnosticSchema } from '../runtime-diagnostics';
 export const VideoExportManifestSchema = VideoTimelineSchema.extend({
-  runtimeDiagnostics: RuntimeDiagnosticSchema.array,
+  runtimeDiagnostics: RuntimeDiagnosticSchema.array(),
 });
 export type VideoExportManifest = ReturnType<typeof VideoExportManifestSchema.parse>;
 /**

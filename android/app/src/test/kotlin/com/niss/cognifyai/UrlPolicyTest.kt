@@ -50,7 +50,7 @@ class UrlPolicyTest {
             UrlPolicy.buildStudioUrl("https://app.example.com/", "workspace"),
         )
         assertEquals(
-            "https://app.example.com/workbench/new?prompt=Newton%27s+laws",
+            "https://app.example.com/launch/new?prompt=Newton%27s+laws",
             UrlPolicy.buildStudioUrl("https://app.example.com", "/workbench/new", "Newton's laws"),
         )
     }

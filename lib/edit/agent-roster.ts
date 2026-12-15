@@ -36,7 +36,7 @@ export function materializeRoster(
       .map((id) => {
         const cfg = resolvePreset(id);
         if (!cfg) return undefined;
-        return isGlobalDefault(id) ? { ...cfg, id: makeId } : { ...cfg };
+        return isGlobalDefault(id) ? { ...cfg, id: makeId() } : { ...cfg };
       })
       .filter((cfg): cfg is GeneratedAgentConfig => cfg !== undefined);
   }

@@ -9,6 +9,6 @@ export async function GET (){
     accessCodeConfigured: Boolean(process.env.ACCESS_CODE),
     capabilities: await resolveServerGenerationCapabilities(),
     // How many scenes the browser may generate at once (PARALLEL_SCENE_CONCURRENCY).
-    generation: { parallelSceneConcurrency: getParallelSceneConcurrency },
+    generation: { parallelSceneConcurrency: getParallelSceneConcurrency() },
   });
 }
