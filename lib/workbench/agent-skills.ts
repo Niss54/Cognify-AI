@@ -56,12 +56,48 @@ function publish(next: RegistrySnapshot) {
   snapshot = next;
   for (const listener of listeners) listener();
 }
+const SKILLS_SESSION_CACHE_KEY = 'cognify.skills.cache.v1';
+function readStoredSkills(): AgentSkillInfo[] | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.sessionStorage.getItem(SKILLS_SESSION_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as unknown;
+    return Array.isArray(parsed) && parsed.length > 0 ? (parsed as AgentSkillInfo[]) : null;
+  } catch {
+    return null;
+  }
+}
+function storeSkills(list: AgentSkillInfo[]): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const builtins = list.filter((skill) => skill.source === 'builtin');
+    if (builtins.length === 0) return;
+    window.sessionStorage.setItem(SKILLS_SESSION_CACHE_KEY, JSON.stringify(builtins));
+  } catch {
+    // ignore quota/private-mode storage errors
+  }
+}
+function clearStoredSkills(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.sessionStorage.removeItem(SKILLS_SESSION_CACHE_KEY);
+  } catch {
+    // ignore quota/private-mode storage errors
+  }
+}
 function loadAgentSkills(force = false): Promise<AgentSkillInfo[]> {
   if (force) skillsCache = null;
   if (skillsCache) return Promise.resolve(skillsCache);
   if (skillsRequest) return skillsRequest;
   const requestEpoch = ownerEpoch;
-  publish({ ...snapshot, loading: true, error: null });
+  if (!force && snapshot.skills.length === 0) {
+    const warm = readStoredSkills();
+    if (warm) publish({ skills: warm, loading: false, error: null });
+    else publish({ ...snapshot, loading: true, error: null });
+  } else {
+    publish({ ...snapshot, loading: true, error: null });
+  }
   skillsRequest = fetch('/api/agent/skills')
     .then(async (res) => {
       if (!res.ok) throw new AgentSkillsError('workbench.skill.listFailed', String(res.status));
@@ -73,6 +109,7 @@ function loadAgentSkills(force = false): Promise<AgentSkillInfo[]> {
       // must never repopulate the shared owner-scoped registry.
       if (requestEpoch !== ownerEpoch) return list;
       skillsCache = list;
+      storeSkills(list);
       publish({ skills: list, loading: false, error: null });
       return list;
     })
@@ -103,6 +140,7 @@ export function invalidateAgentSkills(): Promise<AgentSkillInfo[]> {
 export function refreshAgentSkillsForOwnerChange(): Promise<AgentSkillInfo[]> {
   ownerEpoch += 1;
   skillsCache = null;
+  clearStoredSkills();
   forgetRememberedSkills();
   publish({ skills: [], loading: true, error: null });
   const pending = [skillsRequest, invalidationRequest].filter(

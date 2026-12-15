@@ -43,6 +43,17 @@ import { composerTokens } from '@/lib/workbench/composer-tokens';
 import { agentRuntimeConfig } from './config';
 import { listUserSkills } from './user-skills';
 const log = createLogger('AgentSkills');
+/** Per-owner TTL cache for DB-backed user skills so slow cross-region reads never block `/` menus. */
+const USER_SKILLS_CACHE_TTL_MS = 60_000;
+const USER_SKILLS_TIMEOUT_MS = 1_500;
+const userSkillsCache = new Map<string, { loadedAt: number; skills: LoadedSkill[] }>();
+export function invalidateUserSkillsCache(ownerId?: string): void {
+  if (!ownerId) {
+    userSkillsCache.clear();
+    return;
+  }
+  userSkillsCache.delete(ownerId);
+}
 /** Where skills live. Overridable so a deployment can mount its own set. */
 export const skillsDir = agentRuntimeConfig.skillsDir;
 /** The machine-checkable half of a skill. Every field is optional. */
@@ -252,28 +263,46 @@ let classroomCache: LoadedSkill[] | null = null;
 export async function listClassroomSkills(): Promise<LoadedSkill[]> {
   return (classroomCache ??= await loadBuiltinSkills(agentRuntimeConfig.classroomSkillsDir));
 }
-/** Builtins plus the current owner's user-authored skills. */
+/** Builtins plus the current owner's user-authored skills (cached with fast timeout fallback). */
 export async function listSkills(ownerId?: string): Promise<LoadedSkill[]> {
   const builtins = await listBuiltinSkills();
   if (!ownerId) return builtins;
-  const userSkills = await listUserSkills(ownerId);
-  return [
-    ...builtins,
-    ...userSkills.map((skill) => {
-      const content = wrapUserSkillContent(skill.content);
-      return {
+  const cached = userSkillsCache.get(ownerId);
+  if (cached && Date.now() - cached.loadedAt < USER_SKILLS_CACHE_TTL_MS) {
+    return [...builtins, ...cached.skills];
+  }
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let userSkills: LoadedSkill[] = [];
+  try {
+    const raw = await Promise.race([
+      listUserSkills(ownerId),
+      new Promise<null>((resolve) => {
+        timer = setTimeout(() => resolve(null), USER_SKILLS_TIMEOUT_MS);
+      }),
+    ]);
+    if (raw !== null) {
+      userSkills = raw.map((skill) => ({
         id: skill.id,
         name: skill.name,
         title: skill.title,
         description: skill.description,
-        content,
+        content: wrapUserSkillContent(skill.content),
         filePath: `${USER_SKILL_VIRTUAL_ROOT}/${skill.id}/SKILL.md`,
         virtualFileContent: virtualSkillFile(skill),
         constraints: null,
         source: 'user' as const,
-      };
-    }),
-  ];
+      }));
+      userSkillsCache.set(ownerId, { loadedAt: Date.now(), skills: userSkills });
+    } else if (cached) {
+      userSkills = cached.skills;
+    }
+  } catch (err) {
+    log.warn('user skill lookup failed; serving builtins', err);
+    if (cached) userSkills = cached.skills;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+  return [...builtins, ...userSkills];
 }
 /**
  * The title frontmatter field — the skill's display name.

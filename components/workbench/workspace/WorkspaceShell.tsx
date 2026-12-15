@@ -810,6 +810,11 @@ function WorkspaceShellController({
    * search's Settings action both open it.
    */
   const [settingsOpen, setSettingsOpen] = useState(false);
+  useEffect(() => {
+    const open = () => setSettingsOpen(true);
+    window.addEventListener('cognify:open-settings', open);
+    return () => window.removeEventListener('cognify:open-settings', open);
+  }, []);
   /** The phone's navigation sheet (`WorkspaceMobileDrawer`): the rail, below `md`. */
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   useEffect( () => {

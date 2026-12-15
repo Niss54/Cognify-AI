@@ -16,7 +16,10 @@ vi.mock('@/lib/server/identity/resolve', async  () =>
     mocks.resolveRequestOwnerId,
   ),
 );
-vi.mock('@/lib/server/agent-runtime/skills',  () => ({ listSkills: mocks.listSkills }));
+vi.mock('@/lib/server/agent-runtime/skills',  () => ({
+  listSkills: mocks.listSkills,
+  invalidateUserSkillsCache: vi.fn(),
+}));
 vi.mock('@/lib/server/agent-runtime/user-skills', async  () => {
   const actual = await vi.importActual<typeof import('@/lib/server/agent-runtime/user-skills')>(
     '@/lib/server/agent-runtime/user-skills',

@@ -5,6 +5,11 @@ import type { ParsedPdfContent } from '@/lib/types/pdf';
 import { documentArtifactToParsedPdfContent, extractDocument } from '@/lib/document';
 import { createLogger } from '@/lib/logger';
 import { apiError, apiSuccess } from '@/lib/server/api-response';
+import {
+  sanitizeUploadedFilename,
+  validateUploadedFileSafety,
+} from '@/lib/server/upload-security';
+const MAX_PARSE_PDF_BYTES = 25 * 1024 * 1024;
 import { isSelfContainedExtractor } from '@/lib/server/material-extraction/services';
 import { checkClientDocumentExtractorBaseUrl } from '@/lib/server/client-extractor-endpoint';
 import {
@@ -86,14 +91,27 @@ export async function POST(req: NextRequest) {
         : {}),
       managed: service ? service.managed : true,
     };
-    // Convert PDF to buffer
+    // Convert PDF to buffer and run strict magic-byte / active-threat scan
+    const safeFileName = sanitizeUploadedFilename(pdfFile.name || 'document.pdf');
+    if (pdfFile.size > MAX_PARSE_PDF_BYTES) {
+      return apiError('INVALID_REQUEST', 413, 'PDF exceeds the 25 MB limit.');
+    }
     const arrayBuffer = await pdfFile.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
+    const safety = validateUploadedFileSafety({
+      bytes: buffer,
+      fileName: safeFileName,
+      mime: 'application/pdf',
+      maxBytes: MAX_PARSE_PDF_BYTES,
+    });
+    if (!safety.safe) {
+      return apiError('INVALID_REQUEST', 415, safety.reason ?? 'Uploaded PDF rejected for security reasons.');
+    }
     // Route the existing PDF API through the document extraction boundary.
     const artifact = await extractDocument({
       buffer,
-      fileName: pdfFile.name,
-      fileSize: pdfFile.size,
+      fileName: safeFileName,
+      fileSize: buffer.byteLength,
       mimeType: 'application/pdf',
       config,
     });

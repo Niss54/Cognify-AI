@@ -1,10 +1,7 @@
 'use client';
-import { useEffect, useState } from 'react';
-import { FlaskConical, Github, GraduationCap, LogIn, SlidersHorizontal, Star } from 'lucide-react';
+import { FlaskConical, GraduationCap, LogIn, Settings2, SlidersHorizontal } from 'lucide-react';
 import { useI18n } from '@/lib/hooks/use-i18n';
 import { useWorkbenchShellExtensions } from '@/lib/workbench/shell-extensions';
-import { COGNIFY_AI_GITHUB_URL } from '@/lib/workbench/shell-links';
-import { GITHUB_STARS_ENDPOINT, formatStarCount } from '@/lib/workbench/github-stars';
 import { useBrand, useIsDesktop } from '@/lib/brand/brand-context';
 import { ProLaunchPanel, type PromptSeed } from '@/components/workbench/ProLaunchPanel';
 import { useCognifyHostAuth } from '@/components/auth/CognifyHostShellProvider';
@@ -20,7 +17,7 @@ export function WorkspaceHome({
   onMaterialSeedConsumed,
   promptSeed,
   onPromptSeedConsumed,
-  githubUrl,
+  githubUrl: _githubUrl,
 }: {
   readonly composerReset: number;
   /**
@@ -41,12 +38,12 @@ export function WorkspaceHome({
   readonly githubUrl?: string;
 }) {
   const { t } = useI18n();
+  void _githubUrl;
   const brand = useBrand();
   const isDesktop = useIsDesktop();
   const { homeSection } = useWorkbenchShellExtensions();
   const hostAuth = useCognifyHostAuth();
   const classroomRole = useUserProfileStore((s) => s.classroomRole);
-  const resolvedGithubUrl = githubUrl ?? COGNIFY_AI_GITHUB_URL;
   return (
     <main
       data-testid="pro-workspace-home"
@@ -69,18 +66,7 @@ export function WorkspaceHome({
             <span>{roleLabelFor(classroomRole)} mode</span>
           </button>
 
-          {hostAuth.session?.authenticated ? (
-            <button
-              type="button"
-              data-testid="home-profile-pill"
-              onClick={hostAuth.openProfileModal}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-black/10 bg-white/90 px-3.5 py-1.5 text-xs font-medium text-neutral-900 shadow-xs backdrop-blur transition hover:bg-neutral-100 dark:border-white/15 dark:bg-[#2f2f2f] dark:text-white dark:hover:bg-[#3a3a3a]"
-            >
-              <span className="max-w-[160px] truncate">
-                {hostAuth.session.name || hostAuth.session.email || 'Account'}
-              </span>
-            </button>
-          ) : (
+          {!hostAuth.session?.authenticated ? (
             <>
               <button
                 type="button"
@@ -100,7 +86,7 @@ export function WorkspaceHome({
                 Sign up for free
               </button>
             </>
-          )}
+          ) : null}
         </div>
       ) : null}
       {/* One column, not two. The discover feed used to run to 1180px under a
@@ -159,19 +145,15 @@ export function WorkspaceHome({
                 <FlaskConical className="size-3.5" aria-hidden="true" />
                 Motion Lab
               </a>
-              {resolvedGithubUrl ? (
-                <a
-                  href={resolvedGithubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-testid="pro-workspace-hero-github"
-                  className="ws-gh-pill"
-                >
-                  <Github className="size-3.5" aria-hidden="true" />
-                  GitHub
-                  <GitHubStarCount />
-                </a>
-              ) : null}
+              <button
+                type="button"
+                data-testid="pro-workspace-hero-model-settings"
+                onClick={() => window.dispatchEvent(new Event('cognify:open-settings'))}
+                className="ws-gh-pill cursor-pointer"
+              >
+                <Settings2 className="size-3.5" aria-hidden="true" />
+                <span>Set up model</span>
+              </button>
               {hostAuth ? (
                 <button
                   type="button"
@@ -233,31 +215,5 @@ export function WorkspaceHome({
         </footer>
       </div>
     </main>
-  );
-}
-/**
- * The repository's star count, appended to the GitHub pill. Until it arrives,
- * or when it cannot be had, nothing renders, so the pill looks as it always did.
- */
-function GitHubStarCount (){
-  const [stars, setStars] = useState<number | null>(null);
-  useEffect( () => {
-    const controller = new AbortController();
-    fetch(GITHUB_STARS_ENDPOINT, { signal: controller.signal })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((body: { stars?: unknown } | null) => {
-        if (typeof body?.stars === 'number') setStars(body.stars);
-      })
-      .catch( () => {
-        // The count is decoration; the pill stands without it.
-      });
-    return  () => controller.abort();
-  }, []);
-  if (stars === null) return null;
-  return (
-    <span className="ws-gh-stars" data-testid="pro-workspace-hero-github-stars">
-      <Star className="size-3 fill-amber-400 text-amber-400" aria-hidden="true" />
-      {formatStarCount(stars)}
-    </span>
   );
 }

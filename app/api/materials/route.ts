@@ -58,6 +58,10 @@ import {
   MEDIA_MIME_TYPES,
   resolveWorkbenchMaterialMime,
 } from '@/lib/workbench/material-upload-policy';
+import {
+  sanitizeUploadedFilename,
+  validateUploadedFileSafety,
+} from '@/lib/server/upload-security';
 export const runtime = 'nodejs';
 const MEDIA_MIME_SET = new Set<string>(MEDIA_MIME_TYPES);
 /** The store's keyset-paging ceiling (default 50, capped at 200). */
@@ -87,8 +91,8 @@ function materialFilename(req: NextRequest): string | null {
   } catch {
     // Preserve a plain header value; malformed percent escapes are not paths.
   }
-  const name = basename(decoded.replace(/\\/g, '/')).trim().slice(0, 512);
-  return name || null;
+  const name = sanitizeUploadedFilename(decoded);
+  return name && name !== 'upload' ? name : basename(decoded.replace(/\\/g, '/')).trim().slice(0, 255) || null;
 }
 function materialUploadRequestId(req: NextRequest): string {
   const upstream = req.headers.get('x-request-id')?.trim();
@@ -324,6 +328,25 @@ export async function POST(req: NextRequest) {
         return reject(
           apiError('INVALID_REQUEST', 413, 'upload body exceeds its declared content length'),
           'declared_length_mismatch',
+          responseHeaders,
+        );
+      }
+      phase = 'security_scan';
+      const safety = validateUploadedFileSafety({
+        bytes,
+        fileName: originalName,
+        mime,
+        maxBytes: uploadLimit,
+      });
+      if (!safety.safe) {
+        await abandon();
+        return reject(
+          apiError(
+            'INVALID_REQUEST',
+            safety.code === 'too-large' ? 413 : 415,
+            safety.reason ?? 'uploaded file blocked by security policy',
+          ),
+          safety.code ?? 'security_rejected',
           responseHeaders,
         );
       }

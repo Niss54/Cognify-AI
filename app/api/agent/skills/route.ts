@@ -11,7 +11,8 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { isAgentRuntimeConfigured } from '@/lib/config/feature-flags';
-import { listSkills } from '@/lib/server/agent-runtime/skills';
+import { invalidateUserSkillsCache, listSkills } from '@/lib/server/agent-runtime/skills';
+import { resolveEnglishSkillTitle } from '@/lib/workbench/english-skill-titles';
 import { createUserSkill, UserSkillError } from '@/lib/server/agent-runtime/user-skills';
 import { withRequestOwner } from '@/lib/server/identity/with-owner';
 import { ownerWriteErrorResponse } from '@/lib/persistence/owner-merges';
@@ -27,15 +28,20 @@ export async function GET(req: NextRequest) {
   }
   return withRequestOwner(req, async ({ ownerId }, responseHeaders) => {
     const skills = await listSkills(ownerId);
+    responseHeaders.set('Cache-Control', 'private, max-age=30, stale-while-revalidate=120');
     return NextResponse.json(
-      skills.map((s) => ({
-        id: s.id,
-        name: s.name,
-        ...(s.title ? { title: s.title } : {}),
-        description: s.description,
-        hasConstraints: !!s.constraints,
-        source: s.source,
-      })),
+      skills.map((s) => {
+        const title =
+          s.source === 'builtin' ? resolveEnglishSkillTitle(s.name, s.title) : s.title;
+        return {
+          id: s.id,
+          name: s.name,
+          ...(title ? { title } : {}),
+          description: s.description,
+          hasConstraints: !!s.constraints,
+          source: s.source,
+        };
+      }),
       { headers: responseHeaders },
     );
   });
@@ -67,6 +73,7 @@ export async function POST(req: NextRequest) {
         ? await parseUserSkillZip(bytes)
         : parseUserSkillMarkdown(bytes.toString('utf8'));
       const skill = await createUserSkill(ownerId, input, { source: 'request' });
+      invalidateUserSkillsCache(ownerId);
       return NextResponse.json(
         {
           id: skill.id,

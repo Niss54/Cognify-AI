@@ -141,10 +141,20 @@ export function isSuspiciousProbePath(pathname: string): boolean {
   return PROBE_PATH_RE.test(pathname);
 }
 
+const READ_CONTROL_PATHS = new Set([
+  '/api/agent/runtime',
+  '/api/agent/skills',
+  '/api/agent/owner-events',
+  '/api/materials/library',
+  '/api/materials/folders',
+]);
+
 export function classifyApiRateLimitTier(pathname: string): RateLimitRule | null {
   if (!pathname.startsWith('/api/')) return null;
   if (EXEMPT_API_PATHS.has(pathname)) return null;
-  if (pathname === '/api/auth/session') return RATE_LIMIT_RULES['general-api'];
+  if (pathname === '/api/auth/session' || READ_CONTROL_PATHS.has(pathname)) {
+    return RATE_LIMIT_RULES['general-api'];
+  }
   if (
     pathname.startsWith('/api/auth/') ||
     pathname.startsWith('/api/access-code/') ||

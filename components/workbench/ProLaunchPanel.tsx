@@ -21,7 +21,13 @@
  *     will this do" better, in the place where it matters.
  */
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, AtSign, Paperclip, Plus, Settings2, Sparkles } from 'lucide-react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { toast } from 'sonner';
 import { useI18n } from '@/lib/hooks/use-i18n';
 import { cn } from '@/lib/utils/cn';
@@ -593,8 +599,61 @@ export function ProLaunchPanel({
             variant === 'workspace' ? 'px-4 pb-3.5' : 'px-3 pb-3',
           )}
         >
-          {/* Three glyphs: a file, a classroom, a skill (ZCode-shaped — the
-              skill pick lands in the box as `/handle` text). */}
+          {/* ChatGPT-style "+" quick-actions menu exposing Skills (/), uploads, courses (@), and AI model setup. */}
+          <DropdownMenu modal={false}>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                data-testid="pro-launch-plus-menu"
+                disabled={submitting}
+                aria-label="Open studio tools"
+                title="Tools, skills, files & AI model"
+                className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-black/10 text-muted-foreground transition hover:bg-black/5 hover:text-foreground disabled:opacity-50 dark:border-white/12 dark:hover:bg-white/10"
+              >
+                <Plus className="size-4" aria-hidden="true" />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent side="top" align="start" sideOffset={8} className="w-56 rounded-2xl p-1.5">
+              <DropdownMenuItem
+                onSelect={openSkillMenu}
+                className="flex cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-medium"
+              >
+                <Sparkles className="size-4 opacity-80" aria-hidden="true" />
+                <span className="flex-1">Choose skill</span>
+                <kbd className="rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">/</kbd>
+              </DropdownMenuItem>
+              {courseOptions.length > 0 || materials.enabled ? (
+                <DropdownMenuItem
+                  onSelect={openMention}
+                  className="flex cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-medium"
+                >
+                  <AtSign className="size-4 opacity-80" aria-hidden="true" />
+                  <span className="flex-1">Reference course or file</span>
+                  <kbd className="rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">@</kbd>
+                </DropdownMenuItem>
+              ) : null}
+              <DropdownMenuItem
+                onSelect={() => {
+                  const fileInput = document.querySelector<HTMLInputElement>(
+                    '[data-testid="pro-launch-attach"] input[type="file"], input[type="file"]',
+                  );
+                  fileInput?.click();
+                }}
+                className="flex cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-medium"
+              >
+                <Paperclip className="size-4 opacity-80" aria-hidden="true" />
+                <span className="flex-1">Upload PDF, PPTX or media</span>
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onSelect={() => window.dispatchEvent(new Event('cognify:open-settings'))}
+                className="flex cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-medium"
+              >
+                <Settings2 className="size-4 opacity-80" aria-hidden="true" />
+                <span className="flex-1">Set up AI model</span>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+          {/* Three glyphs: a file, a classroom, a skill (the skill pick lands in the box as `/handle` text). */}
           <AttachButton
             testId="pro-launch-attach"
             disabled={submitting}
@@ -670,7 +729,7 @@ function ProLaunchSend({
       className={cn(
         'inline-flex size-8 items-center justify-center rounded-lg transition-all duration-200',
         canSend
-          ? 'bg-violet-600 text-white shadow-sm shadow-violet-600/25 hover:opacity-90'
+          ? 'bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-[#171717] dark:hover:bg-neutral-200'
           : 'bg-muted text-muted-foreground/40',
       )}
     >
