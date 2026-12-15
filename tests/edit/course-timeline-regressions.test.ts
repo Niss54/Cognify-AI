@@ -452,7 +452,7 @@ describe('a course coming back from another tab',  () => {
     const back = structuredClone(left);
     ((back[0].content as SlideContent).canvas.elements[0] as { height: number }).height = 92;
     switchTo(STAGE, back);
-    expect([past, future]).toEqual([0, 1]);
+    expect([past(), future()]).toEqual([0, 1]);
   });
   it('dates media gone while it was away from the departure',  () => {
     vi.useFakeTimers({ now: 1_000_000, toFake: ['Date'] });

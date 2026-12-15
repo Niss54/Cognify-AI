@@ -1903,7 +1903,7 @@ describe('standalone HTML ZIP variant', () => {
   });
   it('writes the README in the UI locale, then English, once', () => {
     expect(standaloneZipReadme()).toBe(`﻿${STANDALONE_ZIP_README_EN}\r\n`);
-    expect(standaloneZipReadme(STANDALONE_ZIP_README_EN)).toBe(standaloneZipReadme);
+    expect(standaloneZipReadme(STANDALONE_ZIP_README_EN)).toBe(standaloneZipReadme());
     expect(standaloneZipReadme('先解压')).toBe(`﻿先解压\r\n\r\n${STANDALONE_ZIP_README_EN}\r\n`);
     const en = JSON.parse(
       readFileSync(path.join(process.cwd(), 'lib/i18n/locales/en-US.json'), 'utf8'),

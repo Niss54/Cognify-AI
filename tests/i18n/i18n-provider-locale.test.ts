@@ -79,7 +79,7 @@ afterEach( () => {
 async function waitFor(check:  () => void) {
   for (let i = 0; i < 100; i++) {
     try {
-      return check;
+      return check();
     } catch {
       await act( () => new Promise((resolve) => setTimeout(resolve, 10)));
     }

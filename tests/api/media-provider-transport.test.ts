@@ -115,7 +115,7 @@ describe('media provider routes on the strict transport',  () => {
         prompt: 'a cat',
       });
       expect(res.status).toBe(200);
-      expect(res.json().result.url).toBe('https://cdn.example/x.png');
+      expect(res.json.result.url).toBe('https://cdn.example/x.png');
       expect(provider.lastUrl).toBe('/images/generations');
       expect(provider.lastHeaders!.authorization).toBe('Bearer server-key');
     });
@@ -138,7 +138,7 @@ describe('media provider routes on the strict transport',  () => {
         prompt: 'a cat',
       });
       expect(res.status).toBe(400);
-      expect(res.json().errorCode).toBe('CONTENT_SENSITIVE');
+      expect(res.json.errorCode).toBe('CONTENT_SENSITIVE');
       expect(JSON.stringify(res.json)).not.toContain('internal-secret');
     });
     it('refuses an image provider redirect and never follows it', async  () => {
@@ -179,7 +179,7 @@ describe('media provider routes on the strict transport',  () => {
       const target = await answering(200, '{}');
       const origin = await answering(302, '', { Location: `${target.origin}/models/x` });
       const res = await call(verifyImagePOST, '/api/verify-image-provider', image(origin.origin));
-      expect(res.json().error).toBe('OpenAI Image connectivity error: Redirects are not allowed');
+      expect(res.json.error).toBe('OpenAI Image connectivity error: Redirects are not allowed');
       expect(target.requests).toBe(0);
     });
     it('answers a refused video provider connection with the fixed message', async  () => {

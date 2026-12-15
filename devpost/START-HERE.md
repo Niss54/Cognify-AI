@@ -4,7 +4,7 @@
 
 ## Play the standalone demo
 
-[Watch on YouTube](https://youtu.be/X3y8pVRzeqE), open **site/index.html** in a browser, or watch **Cognify-AI-ConstructEd.mp4**. Captions are burned in; **Cognify-English.srt** is included for accessibility or editing.
+[Watch Motion Lab on YouTube](https://youtu.be/X3y8pVRzeqE) ([Watch Full Studio Primary Demo](https://youtu.be/FqiE2mQkjD0)), open **site/index.html** in a browser, or watch **Cognify-AI-ConstructEd.mp4**. Captions are burned in; **Cognify-English.srt** is included for accessibility or editing.
 
 For a quick run, pick **Atlas**, choose **The line is higher.**, then predict **Pip**. Play to `12 s` and advance **+1 s**. Pick **Tank A** and enter `3` and `1`. Review the evidence and open **Plan follow-up in Cognify**.
 

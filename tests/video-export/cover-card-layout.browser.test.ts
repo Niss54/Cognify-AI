@@ -940,7 +940,7 @@ describe('Quiz/PBL cover cards in a real browser',  () => {
             await page.goto(HARNESS_URL, { waitUntil: 'load' });
             const measured = await page.evaluate(
               async ({ source: measureSource, input }) => {
-                const measure = (0, eval)(`(${measureSource()})`) as (
+                const measure = (0, eval)(`(${measureSource})`) as (
                   value: typeof input,
                 ) => Promise<{ contentHeightPx: number; viewportHeightPx: number } | null>;
                 const first = await measure(input);
@@ -1127,7 +1127,7 @@ describe('Quiz/PBL cover cards in a real browser',  () => {
       await page.goto(HARNESS_URL, { waitUntil: 'load' });
       const result = await page.evaluate(
         async ({ source, input, blocked }) => {
-          const measure = (0, eval)(`(${source()})`) as (
+          const measure = (0, eval)(`(${source})`) as (
             value: typeof input,
             timeoutMs?: number,
           ) => Promise<unknown>;
@@ -1196,7 +1196,7 @@ describe('Quiz/PBL cover cards in a real browser',  () => {
       await page.goto(HARNESS_URL, { waitUntil: 'load' });
       const result = await page.evaluate(
         async ({ source, input, outcome }) => {
-          const measure = (0, eval)(`(${source()})`) as (
+          const measure = (0, eval)(`(${source})`) as (
             value: typeof input,
             timeoutMs?: number,
           ) => Promise<unknown>;
@@ -1260,7 +1260,7 @@ describe('Quiz/PBL cover cards in a real browser',  () => {
       expect(surface.requiredFontLoads.at(-1)).toEqual({ family, text: character });
       const result = await page.evaluate(
         async ({ source, input }) => {
-          const measure = (0, eval)(`(${source()})`) as (value: typeof input) => Promise<unknown>;
+          const measure = (0, eval)(`(${source})`) as (value: typeof input) => Promise<unknown>;
           const value = await measure(input);
           return {
             value,
@@ -1295,7 +1295,7 @@ describe('Quiz/PBL cover cards in a real browser',  () => {
     const measured = await page.evaluate(
       async ({ source, input }) => {
         try {
-          const measure = (0, eval)(`(${source()})`) as (value: typeof input) => Promise<{
+          const measure = (0, eval)(`(${source})`) as (value: typeof input) => Promise<{
             contentHeightPx: number;
             viewportHeightPx: number;
             frameHeightPx: number;

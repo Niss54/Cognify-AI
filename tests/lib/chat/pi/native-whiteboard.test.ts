@@ -2180,7 +2180,7 @@ describe('Host-tracked board version',  () => {
           { committedSeq: seed + 2, replayed: false },
         ]);
         expect(results.some((result) => 'isError' in result)).toBe(false);
-        expect(teacherChild.observation().lastSeq).toBe(seed + 2);
+        expect(teacherChild.observation.lastSeq).toBe(seed + 2);
         await expect(records()).resolves.toHaveLength(seed + 3);
       } finally {
         vi.unstubAllGlobals();
@@ -2241,7 +2241,7 @@ describe('Host-tracked board version',  () => {
       await expect(teacherChild.tool('wb_draw_text').execute('a', args)).resolves.toMatchObject({
         details: { committedSeq: 0, lastSeq: 1, replayed: true },
       });
-      expect(teacherChild.observation().lastSeq).toBe(0);
+      expect(teacherChild.observation.lastSeq).toBe(0);
       await expect(
         teacherChild.tool('wb_draw_text').execute('b', { content: 'B', x: 0, y: 160 }),
       ).resolves.toMatchObject({ isError: true, details: { code: 'STALE_STATE' } });

@@ -1,6 +1,6 @@
 # Cognify AI | इंटरैक्टिव क्लासरूम
 
-**ConstructEd 2026** · [तीन-मिनट का स्टूडियो डेमो](devpost/studio/Cognify-AI-Studio.mp4) · [जज गाइड](devpost/studio/START-HERE.md) · [इंटरैक्टिव रेस](devpost/studio/Rover-Race.html) · [Motion Lab](devpost/site/index.html)
+**ConstructEd 2026** · [Live App](https://cognifier.in/) · [YouTube डेमो (Studio)](https://youtu.be/FqiE2mQkjD0) · [Motion Lab वीडियो](https://youtu.be/X3y8pVRzeqE) · [स्थानीय MP4](devpost/studio/Cognify-AI-Studio.mp4) · [जज गाइड](devpost/studio/START-HERE.md) · [इंटरैक्टिव रेस](devpost/studio/Rover-Race.html) · [Motion Lab](devpost/studio/Motion-Lab.html)
 
 Cognify AI खोलें और [पाँच-दृश्य वाला क्लासरूम](devpost/studio/Rover-Classroom.zip) लोड करने के लिए **Import Classroom** चुनें। एक अनुमान (prediction) से शुरुआत करें, प्रयोग को दोबारा चलाएँ, साक्ष्यों की तुलना करें और वॉटर टैंक क्विज़ आज़माएँ। [स्लाइड डेक](devpost/studio/Rover-Lesson.pptx) में इंटरैक्टिव गतिविधियों के लिए प्लेसहोल्डर दिए गए हैं।
 

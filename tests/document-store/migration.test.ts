@@ -401,13 +401,13 @@ describe('legacy document migration',  () => {
     expect(await kv.get('document-migration:stage-1', 'device')).not.toBeNull();
   });
   test('fails loud when post-write verification differs', async  () => {
-    const realStore = store;
+    const realStore = store();
     let loads = 0;
     const corruptingStore = new Proxy(realStore, {
       get(target, property) {
         if (property === 'loadDocument') {
           return async (stageId: string): Promise<AppDocument | null> => {
-            const loaded = (await target().loadDocument(stageId)) as AppDocument | null;
+            const loaded = (await target.loadDocument(stageId)) as AppDocument | null;
             loads += 1;
             return loads > 1 && loaded
               ? { ...loaded, scenes: loaded.scenes.map((scene) => ({ ...scene, order: 99 })) }
@@ -417,7 +417,7 @@ describe('legacy document migration',  () => {
         const value = Reflect.get(target, property, target) as unknown;
         return typeof value === 'function' ? value.bind(target) : value;
       },
-    })() as DocumentStore<AppScene>;
+    }) as DocumentStore<AppScene>;
     await expect(
       accessDocument('stage-1', {
         store: corruptingStore,

@@ -443,7 +443,7 @@ describe('server-backed media retry',  () => {
     it('keeps the bytes it refused, so nothing has to be generated twice', async  () => {
       serveImage();
       noteStageGenerationOwnership(stageId, 'owner');
-      mocks.putAsset.mockRejectedValue(quotaRefusal);
+      mocks.putAsset.mockRejectedValue(quotaRefusal());
       await runImageGeneration();
       const failed = useMediaGenerationStore.getState().tasks[imageRef];
       expect(failed?.status).toBe('failed');
@@ -475,7 +475,7 @@ describe('server-backed media retry',  () => {
         createdAt: 0,
       };
       mocks.mediaGet.mockResolvedValue(cached);
-      mocks.putAsset.mockRejectedValue(quotaRefusal);
+      mocks.putAsset.mockRejectedValue(quotaRefusal());
       await runImageGeneration();
       expect(providerCallCount()).toBe(0);
       const [record] = mocks.mediaPut.mock.calls.at(-1) as [Record<string, unknown>];
@@ -487,7 +487,7 @@ describe('server-backed media retry',  () => {
     it('converges for free on an explicit retry once the ceiling is raised', async  () => {
       serveImage();
       noteStageGenerationOwnership(stageId, 'owner');
-      mocks.putAsset.mockRejectedValue(quotaRefusal);
+      mocks.putAsset.mockRejectedValue(quotaRefusal());
       await runImageGeneration();
       expect(providerCallCount()).toBe(1);
       // The refused row is what the retry reads back.
@@ -521,7 +521,7 @@ describe('server-backed media retry',  () => {
         rows.delete(id);
       });
       const rowKey = `${stageId}:${imageRef}`;
-      mocks.putAsset.mockRejectedValue(quotaRefusal);
+      mocks.putAsset.mockRejectedValue(quotaRefusal());
       await runImageGeneration();
       expect(providerCallCount()).toBe(1);
       await expect((rows.get(rowKey)?.blob as Blob).text()).resolves.toBe('server-image');
@@ -581,7 +581,7 @@ describe('server-backed media retry',  () => {
       noteStageGenerationOwnership(stageId, 'owner');
       const rows = modelLocalMediaTable();
       const rowKey = `${stageId}:${imageRef}`;
-      mocks.putAsset.mockRejectedValue(quotaRefusal);
+      mocks.putAsset.mockRejectedValue(quotaRefusal());
       await runImageGeneration();
       await expect((rows.get(rowKey)?.blob as Blob).text()).resolves.toBe('server-image');
       // The author leaves the course while the retry's upload is in the air,
@@ -610,7 +610,7 @@ describe('server-backed media retry',  () => {
       serveImage();
       noteStageGenerationOwnership(stageId, 'owner');
       modelLocalMediaTable();
-      mocks.putAsset.mockRejectedValue(quotaRefusal);
+      mocks.putAsset.mockRejectedValue(quotaRefusal());
       await runImageGeneration();
       expect(providerCallCount()).toBe(1);
       mocks.putAsset.mockReset().mockResolvedValue('ast_after_raise');
@@ -632,7 +632,7 @@ describe('server-backed media retry',  () => {
       noteStageGenerationOwnership(stageId, 'owner');
       modelLocalMediaTable();
       restoreFailedTask(imageRef);
-      mocks.putAsset.mockRejectedValue(quotaRefusal);
+      mocks.putAsset.mockRejectedValue(quotaRefusal());
       await retryMediaTask(imageRef);
       // Exactly one: the retry is allowed to ask, once, at the author's
       // request.
@@ -656,7 +656,7 @@ describe('server-backed media retry',  () => {
       noteStageGenerationOwnership(stageId, 'owner');
       const rows = modelLocalMediaTable();
       const rowKey = `${stageId}:${imageRef}`;
-      mocks.putAsset.mockRejectedValue(quotaRefusal);
+      mocks.putAsset.mockRejectedValue(quotaRefusal());
       await runImageGeneration();
       await expect((rows.get(rowKey)?.blob as Blob).text()).resolves.toBe('server-image');
       // The ceiling was raised, the upload failed for its own reasons, and this
@@ -679,7 +679,7 @@ describe('server-backed media retry',  () => {
       noteStageGenerationOwnership(stageId, 'owner');
       const rows = modelLocalMediaTable();
       const rowKey = `${stageId}:${imageRef}`;
-      mocks.putAsset.mockRejectedValue(quotaRefusal);
+      mocks.putAsset.mockRejectedValue(quotaRefusal());
       await runImageGeneration();
       mocks.putAsset
         .mockReset()

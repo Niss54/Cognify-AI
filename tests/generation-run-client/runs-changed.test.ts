@@ -21,7 +21,7 @@ describe('runs changed in another tab',  () => {
   });
   it('stops reaching it once unsubscribed', async  () => {
     const onChange = vi.fn();
-    subscribeRunsChanged(onChange);
+    subscribeRunsChanged(onChange)();
     const witness = vi.fn();
     unsubscribers.push(subscribeRunsChanged(witness));
     announceRunsChanged();

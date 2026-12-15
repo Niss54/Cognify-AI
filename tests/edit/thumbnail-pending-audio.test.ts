@@ -10,7 +10,7 @@ import type { Scene } from '@/lib/types/stage';
 import { setModelSettingsViewForTests } from '../helpers/model-settings-view';
 const { updateScene } = vi.hoisted( () => ({ updateScene: vi.fn() }));
 vi.mock('@/lib/edit/course-edit',  () => ({
-  commitCourseEdit: (_options: unknown, apply:  () => void) => apply,
+  commitCourseEdit: (_options: unknown, apply: () => void) => apply(),
 }));
 vi.mock('@/components/stage/scene-thumbnail-content',  () => ({
   SceneThumbnailContent:  () => null,

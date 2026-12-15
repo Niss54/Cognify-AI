@@ -37,7 +37,7 @@ describe('agent shape write validation',  () => {
         }),
       ).toThrow();
       expect(history.past).toEqual([]);
-      expect(history.present).toEqual(content);
+      expect(history.present).toEqual(content());
     },
   );
   it('permits removing unrelated style properties from historical bad shapes',  () => {

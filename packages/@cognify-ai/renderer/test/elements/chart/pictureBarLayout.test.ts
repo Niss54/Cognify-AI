@@ -14,8 +14,8 @@ interface Layout {
   height: number;
 }
 interface ModelAccess {
-  getModel: {
-    getSeriesByIndex(index: number): { getData: { getItemLayout(index: number): Layout } };
+  getModel(): {
+    getSeriesByIndex(index: number): { getData(): { getItemLayout(index: number): Layout } };
   };
 }
 function render(input: ChartOptionPayload) {

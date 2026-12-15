@@ -1,6 +1,6 @@
 # Cognify AI | Classe Interactive
 
-**ConstructEd 2026** · [Démo studio de 3 min](devpost/studio/Cognify-AI-Studio.mp4) · [Guide du jury](devpost/studio/START-HERE.md) · [Course interactive](devpost/studio/Rover-Race.html) · [Motion Lab](devpost/site/index.html)
+**ConstructEd 2026** · [App en ligne](https://cognifier.in/) · [Démo YouTube (Studio)](https://youtu.be/FqiE2mQkjD0) · [Vidéo Motion Lab](https://youtu.be/X3y8pVRzeqE) · [MP4 local](devpost/studio/Cognify-AI-Studio.mp4) · [Guide du jury](devpost/studio/START-HERE.md) · [Course interactive](devpost/studio/Rover-Race.html) · [Motion Lab](devpost/studio/Motion-Lab.html)
 
 Ouvrez Cognify AI et sélectionnez **Import Classroom** pour charger [la classe en cinq scènes](devpost/studio/Rover-Classroom.zip). Commencez par une prédiction, rejouez l'expérience, comparez les preuves et essayez le quiz du réservoir d'eau.
 

@@ -85,33 +85,33 @@ afterEach( () => {
   vi.unstubAllGlobals();
 });
 describe('speech consumers follow the current locale', () => {
-  it('starts browser ASR in the new locale after switching the UI', async  () => {
-    const hook = mountHook( () => useBrowserASR);
-    act( () => hook.current().startListening);
+  it('starts browser ASR in the new locale after switching the UI', async () => {
+    const hook = mountHook(() => useBrowserASR());
+    act(() => hook.current.startListening());
     expect(recognitions.at(-1)?.lang).toBe('de-DE');
-    act( () => hook.current().stopListening);
+    act(() => hook.current.stopListening());
     ui.locale = 'zh-TW';
     hook.rerender();
-    act( () => hook.current().startListening);
+    act(() => hook.current.startListening());
     expect(recognitions.at(-1)?.lang).toBe('zh-TW');
-    act( () => hook.current().stopListening);
-    await act(async  () => {
+    act(() => hook.current.stopListening());
+    await act(async () => {
       useSettingsStore.getState().setASRLanguage('zh-CN');
     });
-    act( () => hook.current().startListening);
+    act(() => hook.current.startListening());
     expect(recognitions.at(-1)?.lang).toBe('zh-CN');
   });
-  it('uses the same runtime language for the classroom recorder', async  () => {
+  it('uses the same runtime language for the classroom recorder', async () => {
     modelSettingsClient.adopt(modelSettingsViewFor({ asr: { registryId: 'browser-native' } }));
-    const hook = mountHook( () => useAudioRecorder);
-    await act(async  () => hook.current().startRecording);
+    const hook = mountHook(() => useAudioRecorder());
+    await act(async () => hook.current.startRecording());
     expect(recognitions.at(-1)?.lang).toBe('de-DE');
-    act( () => hook.current().stopRecording);
+    act(() => hook.current.stopRecording());
     ui.locale = 'zh-TW';
     hook.rerender();
-    await act(async  () => hook.current().startRecording);
+    await act(async () => hook.current.startRecording());
     expect(recognitions.at(-1)?.lang).toBe('zh-TW');
-    act( () => hook.current().stopRecording);
+    act(() => hook.current.stopRecording());
   });
   it.each([
     { asrLanguage: '', expected: 'auto' },
@@ -141,21 +141,21 @@ describe('speech consumers follow the current locale', () => {
           stop (){}
         },
       );
-      const hook = mountHook( () => useAudioRecorder);
-      await act(async  () => hook.current().startRecording);
+      const hook = mountHook(() => useAudioRecorder());
+      await act(async () => hook.current.startRecording());
       ui.locale = 'zh-TW';
-      await act(async  () => {
+      await act(async () => {
         useSettingsStore.setState({ asrLanguage });
       });
       hook.rerender();
       recorders[0].ondataavailable?.({ data: new Blob(['audio'], { type: 'audio/webm' }) });
-      await act(async  () => recorders[0].onstop?.());
+      await act(async () => recorders[0].onstop?.());
       expect(
         (fetchMock.mock.calls[0] as unknown as [string, { body: FormData }])[1].body.get(
           'language',
         ),
       ).toBe(expected);
-      act( () => hook.current().stopRecording);
+      act(() => hook.current.stopRecording());
     },
   );
   it.each([
@@ -244,21 +244,21 @@ describe('speech consumers follow the current locale', () => {
         (utterance.onend as () => void)?.();
       },
     });
-    const hook = mountHook( () => useTTSPreview);
+    const hook = mountHook(() => useTTSPreview());
     const options = {
       text: 'Guten Morgen',
       providerId: 'browser-native-tts',
       voice: 'default',
       speed: 1,
     };
-    await act(async  () => hook.current().startPreview(options));
+    await act(async () => hook.current.startPreview(options));
     expect(utterances.at(-1)?.lang).toBe('de-DE');
     ui.locale = 'zh-TW';
     hook.rerender();
     const chineseOptions = { ...options, text: '你好，這是一段測試語音。' };
-    await act(async  () => hook.current().startPreview(chineseOptions));
+    await act(async () => hook.current.startPreview(chineseOptions));
     expect(utterances.at(-1)?.lang).toBe('zh-TW');
-    await act(async  () => hook.current().startPreview({ ...chineseOptions, voice: 'english' }));
+    await act(async () => hook.current.startPreview({ ...chineseOptions, voice: 'english' }));
     expect(utterances.at(-1)?.lang).toBe('en-GB');
   });
   it('uses the current locale for queued browser discussion speech and preserves explicit voices', async  () => {

@@ -319,7 +319,7 @@ export function useAudioRecorder(options: UseAudioRecorderOptions = {}) {
             }
           };
           speechRecognitionRef.current = recognition;
-          recognition.start;
+          recognition.start();
           return;
         }
       }

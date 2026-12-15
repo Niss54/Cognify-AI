@@ -1387,7 +1387,7 @@ describe('parseFontSrcEntry',  () => {
   it.each([
     ['format("woff2",)', ['woff2', ',']],
     ['format(,woff2)', [',', 'woff2']],
-    ['format', []],
+    ['format()', []],
     ['format(,)', [',']],
     ['format("woff2" / woff2)', ['woff2', '/', 'woff2']],
     ['format(var(--f))', ['']],

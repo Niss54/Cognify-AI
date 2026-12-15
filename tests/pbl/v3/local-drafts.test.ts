@@ -429,8 +429,8 @@ describe('study-scoped local drafts',  () => {
     await mount(createElement(Editor, { value: view(id) }));
     await act(async  () => editor.edit('Submitted source'));
     let pending!: Promise<void>;
-    await act(async  () => {
-      pending = editor.save()();
+    await act(async () => {
+      pending = editor.save();
     });
     await act(async  () => editor.edit('Newer retained source'));
     await act(async  () =>
@@ -473,8 +473,8 @@ describe('study-scoped local drafts',  () => {
     await mount(createElement(Editor, { value: view(id) }));
     await act(async  () => editor.edit('Submitted source'));
     let pending!: Promise<void>;
-    await act(async  () => {
-      pending = editor.save()();
+    await act(async () => {
+      pending = editor.save();
     });
     await leave();
     await mount(createElement(Editor, { value: view(id) }));

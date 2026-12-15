@@ -190,7 +190,36 @@ describe('ChatGPT plan requests',  () => {
       ]),
     );
   });
-  it('requires only the selected tool within the application namespace', async  () => {
+  it('requires only the selected tool within the application namespace', async () => {
+    const call = {
+      type: 'function_call',
+      id: 'fc_req_1',
+      name: 'make_slide',
+      namespace: 'cognify-ai',
+      call_id: 'call_req_1',
+      arguments: '{"title":"Intro"}',
+    };
+    answer = () =>
+      sse([
+        created,
+        {
+          type: 'response.output_item.added',
+          output_index: 0,
+          item: { ...call, arguments: '' },
+        },
+        {
+          type: 'response.function_call_arguments.delta',
+          output_index: 0,
+          item_id: 'fc_req_1',
+          delta: call.arguments,
+        },
+        {
+          type: 'response.output_item.done',
+          output_index: 0,
+          item: { ...call, status: 'completed' },
+        },
+        { type: 'response.completed', response: { usage } },
+      ]);
     await generateText({
       model: chatGPTPlanLanguageModel('plan-model'),
       prompt: 'Make a slide.',
@@ -670,6 +699,7 @@ describe('ChatGPT plan models',  () => {
       });
       expect(JSON.stringify(body)).not.toContain('private upstream text');
     },
+    15_000,
   );
   it.each(['verify', 'probe'] as const)(
     'asks for ChatGPT sign-in when %s discovers an expired account',

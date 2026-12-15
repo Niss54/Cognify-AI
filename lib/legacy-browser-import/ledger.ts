@@ -170,7 +170,7 @@ export function loadLedger(storage: Storage): ImportLedger | undefined {
 export function ensureLedger(storage: Storage): ImportLedger {
   const existing = loadLedger(storage);
   if (existing) return existing;
-  storage.setItem(LEDGER_KEY, JSON.stringify(newLedger));
+  storage.setItem(LEDGER_KEY, JSON.stringify(newLedger()));
   const settled = loadLedger(storage);
   if (!settled) throw new Error('The import ledger could not be stored');
   return settled;

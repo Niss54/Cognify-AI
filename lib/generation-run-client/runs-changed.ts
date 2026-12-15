@@ -20,6 +20,6 @@ export function announceRunsChanged(): void {
 export function subscribeRunsChanged(onChange:  () => void):  () => void {
   if (typeof BroadcastChannel === 'undefined') return  () => {};
   const channel = new BroadcastChannel(CHANNEL);
-  channel.onmessage =  () => onChange;
+  channel.onmessage = () => onChange();
   return  () => channel.close();
 }

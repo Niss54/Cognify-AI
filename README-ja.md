@@ -1,6 +1,6 @@
 # Cognify AI | インタラクティブ・クラスルーム
 
-**ConstructEd 2026** · [3分間スタジオデモ](devpost/studio/Cognify-AI-Studio.mp4) · [審査員ガイド](devpost/studio/START-HERE.md) · [インタラクティブレース](devpost/studio/Rover-Race.html) · [Motion Lab](devpost/site/index.html)
+**ConstructEd 2026** · [ライブアプリ](https://cognifier.in/) · [YouTubeデモ (Studio)](https://youtu.be/FqiE2mQkjD0) · [Motion Lab動画](https://youtu.be/X3y8pVRzeqE) · [ローカルMP4](devpost/studio/Cognify-AI-Studio.mp4) · [審査員ガイド](devpost/studio/START-HERE.md) · [インタラクティブレース](devpost/studio/Rover-Race.html) · [Motion Lab](devpost/studio/Motion-Lab.html)
 
 Cognify AI を開き、**Import Classroom** から [5シーンのクラスルーム](devpost/studio/Rover-Classroom.zip) を読み込んでください。予測から始め、実験をリプレイし、根拠を比較して水槽クイズに挑戦できます。
 

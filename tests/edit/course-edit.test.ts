@@ -262,8 +262,8 @@ describe('undo and redo across the course',  () => {
     const removedAt = Date.now();
     commitCourseEdit({},  () => useStageStore.getState().deleteScene('p1'));
     expect(steps()).toBe(1);
-    expect(sweepExpiredCourseSteps(() => removedAt + ASSET_RETENTION_MS - 60_000)).toBe(0);
-    expect(sweepExpiredCourseSteps(() => removedAt + ASSET_RETENTION_MS + 60_000)).toBe(1);
+    expect(sweepExpiredCourseSteps(removedAt + ASSET_RETENTION_MS - 60_000)).toBe(0);
+    expect(sweepExpiredCourseSteps(removedAt + ASSET_RETENTION_MS + 60_000)).toBe(1);
     expect(steps()).toBe(0);
   });
 });

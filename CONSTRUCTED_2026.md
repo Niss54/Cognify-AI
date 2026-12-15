@@ -1,7 +1,7 @@
 # Cognify AI | ConstructEd 2026 Submission Guide
 
 > **Primary Entry:** **Cognify AI (Full Studio featuring Motion Lab)** — complete judge package in [devpost/studio/](devpost/studio/START-HERE.md).
-> **Quick Links:** [Live AI Classroom](https://cognifier.in/) · [Motion Lab (no sign-in)](https://cognifier.in/motion/index.html) · [GitHub Repo](https://github.com/Niss54/Cognify-AI) · [Devpost Write-up](devpost/studio/DEVPOST.md) · [Demo Video (YouTube)](https://youtu.be/X3y8pVRzeqE) · [Local MP4](devpost/studio/Cognify-AI-Studio.mp4) · [Proposed Pilot](devpost/PILOT.md)
+> **Quick Links:** [Live AI Classroom](https://cognifier.in/) · [Motion Lab (no sign-in)](https://cognifier.in/motion/index.html) · [GitHub Repo](https://github.com/Niss54/Cognify-AI) · [Devpost Write-up](devpost/studio/DEVPOST.md) · [Studio Demo (YouTube)](https://youtu.be/FqiE2mQkjD0) · [Motion Lab Video (YouTube)](https://youtu.be/X3y8pVRzeqE) · [Local MP4](devpost/studio/Cognify-AI-Studio.mp4) · [Proposed Pilot](devpost/PILOT.md)
 
 ---
 
@@ -75,7 +75,7 @@ Generative AI and AI coding assistants were used during development to assist wi
 
 ### Before Clicking Submit on Devpost
 - [ ] Primary package chosen: **Cognify AI (Full Studio featuring Motion Lab)** from `devpost/studio/`.
-- [x] Demo video uploaded to YouTube: https://youtu.be/X3y8pVRzeqE (local MP4: [devpost/studio/Cognify-AI-Studio.mp4](devpost/studio/Cognify-AI-Studio.mp4)). Verify playback while signed out before submitting.
+- [x] Primary Studio demo video uploaded to YouTube: https://youtu.be/FqiE2mQkjD0 (local MP4: [devpost/studio/Cognify-AI-Studio.mp4](devpost/studio/Cognify-AI-Studio.mp4)). Motion Lab companion video: https://youtu.be/X3y8pVRzeqE (local MP4: [devpost/Cognify-AI-ConstructEd.mp4](devpost/Cognify-AI-ConstructEd.mp4)). Verify playback while signed out before submitting.
 - [ ] Paste write-up + AI disclosure from [devpost/studio/DEVPOST.md](devpost/studio/DEVPOST.md).
 - [ ] Upload [devpost/studio/Cover.png](devpost/studio/Cover.png) and `devpost/studio/gallery/01-preset.png`–`08-pptx.png`.
 - [ ] Confirm GitHub URL (`https://github.com/Niss54/Cognify-AI`) and live URL (`https://cognifier.in/` + `https://cognifier.in/motion/index.html`) work in an incognito window.
