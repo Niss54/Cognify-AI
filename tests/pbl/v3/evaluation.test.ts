@@ -30,7 +30,7 @@ it('tests verified source bytes in a private working directory and rejects stale
         argv: [
           'python3',
           '-c',
-          "from pathlib import Path; p=Path('source.txt'); print(p.read_text('utf-8-sig').strip); p.write_text('changed by test')",
+          "from pathlib import Path; p=Path('source.txt'); print(p.read_text('utf-8-sig').strip()); p.write_text('changed by test')",
         ],
         stdout: 'reviewed\n',
       },

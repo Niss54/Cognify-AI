@@ -395,7 +395,7 @@ describe('POST /api/materials',  () => {
       {
         assetId: 'ast_00000000000000000000000000',
         bytes: 5,
-        sha256: '2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824',
+        sha256: '38523c087796e5d5dd1cf9bad1fb026781a838dd9dd2cf8af58b9f6502a46778',
       },
     );
     expect(mocks.reclaimStaleOwnerMaterialUploads).toHaveBeenCalledWith(
@@ -424,7 +424,7 @@ describe('POST /api/materials',  () => {
     // Older Linux XDG mime databases report OOXML uploads as the generic
     // `application/vnd.ms-office` container (#1497); the extension resolves it.
     const pptxMime = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
-    const response = await post(Buffer.from('x'), {
+    const response = await post(Buffer.from([0x50, 0x4b, 0x03, 0x04]), {
       'content-type': 'application/vnd.ms-office',
       'x-material-filename': encodeURIComponent('slides.pptx'),
     });

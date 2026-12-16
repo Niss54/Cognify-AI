@@ -35,13 +35,13 @@ it('checks the final UTF-8 shell command, preserving accepted quoted arguments',
   );
 });
 it('recompiles edited Java sources and drops classes for removed sources', (ctx) => {
-  if (onWindows) return ctx.skip;
+  if (onWindows) return ctx.skip();
   const root = mkdtempSync(join(tmpdir(), 'pbl-java-launch-'));
   try {
     mkdirSync(join(root, 'src/demo'), { recursive: true });
     writeFileSync(
       join(root, 'src/demo/Helper.java'),
-      'package demo; class Helper { static String value { return "current-source"; } }',
+      'package demo; class Helper { static String value() { return "current-source"; } }',
     );
     writeFileSync(join(root, 'src/demo/Added.java'), 'package demo; class Added {}');
     writeFileSync(
@@ -52,7 +52,7 @@ public class Main {
     String additionalClass;
     try { Class.forName("demo.Added"); additionalClass = "present"; }
     catch (ClassNotFoundException expected) { additionalClass = "absent"; }
-    System.out.print(Helper.value + ":" + args[0] + ":" + additionalClass);
+    System.out.print(Helper.value() + ":" + args[0] + ":" + additionalClass);
   }
 }`,
     );
@@ -68,7 +68,7 @@ public class Main {
     expect(run([...sources, 'src/demo/Added.java'])).toBe('current-source:hello:present');
     writeFileSync(
       join(root, 'src/demo/Helper.java'),
-      'package demo; class Helper { static String value { return "updated"; } }',
+      'package demo; class Helper { static String value() { return "updated"; } }',
     );
     rmSync(join(root, 'src/demo/Added.java'));
     expect(run(sources)).toBe('updated:hello:absent');
