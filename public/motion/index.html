@@ -3,13 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f6fb">
+<meta name="description" content="Interactive distance-time reasoning lab that separates height-reading from slope-reading misconceptions. Runs offline with no login or AI credits.">
+<meta name="theme-color" content="#212121">
+<link rel="icon" type="image/png" href="/cognify-ai-mark.png">
 <title>Cognify AI · Motion Lab</title>
+<script>(function(){try{var s=localStorage.getItem('cognify-motion-theme')||localStorage.getItem('theme');var t=(s==='light'||s==='dark')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#212121':'#f7f7f8');}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
 <link rel="stylesheet" href="motion.css">
 <script defer src="engine.js"></script><script defer src="motion.js"></script>
 </head>
 <body>
-<header><div class="wrap"><div class="brand"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="12" fill="#5546e8"/><path d="M10 26L17 18L22 22L31 12M25 12H31V18" stroke="white" fill="none" stroke-width="3" stroke-linejoin="round"/></svg>Cognify <em>AI</em><small>Motion Lab</small></div><nav><button id="teacher">Teacher guide</button><button id="restart">Restart</button></nav></div></header>
+<header><div class="wrap"><div class="brand"><img class="brand-mark" src="/cognify-ai-mark.png" width="32" height="32" alt="">Cognify <em>AI</em><small>Motion Lab</small></div><nav><a id="studio-link" href="/">← Studio</a><button id="theme-toggle" type="button" aria-label="Toggle color theme">Light</button><button id="teacher" type="button" aria-label="Teacher guide"><span class="guide-prefix">Teacher </span>Guide</button><button id="restart" type="button">Restart</button></nav></div></header>
 <main class="wrap"><ol id="steps" aria-label="Lesson progress"></ol><section id="view"></section></main>
 <footer class="wrap"><span>COGNIFY &nbsp; / &nbsp; PHYSICS &nbsp; 01</span><span>Private by default · No account required</span></footer>
 <dialog id="guide"><form method="dialog"><h2>What does the graph tell you?</h2><p>Ask the learner to point to height, then to the change in height over one second. Listen for the difference between metres and metres per second.</p><p>Switch the head start. Keep both speeds fixed. Ask for a prediction before showing the motion.</p><p>Use the tank problem to test transfer. Ask the learner to justify a new graph tomorrow. A single attempt is only a clue.</p><p>Answers live in this tab. No names, tracking or model calls. The optional classroom link shares only a preset teaching goal.</p><button class="primary">Close guide</button></form></dialog>

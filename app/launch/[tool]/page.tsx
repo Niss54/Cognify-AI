@@ -20,7 +20,7 @@ export default async function MobileLaunch({ params, searchParams }: {
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-4 px-6">
       <h1 className="text-2xl font-semibold">{tool === 'pbl' ? 'Project studio' : 'Sandbox lab'} is unavailable</h1>
       <p>This server has the lab turned off. You can create a classroom here or open the offline labs in the app.</p>
-      <Link href="/" className="rounded-xl bg-violet-700 p-3 text-center text-white">Open classroom studio</Link>
+      <Link href="/" className="rounded-xl bg-neutral-900 p-3 text-center font-medium text-white dark:bg-white dark:text-[#171717]">Open classroom studio</Link>
     </main>
   );
 }

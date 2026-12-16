@@ -12,10 +12,14 @@ import {
 import {
   BookOpen,
   Check,
+  Compass,
+  FlaskConical,
   GraduationCap,
+  Library,
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
+  SquarePlus,
   UserRound,
   Users,
 } from 'lucide-react';
@@ -285,6 +289,27 @@ export function CognifyHostShellProvider({ children }: { readonly children: Reac
           onSelect: () => setProfileOpen(true),
         },
       ],
+      navItems: [
+        {
+          id: 'motion-lab',
+          label: 'Motion Lab',
+          icon: FlaskConical,
+          href: '/motion/index.html',
+          tag: 'Lab',
+        },
+        {
+          id: 'quick-create',
+          label: 'Quick Create',
+          icon: SquarePlus,
+          href: '/workbench/new',
+        },
+        {
+          id: 'all-pages',
+          label: 'Labs & Pages',
+          icon: Compass,
+          render: () => <LabsDirectoryView />,
+        },
+      ],
     };
   }, [session, nickname, roleText, avatar, focusTopic, openAuthModal, signOut]);
 
@@ -494,6 +519,115 @@ function PersonalizationModal({
         </div>
       </DialogContent>
     </Dialog>
+  );
+}
+
+function LabsDirectoryView() {
+  const cards: ReadonlyArray<{
+    readonly title: string;
+    readonly desc: string;
+    readonly href: string;
+    readonly badge: string;
+    readonly icon: typeof FlaskConical;
+  }> = [
+    {
+      title: 'Motion Lab',
+      desc: 'Zero-login distance-time reasoning diagnostic with dual Light/Dark mode and offline support.',
+      href: '/motion/index.html',
+      badge: 'Live · No credits',
+      icon: FlaskConical,
+    },
+    {
+      title: 'My courses',
+      desc: 'Browse generated and imported classrooms, organize folders, and import classroom archives.',
+      href: '/workspace?view=courses',
+      badge: 'Studio',
+      icon: BookOpen,
+    },
+    {
+      title: 'Knowledge base',
+      desc: 'Upload PDFs, PPTX decks, docs, audio, and video materials (with security scanning).',
+      href: '/workspace?view=library',
+      badge: 'Studio',
+      icon: Library,
+    },
+    {
+      title: 'Quick Create Classroom',
+      desc: 'Direct classic launcher for starting a new topic or uploading a handout.',
+      href: '/workbench/new',
+      badge: 'Launcher',
+      icon: SquarePlus,
+    },
+    {
+      title: 'Project Studio (PBL)',
+      desc: 'Guided Python & Java project-based learning workspace (when enabled on this server).',
+      href: '/launch/pbl',
+      badge: 'Flag-gated',
+      icon: Sparkles,
+    },
+    {
+      title: 'Sandbox Lab',
+      desc: 'Interactive sandbox developer lab environment (when enabled on this server).',
+      href: '/launch/sandbox',
+      badge: 'Flag-gated',
+      icon: Compass,
+    },
+    {
+      title: 'Account & Sign in',
+      desc: 'Full-screen sign-in, sign-up, password reset, Google, GitHub, and Email OTP.',
+      href: '/login',
+      badge: 'Auth',
+      icon: ShieldCheck,
+    },
+    {
+      title: 'Privacy & Terms',
+      desc: 'Platform privacy policy, terms of use, and offline fallback page.',
+      href: '/privacy',
+      badge: 'Info',
+      icon: Users,
+    },
+  ];
+  return (
+    <main
+      data-testid="labs-directory-view"
+      className="mx-auto w-full max-w-[960px] flex-1 overflow-y-auto px-5 py-8 sm:px-8"
+    >
+      <div className="mb-6">
+        <h1 className="text-2xl font-semibold tracking-tight">Labs &amp; Pages</h1>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Direct shortcuts to every Cognify AI screen, lab, and launcher in one place.
+        </p>
+      </div>
+      <div className="grid gap-3.5 sm:grid-cols-2">
+        {cards.map((card) => {
+          const Icon = card.icon;
+          return (
+            <a
+              key={card.href}
+              href={card.href}
+              className="group flex flex-col gap-2 rounded-2xl border border-black/10 bg-white/80 p-4 transition hover:border-black/25 hover:bg-white dark:border-white/12 dark:bg-[#2a2a2a] dark:hover:border-white/25 dark:hover:bg-[#323232]"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex size-9 items-center justify-center rounded-xl bg-neutral-100 text-neutral-900 dark:bg-[#1f1f1f] dark:text-white">
+                  <Icon className="size-4" aria-hidden="true" />
+                </span>
+                <span className="rounded-full bg-neutral-100 px-2.5 py-0.5 text-[11px] font-medium text-neutral-600 dark:bg-[#1f1f1f] dark:text-neutral-300">
+                  {card.badge}
+                </span>
+              </div>
+              <div className="text-sm font-semibold">{card.title}</div>
+              <p className="text-xs leading-relaxed text-muted-foreground">{card.desc}</p>
+            </a>
+          );
+        })}
+      </div>
+      <div className="mt-6 flex flex-wrap gap-3 text-xs text-muted-foreground">
+        <a href="/signup" className="underline hover:text-foreground">Sign up</a>
+        <a href="/reset-password" className="underline hover:text-foreground">Reset password</a>
+        <a href="/terms" className="underline hover:text-foreground">Terms</a>
+        <a href="/offline" className="underline hover:text-foreground">Offline page</a>
+      </div>
+    </main>
   );
 }
 

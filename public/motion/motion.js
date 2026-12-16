@@ -1,6 +1,6 @@
 'use strict';
 const $=s=>document.querySelector(s);
-const view=$('#view'), colors=['#5746e8','#d44920'], names={A:'Atlas',B:'Pip',tie:'Same speed'};
+const view=$('#view'), colors=['var(--atlas-line)','var(--pip-line)'], names={A:'Atlas',B:'Pip',tie:'Same speed'};
 const reasons={height:'The line is higher.',slope:'The line is steeper.',unsure:'I used a different method.'};
 const follow={compare:'Draw two parallel lines with different starting heights. Ask who is ahead and who is faster.',
 units:'Compare litres with litres per minute. Ask for the change over the same four minutes.',
@@ -10,24 +10,40 @@ const button=(a,text,cls='')=>`<button id="${a}" data-action="${a}" class="${cls
 const next=label=>button('next',label+'  →','primary');
 const title=(head,sub)=>`<h1 tabindex="-1">${head}</h1><p class="lead">${sub}</p>`;
 const choices=(key,opts)=>Object.entries(opts).map(([value,label],i)=>`<button class="option" data-key="${key}" data-value="${value}" aria-pressed="${data[key]===value}"><b>${'ABC'[i]}</b>${label}</button>`).join('');
+function syncThemeControl(){
+  const btn=$('#theme-toggle');
+  if(!btn)return;
+  const dark=document.documentElement.dataset.theme==='dark';
+  btn.innerHTML=dark?'☀ <span class="theme-label">Light</span>':'☾ <span class="theme-label">Dark</span>';
+  btn.setAttribute('aria-pressed',String(dark));
+  btn.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.setAttribute('content',dark?'#212121':'#f7f7f8');
+}
+function toggleTheme(){
+  const nextTheme=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  document.documentElement.dataset.theme=nextTheme;
+  try{localStorage.setItem('cognify-motion-theme',nextTheme);}catch{}
+  syncThemeControl();
+}
 function rover(i){
   return `<svg viewBox="0 0 100 58" width="72" aria-hidden="true">
-  <path d="M39 24V9h26m-7 1V3" fill="none" stroke="#282848" stroke-width="4"/>
-  <rect x="32" y="4" width="30" height="15" rx="6" fill="${colors[i]}"/><circle cx="54" cy="11" r="5" fill="#fff"/><circle cx="56" cy="11" r="2.5"/>
+  <path d="M39 24V9h26m-7 1V3" fill="none" stroke="var(--rover-body)" stroke-width="4"/>
+  <rect x="32" y="4" width="30" height="15" rx="6" fill="${colors[i]}"/><circle cx="54" cy="11" r="5" fill="#fff"/><circle cx="56" cy="11" r="2.5" fill="#171717"/>
   <path d="M12 23H79L91 39H9Z" fill="${colors[i]}"/><rect x="21" y="27" width="21" height="5" rx="2" fill="#fff"/>
-  ${[22,49,76].map(x=>`<circle cx="${x}" cy="43" r="12" fill="#292846"/><circle cx="${x}" cy="43" r="5" fill="#c2c6e6"/>`).join('')}</svg>`;
+  ${[22,49,76].map(x=>`<circle cx="${x}" cy="43" r="12" fill="var(--rover-body)"/><circle cx="${x}" cy="43" r="5" fill="var(--rover-hub)"/>`).join('')}</svg>`;
 }
 function graph(swap,t){
   const x=v=>62+v*24, y=v=>289-v*4.25;
   const p=Motion.position(t,swap),start=Motion.position(0,swap),end=Motion.position(24,swap);
   const ticks=[0,6,12,18,24];
   return `<svg viewBox="0 0 682 348" class="chart" role="img" aria-label="Distance from base against time. Atlas starts at ${start[0]} metres, Pip at ${start[1]}. At ${t} seconds they are at ${p[0]} and ${p[1]} metres.">
-  ${[0,12,24,36,48,60].map(v=>`<path d="M62 ${y(v)}H638" stroke="#dedff0"/><text x="44" y="${y(v)+5}" text-anchor="end">${v}</text>`).join('')}
-  ${ticks.map(v=>`<path d="M${x(v)} 34V289" stroke="#e8e9f3"/><text x="${x(v)}" y="313" text-anchor="middle">${v}</text>`).join('')}
+  ${[0,12,24,36,48,60].map(v=>`<path d="M62 ${y(v)}H638" stroke="var(--grid)"/><text x="44" y="${y(v)+5}" text-anchor="end">${v}</text>`).join('')}
+  ${ticks.map(v=>`<path d="M${x(v)} 34V289" stroke="var(--grid-alt)"/><text x="${x(v)}" y="313" text-anchor="middle">${v}</text>`).join('')}
   <text x="62" y="18">Distance from base (m)</text><text x="350" y="341" text-anchor="middle">Time (seconds)</text>
-  <path d="M62 34V289H638" stroke="#898ba7" fill="none"/>
-  <path d="M${x(t)} 33V289" stroke="#4c4d69" stroke-dasharray="5 5" stroke-width="2"/>
-  ${colors.map((color,i)=>`<path d="M62 ${y(start[i])}L638 ${y(end[i])}" stroke="${color}" stroke-width="5" fill="none" stroke-linecap="round" ${i?'stroke-dasharray="11 8"':''}/><circle cx="${x(t)}" cy="${y(p[i])}" r="${p[0]===p[1]&&!i?12:7}" stroke="#fff" stroke-width="3" fill="${color}"/>`).join('')}
+  <path d="M62 34V289H638" stroke="var(--axis)" fill="none"/>
+  <path d="M${x(t)} 33V289" stroke="var(--cursor)" stroke-dasharray="5 5" stroke-width="2"/>
+  ${colors.map((color,i)=>`<path d="M62 ${y(start[i])}L638 ${y(end[i])}" stroke="${color}" stroke-width="5" fill="none" stroke-linecap="round" ${i?'stroke-dasharray="11 8"':''}/><circle cx="${x(t)}" cy="${y(p[i])}" r="${p[0]===p[1]&&!i?12:7}" stroke="var(--surface)" stroke-width="3" fill="${color}"/>`).join('')}
   </svg><div class="track">${p.map((d,i)=>`<div><b>${i?'Pip':'Atlas'}</b><div class="lane"><span style="left:${d/60*100}%">${rover(i)}</span></div><strong>${Number(d.toFixed(1))} m</strong></div>`).join('')}</div>`;
 }
 function panel(swap){
@@ -151,8 +167,10 @@ view.onclick=e=>{
   }
 };
 view.oninput=e=>{if(e.target.id==='time'){stop();time=Number(e.target.value);update();}else gate();};
+if($('#theme-toggle'))$('#theme-toggle').onclick=toggleTheme;
 $('#teacher').onclick=()=>$('#guide').showModal();
 $('#restart').onclick=()=>{step=0;time=6;data={};draw();};
+syncThemeControl();
 if(document.body.hasAttribute('data-standalone')){
   $('#steps').innerHTML='<li class="active">Interactive classroom &nbsp; / &nbsp; Physics</li>';
   view.innerHTML=title('Who is actually faster?','One graph. Two correct answers. Can you tell the reasoning apart?')+
