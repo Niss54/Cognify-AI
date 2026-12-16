@@ -62,6 +62,7 @@ import {
   sanitizeUploadedFilename,
   validateUploadedFileSafety,
 } from '@/lib/server/upload-security';
+import { scanUploadedFileForMalware } from '@/lib/server/malware-scanner';
 export const runtime = 'nodejs';
 const MEDIA_MIME_SET = new Set<string>(MEDIA_MIME_TYPES);
 /** The store's keyset-paging ceiling (default 50, capped at 200). */
@@ -356,6 +357,23 @@ export async function POST(req: NextRequest) {
       // is safe even when a publication may have committed before its answer
       // was lost -- a published row is `ready` and is left as it is.
       const hash = createHash('sha256').update(bytes).digest('hex');
+      const malwareScan = await scanUploadedFileForMalware({
+        bytes,
+        fileName: originalName,
+        sha256: hash,
+      });
+      if (!malwareScan.safe) {
+        await abandon();
+        return reject(
+          apiError(
+            malwareScan.code === 'scanner-unavailable' ? 'UPSTREAM_ERROR' : 'INVALID_REQUEST',
+            malwareScan.code === 'scanner-unavailable' ? 503 : 415,
+            malwareScan.reason ?? 'uploaded file blocked by malware scanner',
+          ),
+          malwareScan.code ?? 'malware_rejected',
+          responseHeaders,
+        );
+      }
       let row: Awaited<ReturnType<typeof publishOwnerMaterialUpload>>;
       try {
         if (!library) {

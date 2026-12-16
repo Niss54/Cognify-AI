@@ -9,6 +9,7 @@ import {
   sanitizeUploadedFilename,
   validateUploadedFileSafety,
 } from '@/lib/server/upload-security';
+import { scanUploadedFileForMalware } from '@/lib/server/malware-scanner';
 const MAX_PARSE_PDF_BYTES = 25 * 1024 * 1024;
 import { isSelfContainedExtractor } from '@/lib/server/material-extraction/services';
 import { checkClientDocumentExtractorBaseUrl } from '@/lib/server/client-extractor-endpoint';
@@ -106,6 +107,17 @@ export async function POST(req: NextRequest) {
     });
     if (!safety.safe) {
       return apiError('INVALID_REQUEST', 415, safety.reason ?? 'Uploaded PDF rejected for security reasons.');
+    }
+    const malwareScan = await scanUploadedFileForMalware({
+      bytes: buffer,
+      fileName: safeFileName,
+    });
+    if (!malwareScan.safe) {
+      return apiError(
+        malwareScan.code === 'scanner-unavailable' ? 'UPSTREAM_ERROR' : 'INVALID_REQUEST',
+        malwareScan.code === 'scanner-unavailable' ? 503 : 415,
+        malwareScan.reason ?? 'Uploaded PDF blocked by malware scanner.',
+      );
     }
     // Route the existing PDF API through the document extraction boundary.
     const artifact = await extractDocument({

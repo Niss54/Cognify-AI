@@ -2,7 +2,17 @@
 
 **Tagline / Pitch**
 
-Cognify AI turns a question or teaching material into a live multi-agent classroom where students predict, experiment, and explain—paired with Motion Lab, a zero-signup diagnostic check that feeds only the next teaching goal back to the teacher.
+**Not another AI tutor chatbot.** Most classroom AI tools guess what a student misunderstood from chat logs. **Cognify AI** starts with **Motion Lab**—a deterministic, zero-signup counterfactual diagnostic that exposes the exact higher-line-vs-slope misconception—and passes *only* the next teaching goal (`compare` / `units` / `delayed`) into a live multi-agent classroom studio.
+
+**Why This Stands Out in the AI-Classroom Category**
+
+| Typical AI Classroom Entry | Cognify AI (Motion Lab + Studio) |
+| --- | --- |
+| Generic LLM chatbot grades answers & guesses misconceptions | **Deterministic counterfactual engine** swaps the 12 m head start and flags height-only reasoning *only* when choice, stated rule, and post-switch prediction agree |
+| Requires login & LLM API spend just to try the idea | **Motion Lab runs offline with zero login, zero DB, and zero AI credits** (`Motion-Lab.html` / `/motion/index.html`) |
+| Sends raw student answers to third-party models | **Strict privacy boundary:** `/?motion=<goal>` forwards only a preset goal category—never student responses |
+| Stops at a single right/wrong quiz score | **Pre-registered 24-hour delayed transfer plan** (`M` vs `N` fresh graph, blind 3-point rubric + false-flag teacher audit) |
+| Prototype-only mockup | Deployed studio (`https://cognifier.in/`) with `.pptx` / `.zip` export, owner-isolated Postgres, rate limiting, magic-byte upload shield, and optional ClamAV/VirusTotal v3 scanning |
 
 **Links**
 

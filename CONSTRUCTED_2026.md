@@ -8,7 +8,17 @@
 
 ## 1. Pitch
 
-Two students pick the faster rover. Both earn the mark. One compared slopes; the other picked the higher line. **Cognify AI** turns any question or handout into a live multi-agent interactive classroom where students predict, experiment, and explain—paired with **Motion Lab**, a zero-signup diagnostic check that passes only the suggested teaching goal back to the teacher.
+Two students pick the faster rover. Both earn the mark. One compared slopes; the other picked the higher line.
+
+**Not another AI tutor chatbot:** Instead of asking an LLM to guess what a student misunderstood, **Cognify AI** puts **Motion Lab** first—a deterministic, zero-login, zero-credit counterfactual diagnostic that swaps a 12 m head start to separate height-readers from slope-readers—and passes *only* the resulting teaching goal (`compare` / `units` / `delayed`) into a live multi-agent interactive classroom studio.
+
+| Typical AI-Classroom Submission | Cognify AI Differentiator |
+| --- | --- |
+| LLM-guessed misconception feedback | Rule-based counterfactual detector (482 graph states, 324 response/rate combos verified) |
+| Needs signup + AI credits to evaluate | Standalone `Motion-Lab.html` & `/motion/index.html` run offline with 0 accounts & 0 credits |
+| Raw student data sent to models | Privacy-scoped `/?motion=<goal>` bridge forwards only a preset goal category |
+| No evaluation rigor | Controlled 24h delayed transfer protocol (`PILOT.md` + `pilot-scores.csv`, `M` vs `N` graph, blind rubric) |
+| Unhardened demo app | Rate limiting, auth gates, magic-byte/active-PDF/OOXML-macro upload shield + optional ClamAV/VirusTotal v3 scanner |
 
 ---
 
