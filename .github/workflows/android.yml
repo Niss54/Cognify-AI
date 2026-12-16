@@ -60,11 +60,11 @@ jobs:
           body: |
             ## Cognify AI — Android v${{ steps.meta.outputs.version }} (Debug Build)
 
-            Updated with ChatGPT-style light-black dark mode (`#212121`), unified pink-lavender hexagon launcher icon across all densities, strict TLS & offline Motion Lab / Rover Race bundled inside.
+            Motion Lab now includes the Cognify hexagon logo and light and dark themes. Both Motion Lab and Rover Race are bundled in the APK and can be opened offline.
 
             - **File:** `CognifyAI-v${{ steps.meta.outputs.version }}-debug.apk` (${{ steps.meta.outputs.bytes }} bytes)
             - **SHA-256:** `${{ steps.meta.outputs.sha256 }}`
             - **Target:** Android 16 (API 36) · **Min:** Android 8.0 (API 26)
-            - *Note for iOS / macOS users: iOS requires an Apple `.ipa` build signed via Xcode on macOS (`ios/` folder), not `.apk`.*
+            - This Android test build uses a debug signing key. An existing installation signed with a different key may reject an in-place update. Back up local work before uninstalling any previous version.
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
