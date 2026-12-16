@@ -39,6 +39,7 @@ import type { FolderRecord } from '@/lib/types/folder';
 import { useImportClassroom } from '@/lib/import/use-import-classroom';
 import { createCoalescedLatestLoader } from '@/lib/workbench/course-discovery-sync';
 const log = createLogger('HomeDiscovery');
+const PERSISTENCE_ERROR_TOAST_ID = 'home-discovery-persistence-unavailable';
 export type HomeDiscoveryState = 'loading' | 'ready' | 'error';
 /**
  * What the mounting shell wants below its composer.
@@ -115,6 +116,7 @@ export function useHomeDiscovery({
       classroomLoaderRef.current = createCoalescedLatestLoader({
         load: listStages,
         commit: (list) => {
+          toast.dismiss?.(PERSISTENCE_ERROR_TOAST_ID);
           setClassrooms(list);
           stateRef.current = 'ready';
           setState('ready');
@@ -127,7 +129,9 @@ export function useHomeDiscovery({
           if (stateRef.current === 'ready') return;
           stateRef.current = 'error';
           setState('error');
-          toast.error('Persistence is unavailable. Saved classrooms could not be loaded.');
+          toast.error('Persistence is unavailable. Saved classrooms could not be loaded.', {
+            id: PERSISTENCE_ERROR_TOAST_ID,
+          });
         },
       });
     }

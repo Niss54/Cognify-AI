@@ -55,6 +55,7 @@ const MAX_TRACKED_ACCOUNTS = 10_000;
 const MAX_AUDIT_EVENTS = 200;
 
 const STRIKE_WINDOW_MS = 10 * 60_000;
+const RATE_LIMIT_STRIKE_COOLDOWN_MS = 10_000;
 const QUARANTINE_STRIKE_THRESHOLD = 6;
 const QUARANTINE_DURATION_MS = 15 * 60_000;
 
@@ -88,6 +89,7 @@ const EXPENSIVE_AI_PREFIXES = [
 
 const requestBuckets = new Map<string, number[]>();
 const strikeHistory = new Map<string, number[]>();
+const lastRateLimitStrikeAt = new Map<string, number>();
 const quarantinedUntil = new Map<string, number>();
 
 interface AccountFailureState {
@@ -258,7 +260,17 @@ export function checkClientRateLimit(
     requestBuckets.set(key, kept);
     const oldestInWindow = kept[0] ?? nowMs;
     const resetMs = oldestInWindow + rule.windowMs;
-    const strike = addClientStrike(clientIp, 1, 'rate-limited', pathname, nowMs);
+    const lastStrike = lastRateLimitStrikeAt.get(clientIp) ?? -Infinity;
+    const strike =
+      nowMs - lastStrike >= RATE_LIMIT_STRIKE_COOLDOWN_MS
+        ? (() => {
+            if (!lastRateLimitStrikeAt.has(clientIp)) {
+              evictOldest(lastRateLimitStrikeAt, MAX_TRACKED_CLIENTS);
+            }
+            lastRateLimitStrikeAt.set(clientIp, nowMs);
+            return addClientStrike(clientIp, 1, 'rate-limited', pathname, nowMs);
+          })()
+        : { quarantined: false, retryAfterSeconds: 0 };
     return {
       allowed: false,
       tier: rule.tier,
@@ -376,6 +388,7 @@ export function getSecurityTelemetry(nowMs = Date.now()): {
 export function resetSecurityShieldForTest(): void {
   requestBuckets.clear();
   strikeHistory.clear();
+  lastRateLimitStrikeAt.clear();
   quarantinedUntil.clear();
   accountFailures.clear();
   auditLog.length = 0;

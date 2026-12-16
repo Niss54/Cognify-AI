@@ -872,7 +872,7 @@ function WorkspaceShellController({
    */
   const guideOption = shellExtensions.guideCourse;
   const coursesReady = courses.state === 'ready';
-  const reloadCourses = courses.reload();
+  const reloadCourses = courses.reload;
   const courseList = courses.classrooms;
   // Whether the seed has had its say: until then the tour does not know if its
   // guide-course steps belong, and starting it early showed a shorter tour that
@@ -897,7 +897,7 @@ function WorkspaceShellController({
     void seedGuideCourse(guideOption, courseList)
       .then(async (outcome) => {
         // `present`: a claim brought a guide course in after this list loaded.
-        if (outcome === 'created' || outcome === 'present') await reloadCourses;
+        if (outcome === 'created' || outcome === 'present') await reloadCourses();
       })
       .catch( () => undefined)
       .finally( () => setSeededGeneration(generation));

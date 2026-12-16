@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 // Keep the.test.ts suffix: the repository's Vitest include intentionally
 // discovers TypeScript tests with this extension.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { act, createElement, useEffect } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -10,12 +12,15 @@ const mocks = vi.hoisted( () => ({
   deleteStageData: vi.fn(async  () => undefined),
   setStageFolder: vi.fn(async  () => undefined),
   toastError: vi.fn(),
+  toastDismiss: vi.fn(),
   gateOpen: true,
 }));
 vi.mock('@/components/access-code-guard',  () => ({
   useAccessCodeGateOpen:  () => mocks.gateOpen,
 }));
-vi.mock('sonner',  () => ({ toast: { error: mocks.toastError, success: vi.fn() } }));
+vi.mock('sonner',  () => ({
+  toast: { error: mocks.toastError, success: vi.fn(), dismiss: mocks.toastDismiss },
+}));
 vi.mock('@/lib/hooks/use-i18n',  () => ({
   useI18n:  () => ({ t: (key: string) => key }),
 }));
@@ -75,6 +80,7 @@ beforeEach( () => {
   mocks.deleteStageData.mockClear();
   mocks.setStageFolder.mockClear();
   mocks.toastError.mockClear();
+  mocks.toastDismiss.mockClear();
 });
 afterEach(async  () => {
   if (root) await act(async  () => root?.unmount());
@@ -100,10 +106,43 @@ describe('home discovery authoritative reloads',  () => {
   it('keeps a usable tree visible when a background reload fails', async  () => {
     await mountDiscovery();
     mocks.listStages.mockRejectedValueOnce(new Error('transient'));
-    await act(async  () => discovery?.reload);
+    await act(async  () => discovery?.reload());
     expect(discovery?.state).toBe('ready');
     expect(discovery?.classrooms).toEqual([course]);
     expect(mocks.toastError).not.toHaveBeenCalled();
+  });
+  it('deduplicates persistence failure toasts and dismisses once recovered', async () => {
+    mocks.listStages.mockRejectedValueOnce(new Error('down'));
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+    await act(async () =>
+      root?.render(
+        createElement(Harness, {
+          onDiscovery: (value) => {
+            discovery = value;
+          },
+        }),
+      ),
+    );
+    expect(discovery?.state).toBe('error');
+    expect(mocks.toastError).toHaveBeenCalledWith(
+      'Persistence is unavailable. Saved classrooms could not be loaded.',
+      { id: 'home-discovery-persistence-unavailable' },
+    );
+    mocks.listStages.mockResolvedValueOnce([course]);
+    await act(async () => discovery?.reload());
+    expect(discovery?.state).toBe('ready');
+    expect(mocks.toastDismiss).toHaveBeenCalledWith('home-discovery-persistence-unavailable');
+  });
+  it('does not invoke courses.reload() during WorkspaceShell render', () => {
+    const shell = readFileSync(
+      join(process.cwd(), 'components/workbench/workspace/WorkspaceShell.tsx'),
+      'utf8',
+    );
+    expect(shell).not.toContain('const reloadCourses = courses.reload()');
+    expect(shell).toContain('const reloadCourses = courses.reload;');
+    expect(shell).toContain('await reloadCourses()');
   });
   it('does not let an in-flight pre-delete snapshot resurrect a deleted course', async  () => {
     await mountDiscovery();

@@ -94,6 +94,20 @@ describe('security-shield classification and probe detection', () => {
     expect(getSecurityTelemetry(t0 + 60_000).activeQuarantinedIps).toBe(1);
   });
 
+  it('does not auto-quarantine normal clients for simultaneous rate-limit hits in one burst', () => {
+    const t0 = 1_700_000_000_000;
+    const rule = RATE_LIMIT_RULES.email; // 10 / 60s
+    for (let i = 0; i < rule.limit; i += 1) {
+      checkClientRateLimit('198.51.100.6', rule, '/api/email/send', t0 + i);
+    }
+    for (let i = 0; i < 12; i += 1) {
+      const blocked = checkClientRateLimit('198.51.100.6', rule, '/api/email/send', t0 + 100 + i);
+      expect(blocked.allowed).toBe(false);
+      expect(blocked.quarantined).toBe(false);
+    }
+    expect(getSecurityTelemetry(t0 + 500).activeQuarantinedIps).toBe(0);
+  });
+
   it('locks accounts after 8 failed logins with cooldown-gated owner alert and clears on success', () => {
     const t0 = 1_700_000_000_000;
     for (let i = 0; i < 7; i += 1) {

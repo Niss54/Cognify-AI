@@ -302,11 +302,14 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
   const loadClassrooms = async  () => {
     try {
       const list = await listStages();
+      toast.dismiss?.('classic-home-persistence-unavailable');
       setClassrooms(list);
       retainThumbnails(new Set(list.map((c) => c.id)));
     } catch (err) {
       log.error('Failed to load classrooms:', err);
-      toast.error('Persistence is unavailable. Saved classrooms could not be loaded.');
+      toast.error('Persistence is unavailable. Saved classrooms could not be loaded.', {
+        id: 'classic-home-persistence-unavailable',
+      });
     }
   };
   // Courses being generated on the server: a card from the moment the run
