@@ -31,13 +31,14 @@ Separately, compare each lab flag against a teacher's independent reading of the
 
 Use [the blank score sheet](pilot-scores.csv). Leave unavailable fields empty. No student information goes to Cognify's AI classroom.
 
-## Zero-credit, zero-signup runbook (10–20 real participants)
+## Run with 20–30 volunteers
 
-Motion Lab (`https://cognifier.in/motion/index.html` or offline `devpost/studio/Motion-Lab.html`) requires **no account, no Gmail login, no database, and zero AI credits**.
+Use codes S01 to S30 as needed. For friends outside the target age group, describe this as a convenience sample. Do not generalize their results to schoolchildren. Send the files individually. Keep this guide, the answer key, group labels and tomorrow's task away from participants during the activity.
 
-1. Assign anonymous codes offline (`S01`–`S20`) in a private teacher note (never put names in `pilot-scores.csv`).
-2. Share this direct link to the **Motion Lab group** (random half after the 2-minute warm-up):
-   > *"Take 6 min on this zero-login simulation: `https://cognifier.in/motion/index.html` — pick which rover is faster, explain why, switch the head start, replay to 12 s and +1 s, then do the water tank question. Reply with your 3 choices + 2 tank rates (no login needed)."*
-3. Send the **worked-example group** (other half) the same rover & tank numbers as static steps/diagrams for 6 minutes.
-4. **24 hours later**, send everyone the fresh graph `M: (0, 38)→(5, 48)` vs `N: (0, 6)→(5, 31)` with no hints and score blind (`0–3`) into [pilot-scores.csv](pilot-scores.csv).
-5. Report exact counts/denominators (e.g., `7/10` vs `3/10`), percentage-point difference, missing delayed responses, and any false `height_flag` disagreements. Do **not** include synthetic, self-taken, or simulated entries.
+1. Send [these short instructions](pilot/FRIENDS.md) and [the warm-up graph](pilot/warm-up.svg). Collect each explanation privately.
+2. Pair similar warm-up responses. Flip a coin within each pair to assign one person to each group. Give both groups exactly six minutes.
+3. **Lab group** · Send [Motion Lab](https://cognifier.in/motion/index.html). Ask them to predict, give a reason, swap the lead, predict again, compare 12 and 13 seconds, solve the tank problem and read the report. Record the two choices, chosen reason, tank choice and both rates privately. Never suggest an answer.
+4. **Worked-example group** · Send only [the worked example](pilot/WORKED-EXAMPLE.md) with its two diagrams. Ask them to read and follow the calculations.
+5. Ask everyone, “What happens to speed when only the head start changes? Why?” Collect the response and any help received. Motion Lab does not submit responses to the organiser.
+6. After 24 hours send only [the new graph](pilot/day-two.svg). Ask for their choice and reasoning without hints. Give the reader coded responses without names or group labels.
+7. Keep completed sheets outside the public repo. Report aggregate results, participant count and missing responses only after collecting them. Use the same denominator rule for both groups. If no teacher reviews the flags, report that part as unassessed.

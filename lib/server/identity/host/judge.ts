@@ -1,15 +1,14 @@
 import 'server-only';
-import { scryptSync, timingSafeEqual } from 'node:crypto';
+import { createHmac, scrypt, timingSafeEqual } from 'node:crypto';
+import { promisify } from 'node:util';
+import { loadJudgeAccess } from './judge-store';
 import { SignJWT, jwtVerify } from 'jose';
 import { OWNER_ROLES, type OwnerAuthMethod } from '../types';
 
-export const DEFAULT_JUDGE_EMAIL = 'judge@cognifier.in';
 export const JUDGE_OWNER_ID = 'judge_constructed2026';
 export const JUDGE_SESSION_AGE = 7 * 86400;
 
-const JUDGE_SALT = 'cognify-judge-2026-v1';
-const JUDGE_DEFAULT_SCRYPT_HEX =
-  'f83401cddded1df728a5f2bc4b3a15b2ee2efbb59728c58faaf675f94eaff151';
+const derive = promisify(scrypt);
 
 function resolveJudgeSecret(env: NodeJS.ProcessEnv = process.env): string | undefined {
   return (
@@ -20,7 +19,9 @@ function resolveJudgeSecret(env: NodeJS.ProcessEnv = process.env): string | unde
   );
 }
 
-function resolveJudgeOrigin(env: NodeJS.ProcessEnv = process.env): { origin: string; secure: boolean } | null {
+function resolveJudgeOrigin(
+  env: NodeJS.ProcessEnv = process.env,
+): { origin: string; secure: boolean } | null {
   const raw = env.COGNIFY_PUBLIC_URL?.trim();
   if (raw) {
     try {
@@ -40,7 +41,7 @@ function resolveJudgeOrigin(env: NodeJS.ProcessEnv = process.env): { origin: str
   return { origin: 'https://cognifier.in', secure: true };
 }
 
-export function judgeConfig(env: NodeJS.ProcessEnv = process.env) {
+export async function judgeConfig(env: NodeJS.ProcessEnv = process.env) {
   if (/^(false|0)$/i.test(env.JUDGE_DEMO_ENABLED?.trim() || '')) return null;
   if (
     /^(true|1)$/i.test(env.OWNER_SINGLE_USER?.trim() || '') ||
@@ -53,12 +54,26 @@ export function judgeConfig(env: NodeJS.ProcessEnv = process.env) {
   const target = resolveJudgeOrigin(env);
   if (!target) return null;
 
-  const email = (env.JUDGE_DEMO_EMAIL?.trim() || DEFAULT_JUDGE_EMAIL).toLowerCase();
+  const access = await loadJudgeAccess();
+  if (
+    !access ||
+    !access.email ||
+    !/^[0-9a-f]{32}$/.test(access.salt) ||
+    !/^[0-9a-f]{64}$/.test(access.verifier)
+  )
+    return null;
+  const email = access.email.trim().toLowerCase();
+  // Independent key per rotation. Tokens signed with the legacy key are invalid.
+  const key = createHmac('sha256', secret)
+    .update(JSON.stringify(['judge-session-v2', email, access.salt, access.verifier]))
+    .digest();
   const cookie = (target.secure ? '__Host-' : '') + 'cognify_judge';
 
   return {
     email,
-    key: new TextEncoder().encode(secret),
+    key,
+    salt: access.salt,
+    verifier: access.verifier,
     origin: target.origin,
     cookie,
     options: {
@@ -70,42 +85,20 @@ export function judgeConfig(env: NodeJS.ProcessEnv = process.env) {
   };
 }
 
-export type JudgeConfig = NonNullable<ReturnType<typeof judgeConfig>>;
+export type JudgeConfig = NonNullable<Awaited<ReturnType<typeof judgeConfig>>>;
 
-export function isJudgeDemoEmail(
-  email: string,
-  env: NodeJS.ProcessEnv = process.env,
-): boolean {
-  const config = judgeConfig(env);
-  if (!config) return false;
-  return email.trim().toLowerCase() === config.email;
+export function isJudgeDemoEmail(email: string, config: JudgeConfig | null): boolean {
+  return Boolean(config && email.trim().toLowerCase() === config.email);
 }
 
-export function verifyJudgeDemoCredentials(
+export async function verifyJudgeDemoCredentials(
   email: string,
   password: string,
-  env: NodeJS.ProcessEnv = process.env,
-): boolean {
-  const config = judgeConfig(env);
-  if (!config) return false;
-  if (email.trim().toLowerCase() !== config.email) return false;
-
-  const overridePlain = env.JUDGE_DEMO_PASSWORD?.trim();
-  if (overridePlain) {
-    const providedBuf = Buffer.from(password, 'utf8');
-    const expectedBuf = Buffer.from(overridePlain, 'utf8');
-    return providedBuf.length === expectedBuf.length && timingSafeEqual(providedBuf, expectedBuf);
-  }
-
-  const expectedHex = (env.JUDGE_DEMO_PASSWORD_HASH?.trim() || JUDGE_DEFAULT_SCRYPT_HEX).toLowerCase();
-  if (!/^[0-9a-f]{64}$/.test(expectedHex)) return false;
-
-  const candidateDigest = scryptSync(password, JUDGE_SALT, 32);
-  const expectedDigest = Buffer.from(expectedHex, 'hex');
-  return (
-    candidateDigest.length === expectedDigest.length &&
-    timingSafeEqual(candidateDigest, expectedDigest)
-  );
+  config: JudgeConfig | null,
+): Promise<boolean> {
+  if (!config || !isJudgeDemoEmail(email, config)) return false;
+  const digest = (await derive(password, Buffer.from(config.salt, 'hex'), 32)) as Buffer;
+  return timingSafeEqual(digest, Buffer.from(config.verifier, 'hex'));
 }
 
 export async function signJudgeSession(config: JudgeConfig): Promise<string> {
@@ -131,7 +124,7 @@ export async function readJudgeSession(config: JudgeConfig, token?: string) {
     requiredClaims: ['iat', 'exp'],
   }).catch(() => null);
   const payload = verified?.payload;
-  if (!payload || payload.sub !== JUDGE_OWNER_ID || typeof payload.email !== 'string') {
+  if (!payload || payload.sub !== JUDGE_OWNER_ID || payload.email !== config.email) {
     return null;
   }
   return {
@@ -153,7 +146,10 @@ export function judgeAuthMethod(config: JudgeConfig): OwnerAuthMethod {
         .map((s) => s.trim())
         .find((s) => s.startsWith(prefix));
       if (!value) return { status: 'not-applicable' };
-      const session = await readJudgeSession(config, value.slice(prefix.length));
+      // The method is registered once at boot. Re-check the current rotation
+      // on authenticated requests so old cookies cannot outlive a password change.
+      const current = await judgeConfig();
+      const session = current && (await readJudgeSession(current, value.slice(prefix.length)));
       if (!session) return { status: 'invalid', reason: 'Invalid judge session' };
       return {
         status: 'authenticated',

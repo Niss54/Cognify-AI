@@ -208,7 +208,7 @@ export async function POST(request: NextRequest) {
   } catch {
     github = null;
   }
-  const judge = judgeConfig();
+  const judge = await judgeConfig();
 
   if (payload.action === 'signout') {
     const hasProviderSession = Boolean(
@@ -256,7 +256,7 @@ export async function POST(request: NextRequest) {
     return response;
   }
 
-  const allowJudgeSignin = payload.action === 'signin' && isJudgeDemoEmail(payload.email);
+  const allowJudgeSignin = payload.action === 'signin' && isJudgeDemoEmail(payload.email, judge);
   if (!isNeonEmailAuthEnabled() && !allowJudgeSignin) {
     return NextResponse.json(
       { ok: false, error: 'Email authentication is not configured yet.' },
@@ -265,7 +265,7 @@ export async function POST(request: NextRequest) {
   }
 
   if (payload.action === 'signup') {
-    if (isJudgeDemoEmail(payload.email)) {
+    if (isJudgeDemoEmail(payload.email, judge)) {
       return NextResponse.json(
         { ok: false, error: 'That email is reserved for hackathon judge demo sign-in.' },
         { status: 400, headers },
@@ -375,8 +375,8 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    if (isJudgeDemoEmail(emailKey)) {
-      if (!judge || !verifyJudgeDemoCredentials(emailKey, payload.password)) {
+    if (isJudgeDemoEmail(emailKey, judge)) {
+      if (!judge || !(await verifyJudgeDemoCredentials(emailKey, payload.password, judge))) {
         const fail = recordAccountAuthFailure(emailKey);
         const failCount = recordChallengeFailure(challengeSubject);
         const challenge =
@@ -384,7 +384,7 @@ export async function POST(request: NextRequest) {
         return NextResponse.json(
           {
             ok: false,
-            error: 'Invalid judge credentials.',
+            error: 'Invalid email or password.',
             ...(challenge ? { challenge: { question: challenge.question, token: challenge.token } } : {}),
           },
           {

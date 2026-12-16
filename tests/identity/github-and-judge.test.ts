@@ -1,3 +1,6 @@
+import { randomBytes, scryptSync } from 'node:crypto';
+import { loadJudgeAccess } from '@/lib/server/identity/host/judge-store';
+vi.mock('@/lib/server/identity/host/judge-store', () => ({ loadJudgeAccess: vi.fn() }));
 import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
@@ -8,7 +11,6 @@ import {
   readGitHubSession,
 } from '@/lib/server/identity/host/github';
 import {
-  DEFAULT_JUDGE_EMAIL,
   isJudgeDemoEmail,
   judgeAuthMethod,
   judgeConfig,
@@ -27,7 +29,7 @@ import { POST as postEmailAuth } from '@/app/api/auth/email/route';
 import { GET as getSession } from '@/app/api/auth/session/route';
 
 const ORIGIN = 'https://cognifier.in';
-const SECRET = 'super-strong-signing-secret-with-64-characters-minimum-entropy-123';
+const SECRET = randomBytes(32).toString('hex');
 
 describe('GitHub OAuth host identity', () => {
   const originalEnv = { ...process.env };
@@ -65,9 +67,12 @@ describe('GitHub OAuth host identity', () => {
       if (url.endsWith('/user')) {
         return new Response(JSON.stringify({ id: 98765, login: 'octo' }), { status: 200 });
       }
-      return new Response(JSON.stringify([{ email: 'octo@example.com', primary: true, verified: false }]), {
-        status: 200,
-      });
+      return new Response(
+        JSON.stringify([{ email: 'octo@example.com', primary: true, verified: false }]),
+        {
+          status: 200,
+        },
+      );
     });
 
     await expect(
@@ -86,7 +91,11 @@ describe('GitHub OAuth host identity', () => {
       }
       if (url.endsWith('/user')) {
         return new Response(
-          JSON.stringify({ id: 98765, name: 'Octo', avatar_url: 'https://avatars.githubusercontent.com/u/98765' }),
+          JSON.stringify({
+            id: 98765,
+            name: 'Octo',
+            avatar_url: 'https://avatars.githubusercontent.com/u/98765',
+          }),
           { status: 200 },
         );
       }
@@ -154,13 +163,47 @@ describe('Hackathon Judge Demo, redirect guard, and math challenge security', ()
     vi.restoreAllMocks();
   });
 
-  it('authenticates the judge demo email via scrypt while blocking non-judge emails without Neon Auth', async () => {
-    expect(isJudgeDemoEmail(DEFAULT_JUDGE_EMAIL)).toBe(true);
-    expect(isJudgeDemoEmail('student@example.com')).toBe(false);
-    expect(verifyJudgeDemoCredentials(DEFAULT_JUDGE_EMAIL, 'CognifyJudge#2026')).toBe(true);
-    expect(verifyJudgeDemoCredentials(DEFAULT_JUDGE_EMAIL, 'wrong-pass')).toBe(false);
+  function rotate() {
+    const email = randomBytes(10).toString('hex') + '@example.invalid';
+    const password = randomBytes(32).toString('base64url');
+    const salt = randomBytes(16);
+    const verifier = scryptSync(password, salt, 32).toString('hex');
+    vi.mocked(loadJudgeAccess).mockResolvedValue({ email, salt: salt.toString('hex'), verifier });
+    return { email, password };
+  }
 
-    const cfg = judgeConfig()!;
+  it('disables the demo without a private record or with a malformed verifier', async () => {
+    vi.mocked(loadJudgeAccess).mockResolvedValue(null);
+    expect(await judgeConfig()).toBeNull();
+    vi.mocked(loadJudgeAccess).mockResolvedValue({
+      email: 'test@example.invalid',
+      salt: '',
+      verifier: '',
+    });
+    expect(await judgeConfig()).toBeNull();
+  });
+
+  it('invalidates tokens and cached auth methods after rotation', async () => {
+    const previous = rotate();
+    const old = (await judgeConfig())!;
+    const method = judgeAuthMethod(old);
+    const token = await signJudgeSession(old);
+    const headers = new Headers({ cookie: old.cookie + '=' + token });
+    const current = rotate();
+    const fresh = (await judgeConfig())!;
+    expect(await readJudgeSession(fresh, token)).toBeNull();
+    expect((await method.authenticate({ headers })).status).toBe('invalid');
+    expect(await verifyJudgeDemoCredentials(current.email, previous.password, fresh)).toBe(false);
+    expect(await verifyJudgeDemoCredentials(previous.email, current.password, fresh)).toBe(false);
+  });
+
+  it('authenticates only the private demo login without Neon Auth', async () => {
+    const { email, password } = rotate();
+    const cfg = (await judgeConfig())!;
+    expect(isJudgeDemoEmail(email, cfg)).toBe(true);
+    expect(isJudgeDemoEmail('student@example.com', cfg)).toBe(false);
+    expect(await verifyJudgeDemoCredentials(email, password, cfg)).toBe(true);
+    expect(await verifyJudgeDemoCredentials(email, 'wrong-pass', cfg)).toBe(false);
     const jwt = await signJudgeSession(cfg);
     expect((await readJudgeSession(cfg, jwt))?.ownerId).toBe('judge_constructed2026');
     const authRes = await judgeAuthMethod(cfg).authenticate({
@@ -174,8 +217,8 @@ describe('Hackathon Judge Demo, redirect guard, and math challenge security', ()
         headers: { 'Content-Type': 'application/json', Origin: ORIGIN },
         body: JSON.stringify({
           action: 'signin',
-          email: DEFAULT_JUDGE_EMAIL,
-          password: 'CognifyJudge#2026',
+          email,
+          password,
         }),
       }),
     );
@@ -191,7 +234,7 @@ describe('Hackathon Judge Demo, redirect guard, and math challenge security', ()
         body: JSON.stringify({
           action: 'signin',
           email: 'real-user@example.com',
-          password: 'CognifyJudge#2026',
+          password,
         }),
       }),
     );
@@ -221,8 +264,14 @@ describe('Hackathon Judge Demo, redirect guard, and math challenge security', ()
     const ch = issueLinearAuthChallenge('192.0.2.1:user@example.com');
     const solution = (ch.c - ch.b) / ch.a;
     expect(verifyLinearAuthChallenge(ch.token, solution, '192.0.2.1:user@example.com')).toBe(true);
-    expect(verifyLinearAuthChallenge(ch.token, solution + 1, '192.0.2.1:user@example.com')).toBe(false);
-    expect(verifyLinearAuthChallenge(ch.token + 'tampered', solution, '192.0.2.1:user@example.com')).toBe(false);
-    expect(verifyLinearAuthChallenge(ch.token, solution, '192.0.2.1:other@example.com')).toBe(false);
+    expect(verifyLinearAuthChallenge(ch.token, solution + 1, '192.0.2.1:user@example.com')).toBe(
+      false,
+    );
+    expect(
+      verifyLinearAuthChallenge(ch.token + 'tampered', solution, '192.0.2.1:user@example.com'),
+    ).toBe(false);
+    expect(verifyLinearAuthChallenge(ch.token, solution, '192.0.2.1:other@example.com')).toBe(
+      false,
+    );
   });
 });

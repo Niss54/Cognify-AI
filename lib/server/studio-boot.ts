@@ -408,7 +408,7 @@ async function validateBootConfiguration(): Promise<void> {
   const { judgeConfig, judgeAuthMethod } = await import('@/lib/server/identity/host/judge');
   const google = googleConfig();
   const github = githubConfig();
-  const judge = judgeConfig();
+  const judge = await judgeConfig();
   if (google || github || judge || isNeonAuthConfigured()) {
     const {
       configureOwnerAuthentication,

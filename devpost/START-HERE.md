@@ -1,15 +1,21 @@
-# Cognify AI | Motion Lab (Companion Package)
+# Cognify AI for ConstructEd 2026
 
-> **Primary ConstructEd 2026 entry:** See [studio/START-HERE.md](studio/START-HERE.md) and [studio/DEVPOST.md](studio/DEVPOST.md) for the full **Cognify AI (Full Studio featuring Motion Lab)** submission package. This folder holds the standalone browser-only **Motion Lab** companion module and its alternate 3-minute walkthrough video.
+Use the full Studio entry with Motion Lab. Both folders contain the same project name, pitch, story and cover.
 
-## Play the standalone demo
+1. Copy the name and pitch from [DEVPOST.md](DEVPOST.md). The pitch uses 142 of the 200 characters available.
+2. Upload [Cover.png](Cover.png) as the thumbnail. It is 1536 × 1024, the 3:2 ratio requested by Devpost.
+3. Paste [PROJECT-STORY.md](PROJECT-STORY.md) into **About the project**. It starts with the seven headings in the Devpost form.
+4. Add [the Studio video](https://youtu.be/FqiE2mQkjD0) and six images from [studio/gallery](studio/gallery/) in this order, **01, 02, 03, 04, 06, 08**. [The gallery guide](studio/START-HERE.md) includes captions and the judge walkthrough.
+5. Include [Studio](https://cognifier.in/), [Motion Lab](https://cognifier.in/motion/index.html) and [GitHub](https://github.com/Niss54/Cognify-AI). The [pilot plan](PILOT.md) and [empty scoring sheet](pilot-scores.csv) describe the proposed evaluation.
 
-[Watch Motion Lab on YouTube](https://youtu.be/X3y8pVRzeqE) ([Watch Full Studio Primary Demo](https://youtu.be/FqiE2mQkjD0)), open **site/index.html** in a browser, or watch **Cognify-AI-ConstructEd.mp4**. Captions are burned in; **Cognify-English.srt** is included for accessibility or editing.
+## Additional info
 
-For a quick run, pick **Atlas**, choose **The line is higher.**, then predict **Pip**. Play to `12 s` and advance **+1 s**. Pick **Tank A** and enter `3` and `1`. Review the evidence and open **Plan follow-up in Cognify**.
+Use the offline judge ZIP, `Cognify-Studio-Devpost.zip`, in the 35 MB upload field. The Studio demo link is [Cognify AI Studio](https://youtu.be/FqiE2mQkjD0). The offline player and Motion Lab require no account. Do not put account credentials in the submission.
 
-## Notes
+## Which files belong in the gallery?
 
-- **Cover.png** and `gallery/01-start.png`–`08-390-race.png` cover the standalone Motion Lab walkthrough.
-- **PILOT.md** and **pilot-scores.csv** describe the proposed classroom study shared by both the studio and Motion Lab. No student trials are claimed.
-- Check the [event requirements](https://constructed-2026.devpost.com/) and [rules](https://constructed-2026.devpost.com/rules) before submitting.
+Start with the rover race. The dashboard makes more sense once the viewer has a question to answer. Use the architecture image last. Keep [gallery](gallery/) as an optional set of Motion Lab close-ups, including mobile.
+
+The old PowerPoint menu screenshot repeats the lesson slide and its small text is hard to read. Studio still offers both export modes. The archived example PPTX contains local links on slides 2 and 4. Leave that file out of the public submission. Use [the offline classroom](studio/Rover-Player.html) to demonstrate the interactive content.
+
+The Studio walkthrough is the primary video. The video and captions in this parent folder cover Motion Lab separately. Existing recordings show an earlier interface.

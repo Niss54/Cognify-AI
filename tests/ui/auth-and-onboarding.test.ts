@@ -54,8 +54,8 @@ describe('user-profile classroom role & personalization', () => {
   });
 });
 
-describe('AuthForm ChatGPT UI, Judge Demo fill, and OTP flow', () => {
-  it('renders Google, GitHub, email-first step, OTP mode, and fills Judge credentials', async () => {
+describe('AuthForm ChatGPT UI, private demo access, and OTP flow', () => {
+  it('renders Google, GitHub, email-first step, OTP mode, without exposing demo credentials', async () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       if (String(input).includes('/api/auth/session')) {
         return new Response(
@@ -100,9 +100,9 @@ describe('AuthForm ChatGPT UI, Judge Demo fill, and OTP flow', () => {
     // Judge demo credentials must NOT be rendered anywhere in the public auth UI
     expect(container.querySelector('[data-testid="auth-judge-toggle"]')).toBeNull();
     expect(container.querySelector('[data-testid="auth-judge-box"]')).toBeNull();
-    expect(container.textContent).not.toContain('judge@cognifier.in');
-    expect(container.textContent).not.toContain('CognifyJudge#2026');
 
+    expect(container.querySelector('input[type=email]')?.getAttribute('value') || '').toBe('');
+    expect(container.querySelector('input[type=password]')).toBeNull();
     // Enter an email and click Continue to reach Password / Email OTP tabs
     const emailInput = container.querySelector<HTMLInputElement>(
       '[data-testid="auth-email-input"]',

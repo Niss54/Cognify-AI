@@ -1,25 +1,35 @@
-# Cognify AI | ConstructEd 2026 Judge Guide
+# Cognify AI | Beyond the correct answer
 
-This folder (`devpost/studio/`) is the **primary ConstructEd 2026 submission package**: **Cognify AI (Full Studio featuring Motion Lab)**.
+[Open Studio](https://cognifier.in/) · [Try Motion Lab](https://cognifier.in/motion/index.html) · [Watch the three-minute demo](https://youtu.be/FqiE2mQkjD0)
 
-## Try it quickly
+## Try it in 90 seconds
 
-1. **Watch the 3-minute demos:** [Full Studio on YouTube](https://youtu.be/FqiE2mQkjD0) (local MP4: [Cognify-AI-Studio.mp4](Cognify-AI-Studio.mp4)) · [Motion Lab companion on YouTube](https://youtu.be/X3y8pVRzeqE) (local MP4: [../Cognify-AI-ConstructEd.mp4](../Cognify-AI-ConstructEd.mp4)). English captions are burned in; [Cognify-English.srt](Cognify-English.srt) is included for accessibility or editing.
-2. **Open the live app:** Visit [https://cognifier.in/](https://cognifier.in/) for the AI classroom studio (private **Judge Demo Login** — hidden from website UI: click **Log in**, enter `judge@cognifier.in` → **Continue** → Password `CognifyJudge#2026`), or click **Motion Lab** (direct link: [https://cognifier.in/motion/index.html](https://cognifier.in/motion/index.html)) for the zero-signup offline diagnostic activity.
-3. **Run the offline artifacts locally (no account required):**
-   - [Motion-Lab.html](Motion-Lab.html) — standalone reasoning check (try **Atlas** → **The line is higher.** → **Pip** → play to `12 s` and click **+1 s** → **Tank A**, `3` and `1` → **Plan follow-up in Cognify**).
-   - [Rover-Race.html](Rover-Race.html) — standalone 3D canvas rover experiment (`12 s` crossing; swap head start and compare speeds).
-   - [Rover-Lesson.pptx](Rover-Lesson.pptx) — exported 5-slide PowerPoint deck (interactive/quiz slides use placeholders).
-   - [Rover-Classroom.zip](Rover-Classroom.zip) — exported 5-scene classroom archive (use **Import Classroom** inside Cognify AI).
-4. **Review the visuals & study plan:**
-   - Thumbnail: [Cover.png](Cover.png)
-   - Screenshots: [gallery/](gallery/) (`01-preset.png` through `08-pptx.png`)
-   - Proposed evaluation study: [../PILOT.md](../PILOT.md) and [../pilot-scores.csv](../pilot-scores.csv) (no student trials are claimed)
+1. Open [Motion Lab](https://cognifier.in/motion/index.html) or download [Motion-Lab.html](Motion-Lab.html) and open it in a browser. No sign-in or model key is needed.
+2. Pick **Atlas**, then **The line is higher**. The first answer is right. Move the head start to Pip and pick **Pip**.
+3. Move the slider to **12 s**. Both rovers are at 24 m. Advance one second. Atlas reaches 26 m while Pip reaches 25 m.
+4. In Motion Lab, choose **Tank A** and enter **3** and **1** L/min. Read the report. It shows a mistake on the graph alongside a correct calculation.
+5. On the hosted page, choose **Open goal in AI classroom**. Studio opens with an editable teaching goal. On the offline page, use **Plan follow-up in Cognify** to see the exercise locally.
+6. Try the same race again with **Atlas**, **The line is steeper**, **Atlas**. Compare the two reports. The same first choice leads to different evidence.
 
-## Notes for Devpost upload
+## Explore the full classroom
 
-- Copy the title, tagline, write-up, and AI disclosure from [DEVPOST.md](DEVPOST.md) (also mirrored with full rubric mapping in [../../CONSTRUCTED_2026.md](../../CONSTRUCTED_2026.md)).
-- Set the demo video URL to `https://youtu.be/FqiE2mQkjD0` (and optionally link the Motion Lab walkthrough `https://youtu.be/X3y8pVRzeqE` in the story links; verify signed-out playback before submitting).
-- Upload `Cover.png` and `gallery/01-preset.png`–`08-pptx.png` in order.
-- Set the GitHub repo URL to `https://github.com/Niss54/Cognify-AI` and the prototype URL to `https://cognifier.in/` (plus note `https://cognifier.in/motion/index.html` for instant zero-login review).
-- The standalone Motion Lab companion write-up and alternate 3-minute walkthrough live in [../DEVPOST.md](../DEVPOST.md) and [../site/index.html](../site/index.html).
+Download [Rover-Player.html](Rover-Player.html) and open it locally for all five scenes. Use **Next** to reach the interactive race. Press **Play** or **Swap lead**, then try the quiz and design a fair race. The player is a saved example. Creating a new AI lesson requires the online Studio.
+
+The classroom opens with Pip ahead. Motion Lab first gives Atlas the lead, then switches it to Pip. Read the tank values in each activity because the labels are reversed.
+
+For editing, use **My courses** and **Import Classroom** with [Rover-Classroom.zip](Rover-Classroom.zip) in Studio. This is a separate path from opening the offline player. The video shows an earlier Studio interface. The current workbench appears in gallery image 02.
+
+## Gallery order and captions
+
+Use [Cover.png](Cover.png) for the separate 3:2 thumbnail. The six gallery slots go to **01, 02, 03, 04, 06 and 08** in that order. The screenshots show a scripted example.
+
+| File | Caption |
+| --- | --- |
+| [01 · Rover race](gallery/01-rovers.png) | Pip leads by six metres. Is that enough to know who is faster? |
+| [02 · Studio](gallery/02-studio.png) | A teacher turns that question into a lesson prompt in Cognify AI. |
+| [03 · Switch](gallery/03-switch.png) | The first answer was correct. Now the other rover gets the head start. |
+| [04 · Crossing](gallery/04-crossing.png) | Both reach 24 metres. Step forward one second to see who gains ground. |
+| [06 · Report](gallery/06-report.png) | The student followed the higher line but calculated both rates correctly. What would you ask next? |
+| [08 · Architecture](gallery/08-architecture.png) | The experiment runs offline. A teacher can pass a preset goal to Studio without sending the answers. |
+
+Keep [05 · Water tanks](gallery/05-transfer.png) and [07 · Design challenge](gallery/07-challenge.png) as alternates. The report already shows the tank calculation, and the classroom player includes the final design challenge.

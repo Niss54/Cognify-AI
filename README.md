@@ -1,26 +1,26 @@
-# Cognify AI | Interactive classroom
+# Cognify AI | Beyond the correct answer
 
-**ConstructEd 2026 (Primary Entry — Full Studio featuring Motion Lab)** · [Live App](https://cognifier.in/) · [Motion Lab](https://cognifier.in/motion/index.html) · [Demo video (Studio)](https://youtu.be/FqiE2mQkjD0) · [Motion Lab video](https://youtu.be/X3y8pVRzeqE) · [Local MP4](devpost/studio/Cognify-AI-Studio.mp4) · [Judge guide](devpost/studio/START-HERE.md) · [Interactive race](devpost/studio/Rover-Race.html) · [Offline Motion Lab](devpost/studio/Motion-Lab.html)
+[Open Studio](https://cognifier.in/) · [Try Motion Lab](https://cognifier.in/motion/index.html) · [Watch the demo](https://youtu.be/FqiE2mQkjD0) · [Android v1.3 debug APK](https://github.com/Niss54/Cognify-AI/releases/tag/v1.3-android) · [Judge guide](devpost/studio/START-HERE.md)
 
-Open Cognify AI and choose **Import Classroom** to load [the five-scene classroom](devpost/studio/Rover-Classroom.zip). Start with a prediction, replay the experiment, compare evidence and try the water tank quiz. The [slide deck](devpost/studio/Rover-Lesson.pptx) has placeholders for interactive activities.
+Two students pick the right rover. One looks at height, the other at slope. Cognify AI lets teachers change the race to reveal the difference.
 
-Two students can pick the faster rover for different reasons. Change who starts ahead and ask them to predict again. Replay the crossing, test the idea with water tanks and review the evidence in the teacher report.
+![The saved Cognify classroom at six seconds. Pip is ahead of Atlas.](devpost/studio/gallery/01-rovers.png)
 
-Open [devpost/studio/Motion-Lab.html](devpost/studio/Motion-Lab.html) directly in a browser (no sign-in required), or use the **Motion Lab** pill on [https://cognifier.in/](https://cognifier.in/) (`/motion/index.html`), which passes a preset teaching goal back to the studio via `/?motion=<goal>`.
+**Try it in 90 seconds.** Open [Motion Lab](https://cognifier.in/motion/index.html). Pick Atlas because its line is higher. Swap the lead, then replay the race. At 12 seconds both rovers reach 24 metres. Step forward one second. Which part of the graph tells you who is faster?
+
+## System architecture
+
+![Cognify AI architecture. Motion Lab checks predictions on the device. A teacher can send a preset goal to the online Studio, which coordinates agents, plays scenes and exports lessons.](devpost/studio/gallery/08-architecture.png)
+
+[Motion Lab](public/motion/engine.js) checks the two choices and the selected reason locally. The hosted report can send [one of three preset goals](lib/motion/follow-up-goals.ts) into Studio. The teacher reviews the prompt before generation. This handoff carries no student answers.
 
 ## Studio
 
-The Next.js multi-agent classroom studio powers full AI course generation and interactive playback, while **Motion Lab** also runs independently in the browser.
+Start with a question or upload teaching material. Edit the outline, run a discussion with the AI teacher and classmates, then pause for an experiment or quiz.
 
-<p align="center">
-  <img src="assets/banner.png" alt="Cognify AI — Multi-Agent Interactive Classroom Platform" width="760"/>
-</p>
-
-<h1 align="center">Cognify AI</h1>
-
-<p align="center">
-  <strong>Turn any topic, question, or handout into a live, multi-agent interactive classroom — built by NISS.</strong>
-</p>
+- **Offline** · Download [the five-scene classroom player](devpost/studio/Rover-Player.html) or [Motion Lab](devpost/studio/Motion-Lab.html) and open the HTML file locally.
+- **Editable lesson** · In Studio, open **My courses** and use **Import Classroom** with [Rover-Classroom.zip](devpost/studio/Rover-Classroom.zip).
+- **Walkthroughs** · [Studio video](devpost/studio/Cognify-AI-Studio.mp4) and [Motion Lab video](https://youtu.be/X3y8pVRzeqE). The recordings show an earlier version of the interface.
 
 <p align="center">
   <img src="https://img.shields.io/badge/Built_by-NISS-0F172A?style=for-the-badge" alt="Built by NISS"/>
@@ -38,21 +38,9 @@ The Next.js multi-agent classroom studio powers full AI course generation and in
 
 ---
 
-## Earlier studio features
+## ConstructEd 2026
 
-Modern learning tools routinely reward *fast right answers* while leaving shallow conceptual understanding unchecked. **Cognify AI** approaches learning from the opposite direction: instead of handing learners static answers or passive video lectures, it synthesizes a complete **multi-agent interactive classroom** tailored to a learner's topic, uploaded PDF/handout, or project goal.
-
-Cognify AI directly addresses all three thematic pillars of **[ConstructEd 2026](https://constructed-2026.devpost.com/)** (*"Build beyond the right answer to construct a new educational future"*):
-
-| ConstructEd Pillar | How Cognify AI Delivers It |
-| --- | --- |
-| **Understand & Diagnose** | Generates diagnostic quizzes (single-choice, multi-select, short-answer) with AI grading and targeted explanations, tracks learner runtime state across scenes, and lets learners question specific slide elements or live simulation DOM states during discussion. |
-| **Explain & Explore** | Produces visual slides synced with live spotlight/laser visual cues, SVG whiteboard derivations, 3D WebGL scenes, interactive HTML physics/CS simulations, mind maps, coding sandboxes, and procedural vocational training workflows. |
-| **Support & Empower** | Pairs learners with an AI Teacher and simulated AI Classmates (e.g., curious questioner, synthesizer, note-taker) in Socratic discussions, plus milestone-driven **Project-Based Learning (PBL)** workspaces with sandboxed project files, checkpoints, and reflective learning reports. |
-
-> See [CONSTRUCTED_2026.md](./CONSTRUCTED_2026.md) for the complete Devpost submission write-up, judging rubric mapping, AI disclosure, and setup checklist.
-
----
+The [project story](devpost/studio/PROJECT-STORY.md) follows two students who both choose Atlas. The [evaluation plan](devpost/PILOT.md) asks whether they can explain a new graph the next day. The [submission guide](CONSTRUCTED_2026.md) covers the prototype, checks and AI disclosure.
 
 ## Showcase & Interactive Modes
 
@@ -147,7 +135,7 @@ Cognify AI directly addresses all three thematic pillars of **[ConstructEd 2026]
 
 ---
 
-## Architecture & Repository Layout
+## Repository layout
 
 ```text
 Cognify AI/
@@ -250,10 +238,3 @@ node --import tsx --import ./eval/shared/node-conditions.mjs scripts/neon-bootst
 
 - **Project credit** · **NISS**
 - **AI Transparency (ConstructEd 2026)**: Generative AI and AI coding assistants were used to assist in classroom agent prompt engineering, UI implementation and refactoring, debugging, static asset synthesis, deployment setup, lesson content drafting, documentation, and demo video production. All runtime behavior, persistence boundaries, and test expectations remain structured around deterministic state machines (`lib/playback/`, `lib/action/`) and schema validation. Motion Lab's diagnostic logic runs deterministically in the browser with no model calls.
-
----
-
-## ConstructEd 2026 entry
-
-See the [project story](devpost/studio/DEVPOST.md), [narration](devpost/studio/VIDEO-SCRIPT.md) and [evaluation plan](devpost/PILOT.md). Run `npm run test:motion` to test the model and `npm run build:motion` to refresh the offline lesson.
-

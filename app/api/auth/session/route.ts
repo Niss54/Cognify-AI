@@ -61,7 +61,7 @@ export async function GET(request: NextRequest) {
   } catch {
     github = null;
   }
-  const judge = judgeConfig();
+  const judge = await judgeConfig();
   const githubSession = github
     ? await readGitHubSession(github, request.cookies.get(github.cookie)?.value)
     : null;
