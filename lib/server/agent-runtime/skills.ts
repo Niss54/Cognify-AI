@@ -263,10 +263,30 @@ let classroomCache: LoadedSkill[] | null = null;
 export async function listClassroomSkills(): Promise<LoadedSkill[]> {
   return (classroomCache ??= await loadBuiltinSkills(agentRuntimeConfig.classroomSkillsDir));
 }
-/** Builtins plus the current owner's user-authored skills (cached with fast timeout fallback). */
-export async function listSkills(ownerId?: string): Promise<LoadedSkill[]> {
+/** Builtins plus the current owner's user-authored skills (cached with fast timeout fallback unless `fresh` is set). */
+export async function listSkills(
+  ownerId?: string,
+  options?: { fresh?: boolean },
+): Promise<LoadedSkill[]> {
   const builtins = await listBuiltinSkills();
   if (!ownerId) return builtins;
+  const fresh = options?.fresh === true;
+  if (fresh) {
+    const raw = await listUserSkills(ownerId);
+    const userSkills = raw.map((skill) => ({
+      id: skill.id,
+      name: skill.name,
+      title: skill.title,
+      description: skill.description,
+      content: wrapUserSkillContent(skill.content),
+      filePath: `${USER_SKILL_VIRTUAL_ROOT}/${skill.id}/SKILL.md`,
+      virtualFileContent: virtualSkillFile(skill),
+      constraints: null,
+      source: 'user' as const,
+    }));
+    userSkillsCache.set(ownerId, { loadedAt: Date.now(), skills: userSkills });
+    return [...builtins, ...userSkills];
+  }
   const cached = userSkillsCache.get(ownerId);
   if (cached && Date.now() - cached.loadedAt < USER_SKILLS_CACHE_TTL_MS) {
     return [...builtins, ...cached.skills];
@@ -364,7 +384,7 @@ export async function findSkill(
   ownerId?: string,
 ): Promise<LoadedSkill | null> {
   if (!ref) return null;
-  const all = await listSkills(ownerId);
+  const all = await listSkills(ownerId, { fresh: true });
   return all.find((s) => matchesSkillRef(s, ref)) ?? null;
 }
 /**

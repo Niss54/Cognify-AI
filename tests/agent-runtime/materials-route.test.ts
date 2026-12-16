@@ -293,7 +293,7 @@ describe('POST /api/materials',  () => {
       new NextRequest('http://localhost/api/materials?extract=false', {
         method: 'POST',
         headers: { 'content-type': 'application/pdf', 'x-material-filename': 'a.pdf' },
-        body: Buffer.from('hello') as BodyInit,
+        body: Buffer.from('%PDF-') as BodyInit,
       }),
     );
     expect(response.status).toBe(201);
@@ -311,7 +311,7 @@ describe('POST /api/materials',  () => {
       new NextRequest('http://localhost/api/materials', {
         method: 'POST',
         headers: { 'content-type': 'application/pdf', 'x-material-filename': 'a.pdf' },
-        body: Buffer.from('hello'),
+        body: Buffer.from('%PDF-'),
       }),
     );
     expect(response.status).toBe(201);
@@ -333,7 +333,7 @@ describe('POST /api/materials',  () => {
       new NextRequest('http://localhost/api/materials', {
         method: 'POST',
         headers: { 'content-type': 'application/pdf', 'x-material-filename': 'a.pdf' },
-        body: Buffer.from('hello'),
+        body: Buffer.from('%PDF-'),
       }),
     );
     expect(response.status).toBe(500);
@@ -347,7 +347,7 @@ describe('POST /api/materials',  () => {
     // Persistence owns the locked ready/uploading recheck and invokes cleanup only if safe.
   });
   it('uploads raw bytes into the owner library and returns the flat 201 view', async  () => {
-    const response = await post(Buffer.from('hello'));
+    const response = await post(Buffer.from('%PDF-'));
     expect(response.status).toBe(201);
     const body = (await response.json()) as {
       materialId: string;
@@ -387,7 +387,7 @@ describe('POST /api/materials',  () => {
       expect.any(Buffer),
       'application/pdf',
     );
-    expect((mocks.allocateOwnerMaterialBytes.mock.calls[0]![2] as Buffer).toString()).toBe('hello');
+    expect((mocks.allocateOwnerMaterialBytes.mock.calls[0]![2] as Buffer).toString()).toBe('%PDF-');
     expect(mocks.publishOwnerMaterialUpload).toHaveBeenCalledWith(
       expect.anything(),
       'owner-1',
@@ -498,7 +498,7 @@ describe('POST /api/materials',  () => {
   it('answers 429 when the owner quota is exceeded', async  () => {
     const { MaterialQuotaExceededError } = await import('@/lib/persistence/owner-materials');
     mocks.registerOwnerMaterial.mockRejectedValue(new MaterialQuotaExceededError('bytes', 1024));
-    const response = await post(Buffer.from('hello'));
+    const response = await post(Buffer.from('%PDF-'));
     expect(response.status).toBe(429);
     // The reclaim of stale uploads is a separate pre-step; the quota rejection
     // itself never touches the byte store.
@@ -513,7 +513,7 @@ describe('POST /api/materials',  () => {
   }
   it('abandons the reservation and answers 500 when the allocation fails', async  () => {
     mocks.allocateOwnerMaterialBytes.mockRejectedValue(new Error('asset registry unavailable'));
-    const response = await post(Buffer.from('hello'));
+    const response = await post(Buffer.from('%PDF-'));
     expect(response.status).toBe(500);
     await expect(response.json()).resolves.toMatchObject({ errorCode: 'INTERNAL_ERROR' });
     expect(mocks.publishOwnerMaterialUpload).not.toHaveBeenCalled();
@@ -527,7 +527,7 @@ describe('POST /api/materials',  () => {
   it('answers 507 and abandons the reservation when the pool quota has no room', async  () => {
     const { AssetQuotaExceededError } = await import('@cognify-ai/storage');
     mocks.allocateOwnerMaterialBytes.mockRejectedValue(new AssetQuotaExceededError());
-    const response = await post(Buffer.from('hello'));
+    const response = await post(Buffer.from('%PDF-'));
     expect(response.status).toBe(507);
     await expect(response.json()).resolves.toMatchObject({ errorCode: 'ASSET_QUOTA_EXCEEDED' });
     expect(mocks.publishOwnerMaterialUpload).not.toHaveBeenCalled();
@@ -538,7 +538,7 @@ describe('POST /api/materials',  () => {
     // Including a publication that may have committed before its answer was
     // lost: the abandon only matches a row still uploading.
     mocks.publishOwnerMaterialUpload.mockRejectedValue(new Error('connection reset'));
-    const response = await post(Buffer.from('hello'));
+    const response = await post(Buffer.from('%PDF-'));
     expect(response.status).toBe(500);
     await expect(response.json()).resolves.toMatchObject({ errorCode: 'INTERNAL_ERROR' });
     expect(mocks.abandonOwnerMaterial).toHaveBeenCalled();
@@ -546,7 +546,7 @@ describe('POST /api/materials',  () => {
   });
   it('answers 500 and abandons the reservation when the publication is refused', async  () => {
     mocks.publishOwnerMaterialUpload.mockResolvedValue('refused');
-    const response = await post(Buffer.from('hello'));
+    const response = await post(Buffer.from('%PDF-'));
     expect(response.status).toBe(500);
     await expect(response.json()).resolves.toMatchObject({ errorCode: 'INTERNAL_ERROR' });
     expect(mocks.abandonOwnerMaterial).toHaveBeenCalled();
@@ -555,7 +555,7 @@ describe('POST /api/materials',  () => {
   it('answers 403 OWNER_RETIRED when the owner was claimed before the publication', async  () => {
     const { OwnerRetiredError } = await import('@/lib/persistence/owner-merges');
     mocks.publishOwnerMaterialUpload.mockRejectedValue(new OwnerRetiredError('owner-1'));
-    const response = await post(Buffer.from('hello'));
+    const response = await post(Buffer.from('%PDF-'));
     expect(response.status).toBe(403);
     await expect(response.json()).resolves.toMatchObject({ error: { code: 'OWNER_RETIRED' } });
     expect(mocks.abandonOwnerMaterial).toHaveBeenCalled();
@@ -564,7 +564,7 @@ describe('POST /api/materials',  () => {
   it('answers 503 OWNER_BUSY when the owner fence times out at the allocation', async  () => {
     const { OwnerBusyError } = await import('@/lib/persistence/owner-merges');
     mocks.allocateOwnerMaterialBytes.mockRejectedValue(new OwnerBusyError());
-    const response = await post(Buffer.from('hello'));
+    const response = await post(Buffer.from('%PDF-'));
     expect(response.status).toBe(503);
     await expect(response.json()).resolves.toMatchObject({ error: { code: 'OWNER_BUSY' } });
     expect(mocks.abandonOwnerMaterial).toHaveBeenCalled();
@@ -581,7 +581,7 @@ describe('POST /api/materials',  () => {
       new NextRequest('http://localhost/api/materials', {
         method: 'POST',
         headers: { 'content-type': 'application/pdf', 'x-material-filename': 'a.pdf' },
-        body: Buffer.from('hello'),
+        body: Buffer.from('%PDF-'),
       }),
     );
     expect(response.status).toBe(201);

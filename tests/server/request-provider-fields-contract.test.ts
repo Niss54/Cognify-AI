@@ -43,7 +43,7 @@ const json = (value: unknown) =>
 const form = (key: string, value: string | File) => {
   const data = new FormData();
   data.set('audio', new File(['audio'], 'audio.wav'));
-  data.set('pdf', new File(['pdf'], 'file.pdf'));
+  data.set('pdf', new File(['%PDF-1.4\npdf'], 'file.pdf'));
   data.set(key, value);
   return new Request(url, { method: 'POST', body: data }) as NextRequest;
 };

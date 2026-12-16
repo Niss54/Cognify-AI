@@ -69,7 +69,7 @@ function documentSlot(baseUrl: string) {
 }
 async function postParsePdf(fields: Record<string, string> = {}) {
   const form = new FormData();
-  form.append('pdf', new File([new Uint8Array([0x25, 0x50, 0x44, 0x46])], 'doc.pdf'));
+  form.append('pdf', new File([new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d, 0x31, 0x2e, 0x34])], 'doc.pdf'));
   for (const [key, value] of Object.entries(fields)) form.append(key, value);
   const request = new Request('http://localhost/api/parse-pdf', { method: 'POST', body: form });
   const res = await POST(request as unknown as NextRequest);

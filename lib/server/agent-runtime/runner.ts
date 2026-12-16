@@ -1552,7 +1552,7 @@ async function executeSession(
           signal: abort.signal,
         })
       : null;
-    let installedSkills = teaching ? [] : await listSkills(meta.ownerId);
+    let installedSkills = teaching ? [] : await listSkills(meta.ownerId, { fresh: true });
     const requestedSkill = teaching ? null : await findSkill(meta.skillId, meta.ownerId);
     const deletedSkill =
       !teaching && meta.skillId?.startsWith('usk_') && !requestedSkill

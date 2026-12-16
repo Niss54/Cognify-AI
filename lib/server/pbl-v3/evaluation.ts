@@ -154,7 +154,7 @@ def diagnose(raw):
  for pattern in patterns:
   for m in re.finditer(pattern,text):
    if m[1].endswith('.py') and not re.search(r'(?:SyntaxError|IndentationError|TabError):',text): continue
-   if m[1].endswith('.java') and re.fullmatch(r'(?:\\[ERROR\\]\\s+)?\\s*at\\s+[^\\s(]+\\([^]*\\.java:\\d+\\)\\s*',m[0]): continue
+   if m[1].endswith('.java') and re.fullmatch(r'(?:\\[ERROR\\]\\s+)?\\s*at\\s+[^\\s(]+\\([^)]*\\.java:\\d+\\)\\s*',m[0]): continue
    compilation=True; path=os.path.relpath(os.path.realpath(m[1].strip()),os.getcwd())
    if path=='..' or path.startswith('../'): continue
    line=int(m[2] or m[3]); message=m[4] if path.endswith('.java') else ''
@@ -202,13 +202,13 @@ ${
 `
     : ''
 }  if spec.get('prepare'):
-   code,_,locations=run(spec['prepare'],literal=spec.get('prepareLiteralArgIndexes',)); build=code==0
+   code,_,locations=run(spec['prepare'],literal=spec.get('prepareLiteralArgIndexes',())); build=code==0
    if not build: buildReason='build'
   for case in spec['cases']:
    observed=None; exitCode=None; reason='not_run'
    if build:
     try:
-     exitCode,observed,diagnostic=run(case['argv'],case.get('stdin',''),case.get('literalArgIndexes',)); locations.extend(diagnostic)
+     exitCode,observed,diagnostic=run(case['argv'],case.get('stdin',''),case.get('literalArgIndexes',())); locations.extend(diagnostic)
      reason='execution' if exitCode else ('output' if observed is None else None)
     except subprocess.TimeoutExpired: reason='timeout'
     except (OSError,UnicodeError): reason='environment'

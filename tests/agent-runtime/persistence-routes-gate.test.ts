@@ -261,7 +261,7 @@ const ROUTES: RouteCase[] = [
         new NextRequest(`http://localhost/api/materials?sessionId=${SESSION_ID}`, {
           method: 'POST',
           headers: { 'content-type': 'application/pdf', 'x-material-filename': 'notes.pdf' },
-          body: Buffer.from('hello'),
+          body: Buffer.from('%PDF-'),
         }),
       ),
     happyStatus: 201,

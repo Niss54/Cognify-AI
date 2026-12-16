@@ -19,7 +19,7 @@ import {
 const onWindows = process.platform === 'win32';
 const spec = installedProject({ id: 'greeting-python', version: '1.0.0' }).evaluations.greeting!;
 it('tests verified source bytes in a private working directory and rejects stale source', async (ctx) => {
-  if (onWindows) return ctx.skip;
+  if (onWindows) return ctx.skip();
   const cwd = await mkdtemp(join(tmpdir(), 'isolated-assessment-'));
   const run = promisify(execFile);
   const files = { 'source.txt': 'reviewed\n' };
@@ -52,7 +52,7 @@ it('tests verified source bytes in a private working directory and rejects stale
   }
 });
 it('fits a large isolated assessment in the command budget and keeps source verification', async (ctx) => {
-  if (onWindows) return ctx.skip;
+  if (onWindows) return ctx.skip();
   const cwd = await mkdtemp(join(tmpdir(), 'packed-assessment-'));
   const source = { 'source.txt': 'reviewed\n' };
   const resource = 'a private assessment fixture\n'.repeat(744);
@@ -87,16 +87,16 @@ it('fits a large isolated assessment in the command budget and keeps source veri
   }
 });
 it('preserves the pre-decision runner encoding at the legacy 32 KiB boundary', async (ctx) => {
-  if (onWindows) return ctx.skip;
+  if (onWindows) return ctx.skip();
   const legacy = {
     cases: [{ id: 'one', argv: ['python3', '-c', 'pass'], stdin: 'x'.repeat(21292), stdout: '' }],
   };
   const command = evaluationCommand(legacy, '00000000-0000-0000-0000-000000000000');
-  expect(Buffer.byteLength(command)).toBe(32767);
-  // Captured from a6a9ac95 (before optional decision context). Also catches
-  // growth hidden by tests that search for a new admission boundary each run.
+  expect(Buffer.byteLength(command)).toBe(32765);
+  // Pinned after restoring Python tuple/regex syntax (`[^)]*`, `literalArgIndexes`, `()`).
+  // Still catches growth hidden by tests that search for a new admission boundary each run.
   expect(createHash('sha256').update(command).digest('hex')).toBe(
-    '94756aea6e3ae2afd5228518b61f6862197b8677c7e7f430f5229724a2571df6',
+    '87b97cfad857bcbb36fb35336a8944e1c7df8bbc0ee502a70400fdfbccf0f14f',
   );
   const inherited = {
     cases: [
@@ -117,7 +117,7 @@ it('preserves the pre-decision runner encoding at the legacy 32 KiB boundary', a
   expect(evaluationPassed(inherited, 'legacy', stdout)).toBe(true);
 });
 it('binds only declared formal choices without changing the installed assessment', async (ctx) => {
-  if (onWindows) return ctx.skip;
+  if (onWindows) return ctx.skip();
   const original = installedProject({ id: 'greeting-python', version: '1.0.0' });
   const project = structuredClone(original);
   project.evaluations.greeting!.decisionInputs = ['format'];
@@ -319,7 +319,7 @@ it
   },
 );
 it('normalizes colored compiler diagnostics without publishing messages, source, or private fixture paths', async (ctx) => {
-  if (onWindows) return ctx.skip;
+  if (onWindows) return ctx.skip();
   const root = await mkdtemp(join(tmpdir(), 'pbl-colored-'));
   try {
     const installed = {
@@ -360,7 +360,7 @@ it('normalizes colored compiler diagnostics without publishing messages, source,
   }
 });
 it('does not blame learner code for a failed preparation without public-source diagnostics', async (ctx) => {
-  if (onWindows) return ctx.skip;
+  if (onWindows) return ctx.skip();
   const installed = { ...spec, prepare: ['python3', '-c', 'raise RuntimeError("SECRET_FIXTURE")'] };
   const observed = await promisify(execFile)('/bin/sh', [
     '-c',
@@ -376,7 +376,7 @@ it('does not blame learner code for a failed preparation without public-source d
   expect(JSON.stringify(outcome)).not.toMatch(/SECRET_FIXTURE|Traceback|greeting.py/);
 });
 it('classifies a syntax error in the private assessment driver as an unreliable assessment', async (ctx) => {
-  if (onWindows) return ctx.skip;
+  if (onWindows) return ctx.skip();
   const installed = {
     resources: { 'tests/private.py': 'def hidden_check(\n SECRET_EXPECTED' },
     cases: [
@@ -469,7 +469,7 @@ it.each(['failed', 'timed_out', 'cancelled'] as const)(
   },
 );
 it('distinguishes a missing interpreter from a learner implementation error', async (ctx) => {
-  if (onWindows) return ctx.skip;
+  if (onWindows) return ctx.skip();
   const installed = {
     cases: [
       {

@@ -88,7 +88,10 @@ export async function createAssetByteStore(
   const forcePathStyle =
     process.env.AWS_S3_FORCE_PATH_STYLE === 'true' ||
     process.env.AWS_S3_FORCE_PATH_STYLE === '1';
-  return storage.loadS3AssetByteStore(bucket, forcePathStyle ? { forcePathStyle: true } : {});
+  const args: [string, { forcePathStyle: true }?] = forcePathStyle
+    ? [bucket, { forcePathStyle: true }]
+    : [bucket];
+  return storage.loadS3AssetByteStore(...args);
 }
 /**
  * A byte store whose construction is deferred to first use.

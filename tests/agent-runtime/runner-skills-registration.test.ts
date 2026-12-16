@@ -118,6 +118,7 @@ vi.mock('@/lib/server/agent-runtime/user-skills', async (importActual) => {
   };
 });
 import { runSession, tagDurableUserMessage } from '@/lib/server/agent-runtime/runner';
+import { invalidateUserSkillsCache } from '@/lib/server/agent-runtime/skills';
 const SESSION_ID = 'session-1';
 /** Mirrors the runner's `WORKER_ID` derivation with the fixed mock uuid. */
 const WORKER_ID = `runner-t:${process.pid}`;
@@ -218,6 +219,7 @@ interface BuildAgentOptions {
 }
 beforeEach( () => {
   vi.clearAllMocks();
+  invalidateUserSkillsCache();
   mocks.findDeletedUserSkill.mockResolvedValue(null);
   mocks.listUserSkills.mockResolvedValue([]);
   mocks.findUserSkillByRef.mockResolvedValue(null);
