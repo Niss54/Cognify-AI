@@ -15,6 +15,7 @@ import { AgentRegistryInit } from '@/components/agent-registry-init';
 import { ModelSettingsInit } from '@/components/model-settings-init';
 import { StorageHealthNotice } from '@/components/storage-health-notice';
 import { PwaRegister } from '@/components/pwa-register';
+import { AppSplashLoader } from '@/components/app-splash-loader';
 import { AccessCodeGuard } from '@/components/access-code-guard';
 import { CognifyHostShellProvider } from '@/components/auth/CognifyHostShellProvider';
 import { loadLocaleResource } from '@/lib/i18n/load-resource';
@@ -46,6 +47,11 @@ import './slide-fonts';
  * `lib/hooks/use-theme.tsx`.
  */
 const THEME_INIT_SCRIPT = `try{var t=localStorage.getItem('theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`;
+/**
+ * Hides the startup splash loader before the first paint when this tab session
+ * has already seen it, avoiding a brief flash on in-session refreshes.
+ */
+const SPLASH_INIT_SCRIPT = `try{if(sessionStorage.getItem('cognify_splash_seen')==='1')document.documentElement.setAttribute('data-splash-done','1')}catch(e){}`;
 // Keep the browser's default cutout avoidance: full-screen routes such as
 // classroom do not yet pad their controls for edge-to-edge rendering.
 export const viewport: Viewport = {
@@ -93,11 +99,13 @@ export default async function RootLayout({
     <html lang={locale} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: SPLASH_INIT_SCRIPT }} />
       </head>
       <body
         className={`${GeistSans.variable} ${GeistMono.variable} antialiased`}
         suppressHydrationWarning
       >
+        <AppSplashLoader />
         <AdaptiveProvider initialMobileLayout={initialMobileLayout}>
           <ThemeProvider>
             <I18nProvider initialLocale={locale} initialResources={resources}>

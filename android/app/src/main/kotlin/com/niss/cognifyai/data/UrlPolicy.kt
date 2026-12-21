@@ -16,6 +16,7 @@ object UrlPolicy {
     const val ROVER_RACE_ASSET_URL = "file:///android_asset/rover-race/index.html"
 
     private val localHttpHosts = setOf("localhost", "127.0.0.1", "10.0.2.2")
+    private val inAppAuthHosts = setOf("github.com", "www.github.com")
 
     /**
      * Validates and normalizes a user-supplied server base URL.
@@ -103,6 +104,20 @@ object UrlPolicy {
         val basePort = effectivePort(baseScheme, base.port)
         val targetPort = effectivePort(targetScheme, target.port)
         return baseScheme == targetScheme && baseHost == targetHost && basePort == targetPort
+    }
+
+    fun isInAppAuthHost(url: String): Boolean {
+        val uri = runCatching { URI(url) }.getOrNull() ?: return false
+        val scheme = uri.scheme?.lowercase() ?: return false
+        val host = uri.host?.lowercase() ?: return false
+        return scheme == "https" && host in inAppAuthHosts
+    }
+
+    fun isGoogleOAuthStart(baseUrl: String, targetUrl: String, method: String?, isForMainFrame: Boolean): Boolean {
+        if (!isForMainFrame || !method.equals("GET", ignoreCase = true)) return false
+        if (!isSameOrigin(baseUrl, targetUrl)) return false
+        val path = runCatching { URI(targetUrl).path }.getOrNull() ?: return false
+        return path == "/api/auth/google"
     }
 
     fun displayHost(url: String): String {

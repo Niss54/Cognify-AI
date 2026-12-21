@@ -60,7 +60,7 @@ jobs:
           body: |
             ## Cognify AI — Android v${{ steps.meta.outputs.version }} (Debug Build)
 
-            Motion Lab now includes the Cognify hexagon logo and light and dark themes. Both Motion Lab and Rover Race are bundled in the APK and can be opened offline.
+            Native app shell with zero browser URL bar on Studio screens, persistent login cookies, in-app GitHub OAuth, keyboard-aware IME padding, full FuzzyText 404 support, and dynamic version display. Motion Lab and Rover Race remain bundled offline inside the APK.
 
             - **File:** `CognifyAI-v${{ steps.meta.outputs.version }}-debug.apk` (${{ steps.meta.outputs.bytes }} bytes)
             - **SHA-256:** `${{ steps.meta.outputs.sha256 }}`

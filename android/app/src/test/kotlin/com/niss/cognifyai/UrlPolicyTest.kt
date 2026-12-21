@@ -89,4 +89,23 @@ class UrlPolicyTest {
         assertTrue(UrlPolicy.isSameOrigin(UrlPolicy.DEFAULT_PRODUCTION_URL, "${UrlPolicy.DEFAULT_PRODUCTION_URL}/api/health"))
         assertEquals("cognify-ai-production.up.railway.app", UrlPolicy.displayHost(UrlPolicy.DEFAULT_PRODUCTION_URL))
     }
+
+    @Test
+    fun isInAppAuthHost_allowsHttpsGithubOnly() {
+        assertTrue(UrlPolicy.isInAppAuthHost("https://github.com/login/oauth/authorize?client_id=abc"))
+        assertTrue(UrlPolicy.isInAppAuthHost("https://www.github.com/login"))
+        assertFalse(UrlPolicy.isInAppAuthHost("http://github.com/login"))
+        assertFalse(UrlPolicy.isInAppAuthHost("https://accounts.google.com/o/oauth2/v2/auth"))
+        assertFalse(UrlPolicy.isInAppAuthHost("https://evilgithub.com/login"))
+    }
+
+    @Test
+    fun isGoogleOAuthStart_matchesSameOriginGetOnly() {
+        val base = UrlPolicy.DEFAULT_PRODUCTION_URL
+        assertTrue(UrlPolicy.isGoogleOAuthStart(base, "$base/api/auth/google", "GET", true))
+        assertFalse(UrlPolicy.isGoogleOAuthStart(base, "$base/api/auth/google?session=1", "POST", true))
+        assertFalse(UrlPolicy.isGoogleOAuthStart(base, "$base/api/auth/google", "GET", false))
+        assertFalse(UrlPolicy.isGoogleOAuthStart(base, "https://other.example.com/api/auth/google", "GET", true))
+        assertFalse(UrlPolicy.isGoogleOAuthStart(base, "$base/api/auth/github", "GET", true))
+    }
 }

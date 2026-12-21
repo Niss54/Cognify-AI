@@ -15,6 +15,9 @@
    Tailwind classes (e.g. bg-violet-600) still get generated. */
 @source "./slide-renderer-demo/**/*.{tsx,ts,jsx,js}";
 @custom-variant dark (&:is(.dark *));
+html[data-splash-done='1'] #cognify-splash {
+  display: none !important;
+}
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

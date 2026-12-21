@@ -2,11 +2,13 @@ package com.niss.cognifyai.ui.studio
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
 import android.net.http.SslError
+import android.view.View
 import android.view.ViewGroup
 import android.webkit.CookieManager
 import android.webkit.PermissionRequest
@@ -31,10 +33,14 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -44,6 +50,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -56,6 +63,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -66,6 +74,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import com.niss.cognifyai.R
 import com.niss.cognifyai.StudioWeb
+import com.niss.cognifyai.data.AppInfo
 import com.niss.cognifyai.data.UrlPolicy
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -79,6 +88,8 @@ fun StudioWebScreen(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    val appVersion = remember(context) { AppInfo.versionName(context) }
+    val surfaceBgArgb = MaterialTheme.colorScheme.background.toArgb()
     val latestOpenExternal by rememberUpdatedState(openExternalInBrowser)
     val latestBaseUrl by rememberUpdatedState(destination.baseUrl)
 
@@ -89,6 +100,8 @@ fun StudioWebScreen(
     var loadProgress by remember(destination.url) { mutableIntStateOf(0) }
     var canGoBack by remember(destination.url) { mutableStateOf(false) }
     var errorMessage by remember(destination.url) { mutableStateOf<String?>(null) }
+    var menuExpanded by remember { mutableStateOf(false) }
+    var pendingGoogleAuthUrl by remember { mutableStateOf<String?>(null) }
 
     var pendingFileCallback by remember { mutableStateOf<ValueCallback<Array<Uri>>?>(null) }
     var pendingAudioRequest by remember { mutableStateOf<PermissionRequest?>(null) }
@@ -121,6 +134,7 @@ fun StudioWebScreen(
 
     DisposableEffect(Unit) {
         onDispose {
+            runCatching { CookieManager.getInstance().flush() }
             pendingFileCallback?.onReceiveValue(null)
             pendingFileCallback = null
             pendingAudioRequest?.deny()
@@ -137,8 +151,36 @@ fun StudioWebScreen(
     val isAssetPage = UrlPolicy.isBundledAssetUrl(currentUrl) || destination.isOfflineAsset
     val canShareOrOpenExternal = !isAssetPage && UrlPolicy.isSafeWebNavigation(currentUrl)
 
+    pendingGoogleAuthUrl?.let { authUrl ->
+        AlertDialog(
+            onDismissRequest = { pendingGoogleAuthUrl = null },
+            title = { Text("Continue with Google") },
+            text = {
+                Text(
+                    "Google sign-in requires your secure system browser. To stay inside the app while signing in, you can use Email or GitHub instead.",
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        pendingGoogleAuthUrl = null
+                        openExternally(context, authUrl)
+                    },
+                ) {
+                    Text("Open browser")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingGoogleAuthUrl = null }) {
+                    Text("Cancel")
+                }
+            },
+        )
+    }
+
     Scaffold(
         modifier = modifier.fillMaxSize(),
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
                 navigationIcon = {
@@ -166,61 +208,75 @@ fun StudioWebScreen(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
-                        Text(
-                            text = UrlPolicy.displayHost(currentUrl),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
+                        // Show offline badge for bundled labs; keep online Studio clean (no browser URL bar).
+                        if (isAssetPage) {
+                            Text(
+                                text = UrlPolicy.displayHost(currentUrl),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
                     }
                 },
                 actions = {
-                    IconButton(
-                        onClick = {
-                            errorMessage = null
-                            isLoading = true
-                            val wv = webViewRef
-                            if (wv != null) {
-                                if (wv.url.isNullOrBlank() || wv.url == "about:blank") {
-                                    wv.loadUrl(destination.url)
-                                } else {
-                                    wv.reload()
-                                }
-                            }
-                        },
-                    ) {
-                        Icon(
-                            painter = painterResource(id = R.drawable.ic_refresh),
-                            contentDescription = "Reload",
-                        )
-                    }
-                    if (canShareOrOpenExternal) {
-                        IconButton(
-                            onClick = {
-                                val shareIntent = Intent(Intent.ACTION_SEND).apply {
-                                    type = "text/plain"
-                                    putExtra(Intent.EXTRA_SUBJECT, pageTitle)
-                                    putExtra(Intent.EXTRA_TEXT, currentUrl)
-                                }
-                                runCatching {
-                                    context.startActivity(Intent.createChooser(shareIntent, "Share link"))
-                                }
-                            },
-                        ) {
+                    Box {
+                        IconButton(onClick = { menuExpanded = true }) {
                             Icon(
-                                painter = painterResource(id = R.drawable.ic_share),
-                                contentDescription = "Share link",
+                                painter = painterResource(id = R.drawable.ic_more_vert),
+                                contentDescription = "More options",
                             )
                         }
-                        IconButton(
-                            onClick = {
-                                openExternally(context, currentUrl)
-                            },
+                        DropdownMenu(
+                            expanded = menuExpanded,
+                            onDismissRequest = { menuExpanded = false },
                         ) {
-                            Icon(
-                                painter = painterResource(id = R.drawable.ic_open_external),
-                                contentDescription = "Open in browser",
+                            DropdownMenuItem(
+                                text = { Text("Reload") },
+                                onClick = {
+                                    menuExpanded = false
+                                    errorMessage = null
+                                    isLoading = true
+                                    val wv = webViewRef
+                                    if (wv != null) {
+                                        if (wv.url.isNullOrBlank() || wv.url == "about:blank") {
+                                            wv.loadUrl(destination.url)
+                                        } else {
+                                            wv.reload()
+                                        }
+                                    }
+                                },
+                            )
+                            if (canShareOrOpenExternal) {
+                                DropdownMenuItem(
+                                    text = { Text("Share") },
+                                    onClick = {
+                                        menuExpanded = false
+                                        val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                                            type = "text/plain"
+                                            putExtra(Intent.EXTRA_SUBJECT, pageTitle)
+                                            putExtra(Intent.EXTRA_TEXT, currentUrl)
+                                        }
+                                        runCatching {
+                                            context.startActivity(Intent.createChooser(shareIntent, "Share"))
+                                        }
+                                    },
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("Open in browser") },
+                                    onClick = {
+                                        menuExpanded = false
+                                        openExternally(context, currentUrl)
+                                    },
+                                )
+                            }
+                            DropdownMenuItem(
+                                text = { Text("Back to Home") },
+                                onClick = {
+                                    menuExpanded = false
+                                    onBack()
+                                },
                             )
                         }
                     }
@@ -234,17 +290,23 @@ fun StudioWebScreen(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding),
+                .padding(innerPadding)
+                .imePadding(),
         ) {
             AndroidView(
                 modifier = Modifier.fillMaxSize(),
+                update = { webView ->
+                    webView.setBackgroundColor(surfaceBgArgb)
+                },
                 factory = { ctx ->
                     WebView(ctx).apply {
                         layoutParams = ViewGroup.LayoutParams(
                             ViewGroup.LayoutParams.MATCH_PARENT,
                             ViewGroup.LayoutParams.MATCH_PARENT,
                         )
-                        configureStudioWebView(this, destination.isOfflineAsset)
+                        setBackgroundColor(surfaceBgArgb)
+                        overScrollMode = View.OVER_SCROLL_NEVER
+                        configureStudioWebView(this, destination.isOfflineAsset, appVersion)
                         CookieManager.getInstance().setAcceptCookie(true)
                         CookieManager.getInstance().setAcceptThirdPartyCookies(this, false)
 
@@ -260,13 +322,17 @@ fun StudioWebScreen(
                                 if (UrlPolicy.isBundledAssetUrl(url)) {
                                     return false
                                 }
-                                // Start OAuth in the browser so it also receives the flow cookie.
-                                if (request.isForMainFrame && request.method == "GET" &&
-                                    request.url.path == "/api/auth/google" && UrlPolicy.isSameOrigin(latestBaseUrl, url)) {
-                                    openExternally(ctx, url)
+                                // Google blocks embedded Android WebViews (disallowed_useragent).
+                                // Ask before leaving the app instead of silently jumping to the browser.
+                                if (UrlPolicy.isGoogleOAuthStart(latestBaseUrl, url, request.method, request.isForMainFrame)) {
+                                    pendingGoogleAuthUrl = url
                                     return true
                                 }
-                                if (!UrlPolicy.isSameOrigin(latestBaseUrl, url) && latestOpenExternal) {
+                                // Keep same-origin Studio pages and GitHub OAuth inside the app.
+                                if (UrlPolicy.isSameOrigin(latestBaseUrl, url) || UrlPolicy.isInAppAuthHost(url)) {
+                                    return false
+                                }
+                                if (latestOpenExternal) {
                                     openExternally(ctx, url)
                                     return true
                                 }
@@ -289,6 +355,7 @@ fun StudioWebScreen(
                                     currentUrl = url
                                 }
                                 canGoBack = view?.canGoBack() == true
+                                runCatching { CookieManager.getInstance().flush() }
                             }
 
                             override fun onReceivedError(
@@ -309,7 +376,8 @@ fun StudioWebScreen(
                                 errorResponse: WebResourceResponse?,
                             ) {
                                 val code = errorResponse?.statusCode ?: 0
-                                if (request?.isForMainFrame == true && code >= 400) {
+                                // Let HTTP 404 render Cognify AI's custom FuzzyText 404 page directly.
+                                if (request?.isForMainFrame == true && code >= 400 && code != 404) {
                                     isLoading = false
                                     errorMessage = "Server returned HTTP $code."
                                 }
@@ -402,12 +470,14 @@ fun StudioWebScreen(
                         progress = { loadProgress / 100f },
                         modifier = Modifier
                             .fillMaxWidth()
+                            .height(2.dp)
                             .align(Alignment.TopCenter),
                     )
                 } else {
                     LinearProgressIndicator(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .height(2.dp)
                             .align(Alignment.TopCenter),
                     )
                 }
@@ -432,10 +502,17 @@ fun StudioWebScreen(
 }
 
 @SuppressLint("SetJavaScriptEnabled")
-private fun configureStudioWebView(webView: WebView, isOfflineAsset: Boolean) {
+private fun configureStudioWebView(
+    webView: WebView,
+    isOfflineAsset: Boolean,
+    appVersion: String,
+) {
     webView.settings.apply {
         javaScriptEnabled = true
         domStorageEnabled = true
+        @Suppress("DEPRECATION")
+        databaseEnabled = true
+        cacheMode = WebSettings.LOAD_DEFAULT
         mediaPlaybackRequiresUserGesture = false
         mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
         allowFileAccess = isOfflineAsset
@@ -451,11 +528,11 @@ private fun configureStudioWebView(webView: WebView, isOfflineAsset: Boolean) {
         builtInZoomControls = false
         displayZoomControls = false
         setSupportZoom(false)
-        userAgentString = "${userAgentString} CognifyAIAndroid/1.2"
+        userAgentString = "$userAgentString CognifyAIAndroid/$appVersion"
     }
 }
 
-private fun openExternally(context: android.content.Context, url: String) {
+private fun openExternally(context: Context, url: String) {
     if (!UrlPolicy.isSafeWebNavigation(url) || UrlPolicy.isBundledAssetUrl(url)) return
     val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
     runCatching { context.startActivity(intent) }

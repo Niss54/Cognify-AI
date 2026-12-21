@@ -26,6 +26,7 @@ import {
 import { toast } from 'sonner';
 import { WorkbenchShellExtensionsProvider } from '@/lib/workbench/shell-extensions';
 import { AuthForm, type AuthSessionStatus } from '@/components/auth/AuthForm';
+import TrueFocus from '@/components/ui/true-focus';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { UserProfileCard } from '@/components/user-profile';
 import {
@@ -598,6 +599,38 @@ function LabsDirectoryView() {
           Direct shortcuts to every Cognify AI screen, lab, and launcher in one place.
         </p>
       </div>
+      <a
+        href="/motion/index.html"
+        data-testid="motion-lab-truefocus-spotlight"
+        className="mb-6 flex flex-col items-center gap-3 rounded-2xl border border-[#722ed1]/20 bg-gradient-to-br from-[#722ed1]/[0.06] via-white to-[#5227ff]/[0.05] px-5 py-7 text-center transition hover:border-[#722ed1]/45 dark:border-[#8b47ea]/25 dark:from-[#722ed1]/15 dark:via-[#232326] dark:to-[#5227ff]/10 dark:hover:border-[#8b47ea]/50"
+      >
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#722ed1]/10 px-3 py-1 text-[11px] font-semibold tracking-wide text-[#722ed1] uppercase dark:bg-[#8b47ea]/20 dark:text-[#c4b5fd]">
+          <FlaskConical className="size-3.5" aria-hidden="true" />
+          Motion Lab · Interactive Physics
+        </span>
+        <div className="my-1 w-full overflow-x-clip py-2">
+          <TrueFocus
+            sentence="Predict Observe Understand"
+            manualMode={false}
+            focusStyle="brackets"
+            easing="smooth"
+            order="sequential"
+            blurAmount={3.5}
+            focusScale={1.04}
+            unfocusedOpacity={0.55}
+            borderColor="#722ed1"
+            glowColor="rgba(114, 46, 209, 0.35)"
+            cornerSize={12}
+            borderWidth={2.5}
+            animationDuration={0.5}
+            pauseBetweenAnimations={1.1}
+            fontSize="clamp(1.2rem, 3.4vw, 1.95rem)"
+          />
+        </div>
+        <span className="text-xs text-muted-foreground">
+          Zero-login distance-time reasoning lab · Click to launch →
+        </span>
+      </a>
       <div className="grid gap-3.5 sm:grid-cols-2">
         {cards.map((card) => {
           const Icon = card.icon;

@@ -27,9 +27,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.niss.cognifyai.data.AppInfo
 import com.niss.cognifyai.data.HealthState
 import com.niss.cognifyai.data.ThemeMode
 import com.niss.cognifyai.data.UrlPolicy
@@ -261,8 +263,9 @@ fun SettingsTab(
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                     )
+                    val appVersion = AppInfo.versionName(LocalContext.current)
                     Text(
-                        text = "Version 1.2 · Built by NISS",
+                        text = "Version $appVersion · Built by NISS",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

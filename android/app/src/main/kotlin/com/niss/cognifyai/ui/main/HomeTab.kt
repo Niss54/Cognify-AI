@@ -36,15 +36,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.niss.cognifyai.R
+import com.niss.cognifyai.data.AppInfo
 import com.niss.cognifyai.data.CognifyDestinations
 import com.niss.cognifyai.data.HealthState
 import com.niss.cognifyai.data.StudioDestination
-import com.niss.cognifyai.data.UrlPolicy
 import com.niss.cognifyai.ui.theme.StatusChecking
 import com.niss.cognifyai.ui.theme.StatusOffline
 import com.niss.cognifyai.ui.theme.StatusOnline
@@ -208,12 +209,13 @@ private fun HeroCard(
                         }
                     }
 
+                    val versionLabel = "v${AppInfo.versionName(LocalContext.current)}"
                     Surface(
                         shape = RoundedCornerShape(999.dp),
                         color = MaterialTheme.colorScheme.surfaceVariant,
                     ) {
                         Text(
-                            text = "v1.2",
+                            text = versionLabel,
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
@@ -228,10 +230,10 @@ private fun HeroCard(
                 )
 
                 val (dotColor, statusText) = when (healthState) {
-                    HealthState.Idle -> StatusChecking to "Tap to check ${UrlPolicy.displayHost(serverUrl)}"
-                    HealthState.Checking -> StatusChecking to "Checking ${UrlPolicy.displayHost(serverUrl)}…"
-                    is HealthState.Online -> StatusOnline to "${UrlPolicy.displayHost(serverUrl)} · ${healthState.summary}"
-                    is HealthState.Offline -> StatusOffline to "${UrlPolicy.displayHost(serverUrl)} offline · Offline labs ready"
+                    HealthState.Idle -> StatusChecking to "Tap to check Studio status"
+                    HealthState.Checking -> StatusChecking to "Connecting to Cognify AI…"
+                    is HealthState.Online -> StatusOnline to "Studio online · ${healthState.summary}"
+                    is HealthState.Offline -> StatusOffline to "Offline · Built-in labs ready"
                 }
 
                 Row(
