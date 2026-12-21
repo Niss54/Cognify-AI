@@ -18,7 +18,7 @@ Next.js, React, TypeScript, JavaScript, SVG, HTML Canvas, PostgreSQL, Neon, S3, 
 - [No-login Motion Lab](https://cognifier.in/motion/index.html)
 - [Three-minute Studio demo](https://youtu.be/FqiE2mQkjD0)
 - [Source code](https://github.com/Niss54/Cognify-AI)
-- [Android v1.3 debug release](https://github.com/Niss54/Cognify-AI/releases/tag/v1.3-android)
+- [Android v1.4 debug release](https://github.com/Niss54/Cognify-AI/releases/tag/v1.4-android)
 - [Optional Motion Lab walkthrough](https://youtu.be/X3y8pVRzeqE)
 
 ## Project Story
