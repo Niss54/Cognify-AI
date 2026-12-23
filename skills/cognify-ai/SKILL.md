@@ -64,6 +64,7 @@ If no `accessCode` in config (or the extend exception above applies), ask the us
 If the user chooses Live Demo mode, load [references/live-demo.md](references/live-demo.md) and skip phases 1–4.
 If the user chooses local mode, proceed to phase 1 as usual.
 If the user chooses to extend/build on Cognify AI, load [references/extend.md](references/extend.md) and skip the setup/generation phases.
+If the user wants to run the privacy-preserving Motion Lab diagnostic handoff (zero student answers sent to Studio, deterministic local scoring -> preset goal -> confirmed generation), load [references/diagnostic-workflow.md](references/diagnostic-workflow.md).
 
 ### 1. Clone Or Reuse Existing Repo
 
